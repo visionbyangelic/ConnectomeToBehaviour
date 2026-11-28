@@ -1164,3 +1164,103 @@ Questions for the Panel / Author
 My own check before acting: I verified Reviewer 2's Member 6 arithmetic from the values JSON myself. Seven members at 1/10001, Member 6 eighth, multiplier 2, 0.00159984. His 0.0032 assumes Member 6 is sixth, which contradicts the table he was given. I also checked each of Reviewer 3's items against the frozen preregistration before the amendment started, and the numbers I am fixing with are all verified from the artefacts: the M3 arm (b) value from the characterisation report, the C-GRN-4 and C-MN9-2 mean-E pairs from the refit report, the onset-latency values already sitting in the values JSON, the imbalance numbers from the matched-controls artefact, and the MN9 total column appearing only in the two table headers.
 
 **Amendment Pass 1 is done and checked (28 Nov 2026, evening).** Both reviewers asked for changes and I fixed all ten items. The M3 assessment now rests on the characterisation arm (b) result instead of the INT arm (a) result, which was the wrong arm. The mean E example now gives both directions right, with C-GRN-4 for the tail-persistence direction and C-MN9-2 for the opposite one. Onset latency is reported now, with no-onset counts for every configuration, in a new section 4.4; L-GRN has no onset in any of its 20 episodes, and onset is chunk 0 in 454 of the 480 episodes, which is the floor effect of the scripted ignition drive. The permutation audit trail names the NumPy version (1.26.4) and the RNG, and the four lesion members now carry their extreme counts (7, 0, 0, 0), which reproduce their p-values exactly. The matched-control imbalance is quantified in Disclosure 1 against the frozen artefact. The contact-duration wording is narrowed to what was actually claimed. A scope section carries the section 11 boundaries. The Member 6 Holm ordering is stated so the arithmetic is checkable; the value 0.0016 is unchanged and correct. The MN9 total column is removed. The Member 4 TOST baseline is stated explicitly. I checked the amended report myself before committing: 260 lines, SHA-256 4892d2fd42b2925283e659ebba01805ca3e735e5164c56aac96729b94d42896a, no em dashes, no AI names, and the closing sentence is exact. The values record changed in exactly eleven places, all intended, and every number I spot-checked (onset-latency means, both mean E definitions, all ten imbalance percentages) matches the artefacts. One sentence I fixed myself before committing: the Holm paragraph said the script and the JSON step record the same ordering, but the JSON step records the fixed member order, not the sorted order, so I rewrote it to say what is actually true. The amended report goes back to Reviewer 2 and Reviewer 3 next.
+
+**Reviewer 2 passed the amended report (28 Nov 2026, evening).** He checked all three of his items and confirmed each one: the Member 6 value stays 0.0016 with the ordering now stated, the MN9 total column is gone, and the Member 4 bound baseline is explicit. He also checked the new sections and the M3 correction and found them right. On his two panel questions he said yes to both things I needed decided: keep the plus or minus 25% bound as registered, since changing it now would break post-hoc discipline, and record the refit disappearance as decoder dependence under section 11, with the mechanism note attached. His verdict, in his own words:
+Reviewer 2 Re-Review — Amended Part 7 Feeding Intervention Analysis (docs/part7_analysis.md, commit b3b6f34)
+
+Verdict: PASS
+
+All three required items from the initial review are resolved in the complete 260-line report at commit b3b6f34, the newly added sections and corrections align with docs/closed_loop_preregistration.md (part5-prereg-v1), and the scoping/conclusion boundaries are properly observed.
+
+(1) Verification of Reviewer 2 Required Items
+
+- (i) Member 6 Holm ordering and value (0.0016): Confirmed in Section 3. The reported Holm-adjusted value stays 0.0016 (0.00159984), and Section 3 now explicitly lays out the ascending order over m = 9: seven members tied at 1/10001 in ranks 1–7 (9 × 1/10001 = 0.00089991, reported as 0.0009), Member 6 (p = 0.00079992, rank 8, multiplier 2 → 0.00159984, reported as 0.0016), and Member 3 (p = 0.14538546, rank 9, multiplier 1 → 0.1454), with running maximum enforced and recorded in work/part7_analysis_values.json (SHA-256 d61157eebfd0cf81c43482e9c5fd13c9bd0226c8a000ac59e7700f9d48b54428).
+- (ii) Removal of MN9 total column: Confirmed in Sections 2.1 and 2.2. Both tables now present MN9 L (Hz) and MN9 R (Hz) separately with no pooled MN9 total column, adhering to Section 6 item 3.
+- (iii) Member 4 TOST bound baseline: Confirmed in Section 3.2 (and Section 8, Disclosure 5). The bound ±2.24875 s is explicitly tied to 25% of the Part 5 characterisation arm (a) mean (8.995 s) for the recomputed Part 5 member 4, and explicitly distinguished from 2.179 s (25% of the Part 7 INT frozen mean 8.715 s), with no demonstrated-equivalence claim made for Part 7 contact duration.
+
+(2) Check of New Sections & M3 Correction
+
+- Section 4.4 (Extension onset latency): Reports §6 endpoint 5 across all 13 frozen configurations and 11 refit configurations (with INT and L-GRN marked no refit episodes as expected), including means over onset episodes, 95% bootstrap CIs, and no-onset counts (20/20 for frozen L-GRN; 0/20 elsewhere). The narrative accurately notes that 454 of 480 episodes have onset at chunk 0, with minor departures at chunk 1 in frozen C-GRN-2 (5 episodes) and C-GRN-3 (1 episode) and manual cross-checks on 9 episodes.
+- Section 9 (Scope): Carries the §11 standing scoping boundaries (raised substrate with neck held, constructed sensory feedback, decoder-mapped/servo-limited extension amplitude, matched-control anatomical/downstream limits, exclusion of E-Total/E-Baseline/missing-ladder claims, and the distinction between graded endpoints and feeding claims) without asserting premature conclusions.
+- Section 10 (Amendment pass 1): Accurately records all ten amendment items (seven for Reviewer 3, three for Reviewer 2), states that no episode data changed, and notes that conclusions await panel review.
+- M3 correction (Section 6 & Disclosure 4): Properly evaluates M3 against characterisation arm (b) (2.030, 95% CI [2.016, 2.043], recomputed from raw logs as 2.0300 [2.0166, 2.0428] with seed 20261128) against prediction 2.1746 and band [2.0746, 2.2746] (below band), rather than misapplying M3 to the Part 7 INT arm (a) evaluation.
+
+(3) Reviewer 2 Answers to Panel Questions
+
+- Q2 — Equivalence bound for L-MN9 vs. pooled C-MN9 on peak E: I accept the registered ±25% (±0.5111 rad) bound as written for this freeze. Changing the equivalence bound after seeing the results would violate post-hoc discipline under §7, and the dual reading on Member 6 (Holm-claimed difference of +0.1195 rad with 90% CI [0.0908, 0.1454] inside ±0.5111 rad) is already transparent when reported together with the exact CI, the ±0.5111 rad bound, and the 2/5 per-set reversals (C-MN9-2 and C-MN9-3 driving the pooled shift, while C-MN9-1 and C-MN9-5 sit slightly above L-MN9). Tightening the bound belongs in a future preregistration revision if needed, not as an ad-hoc adjustment here.
+- Q3 — Refit disappearance of L-MN9 separation as a §11 decoder-dependence finding: Yes. Under §8.2 and §11, refitting r_hi^X per configuration (r_hi^L-MN9 = 168.2958659350477 Hz, well above the ≤ 15 Hz rejection threshold, so rejection did not fire) removes the frozen-decoder separation on both peak E (+0.0058, 95% CI [-0.0073, 0.0181]) and mean E (+0.0480, 95% CI [-0.0787, 0.1550]). Per §11's decoder-dependence wording, this should be recorded as decoder dependence under the registered fitting rule, while explicitly noting Disclosure 6 (block_output() zeroes outgoing synaptic weights rather than MN9 spiking, and the decoder reads MN9 spikes directly) so the mechanism is not misread.
+
+That is one pass banked. Reviewer 3 is still reviewing the amended report, and Reviewer 1 resumes at about 11:55 PM. No conclusions until the panel review completes.
+
+**Reviewer 3 came back on the amended report (28 Nov 2026, evening).** All seven of his original fixes pass, but he found two new things, both small and both mine to fix. First, the contact-onset-fraction estimates have no confidence intervals anywhere, even though the preregistration says thresholded endpoints are reported with unadjusted CIs; several configurations have tiny contact denominators (C-GRN-5 frozen has only 3 of 20), so the point estimates alone say little about their precision. Second, I cite E_max as 2.1746 rad without carrying the registered qualification that it is 0.7695 of the raw published extremes. Neither needs new episodes. I have started Amendment Pass 2 to fix both. His answers to the four panel questions: member 6 is both a difference and an equivalence, record both; the refit case is the registered decoder-dependence finding; the per-seed bootstrap is defensible but needs the panel to ratify it explicitly; the M3 comparison is correct as it stands. His verdict, in his own words:
+I have treated the pasted b3b6f34 text as the review target and have not used the older dc11df5 report. On the face of the supplied text, all seven previously required amendments are now present: the M3 comparison is on arm (b), the mean-E example is corrected, onset latency is reported, the permutation audit is more explicit, matching imbalance is quantified, the contact-duration TOST wording is corrected, and the scope limits are stated.
+
+I am checking whether those amendments also satisfy the frozen preregistration and whether the revised report introduces any new inconsistencies.
+
+Re-review verdict: REQUIRE CHANGES
+
+The amended report is substantially improved, and all seven of my previous required changes are satisfied in the supplied text. I found two remaining report-level issues against the frozen preregistration. Neither requires new episodes or changes to the reported numerical results.
+
+1. The seven previous requirements
+
+1. Correct the M3 arm mismatch — PASS. M3 is now assessed using characterisation arm (b), with mean peak E 2.0300 and its CI. The report explicitly says Part 7 arm (a) does not assess M3.
+2. Correct the mean-E example — PASS. Both examples now have the correct direction. C-GRN-4 illustrates the persistent-contact case; C-MN9-2 illustrates the no-contact case.
+3. Report extension onset latency — PASS. Section 4.4 supplies means, CIs and no-onset counts for frozen and refit configurations. The narrative reconciles the 480 episodes: 454 onset at chunk 0, six at chunk 1, and 20 with no onset.
+4. Complete the permutation audit trail — PASS on the report text. The sign-flip and stratified-label constructions, bootstrap resampling unit for paired comparisons, and required audit fields are now specified. The reported extreme counts 7, 0, 0, 0 give the stated lesion p-values under the plus-one rule.
+5. Quantify matched-control imbalance — PASS. The fallback, per-set deviations on the screened features, unused passing candidate, artefact path and hash, and anatomical/downstream-proxy limitations are disclosed.
+6. Correct contact-duration TOST wording — PASS. The report distinguishes the Part 5 member 4 TOST assessment from a Part 7 contact-duration equivalence claim.
+7. Add the claim-scope paragraph — PASS, with the additional E-max qualification noted below. The raised-substrate, held-neck, constructed-signal, servo-limited-output, anatomical-matching and excluded-estimand boundaries are stated.
+
+The statistical descriptions now align with the frozen rules for the nine-member family, the fixed permutation-seed allocation, the plus-one p-value calculation and the Holm adjustment. The frozen/refit gap is correctly kept outside that permutation family.
+
+2. Remaining required changes
+
+R3-P7-8 — Contact-onset-fraction confidence intervals are missing.
+The report gives contact-onset-fraction point estimates in section 2.1 and 2.2, and pooled point estimates in section 4.3, but no 95% CIs for this endpoint anywhere in the report. That is a gap: several configurations have very small contact denominators, so the point estimates alone are a poor guide to their precision. For example, C-GRN-5 has contact in only 3 of 20 frozen episodes.
+This is a thresholded secondary endpoint under preregistration §6.6. The preregistration requires thresholded endpoints to be reported with unadjusted CIs. The report already supplies CIs for the other continuous thresholded endpoints, so this omission is conspicuous.
+Please add the relevant 95% bootstrap CIs, respecting the endpoint's definition: contact-onset fraction is calculated only for episodes with contact. State the denominator alongside each estimate, as the report already does for some pooled values. Do not treat episodes without contact as zero-valued onset fractions.
+
+R3-P7-9 — Carry the registered E-max fraction wherever E-max is cited.
+Preregistration §11.6 requires E-max to be reported in radians and as 0.7695 of the raw published extremes. The report uses E_max = 2.1746 rad in its endpoint definition and M3 discussion, but does not carry the 0.7695 qualification with those references. The scope section also repeats the exclusions without restating the E-max fraction.
+Please add the fraction at the relevant E-max references, or use a concise global convention that unambiguously applies the qualification to every E-max value in the report. This is a presentation/consistency point, not a challenge to the reported E-max value or its use in the M3 band.
+
+3. Answers to panel questions Q1–Q4
+
+Q1 — Can member 6 simultaneously show a difference and equivalence?
+Yes. The two tests answer different questions. The permutation test rejects the sharp null of no difference; TOST demonstrates that the difference lies within the registered equivalence margin. Member 6's 90% CI [0.0908, 0.1454], is inside ±0.5111, while its Holm-adjusted p is 0.0016. These results are mathematically compatible.
+The report explains this correctly. The panel should record both results, not suppress one to make the other appear simpler. Importantly, member 7 does not demonstrate equivalence, so member 6 alone does not establish equivalence across both primary E endpoints.
+
+Q2 — Do the refit results count as erasing the frozen separation?
+Yes, on the reported results, this is the registered decoder-dependence case to put before the panel. The frozen L-MN9 comparisons show positive separations on both primary endpoints. Under refit, the comparisons are near zero, with CIs including zero on both endpoints. L-GRN has no refit variant, so this question applies only to L-MN9.
+The preregistration explicitly says that if refitting erases a separation, this is a headline-level finding: 'the separation is decoder-dependent.'
+That does not erase the frozen-variant result, and CIs including zero do not themselves demonstrate equivalence. The report correctly leaves the final interpretation to the panel rather than claiming TOST equivalence or treating the frozen result as invalid.
+
+Q3 — Is the per-seed d_j bootstrap a defensible choice?
+Yes, as a transparent and defensible analysis choice, but it should be explicitly ratified by the panel. Resampling the 20 seed-stratum differences preserves the design's matched structure and makes the bootstrap estimand agree with the reported lesion-minus-pooled-control mean difference. It also aligns the resampling unit with the seed-stratified permutation structure.
+The preregistration does not explicitly prescribe this bootstrap unit for the unpaired lesion comparisons. It does, however, prescribe the permutation structure, and it leaves the bootstrap construction for lesion comparisons unprescribed, so the panel must explicitly accept this unit before the report is final.
+
+Q4 — Is the M3 comparison now correct?
+Yes.
+M3 is defined for sustained full drive in arm (b), not the Part 7 arm (a) closed loop. The amended report correctly removes the comparison from the Part 7 INT result, states that the INT result does not assess M3, and retains the characterisation arm (b) discrepancy without changing a band, constant or seed. The report's wording on this point is proper and should be retained rather than adjusted away.
+
+4. Numerical, disclosure and conclusions checks
+
+- Holm arithmetic: internally consistent. Seven p-values at 1/10001 adjust to 9/10001; member 6 adjusts to approximately 0.0016; member 3 remains 0.1454.
+- TOST: the stated E margins correspond to 25% of the reported INT frozen means. Member 6 is inside its margin; member 7 is not.
+- Pooled and per-set summaries: the reported pooled means, reversal counts and contact/ignition proportions are consistent with the displayed per-set values to rounding.
+- Frozen/refit gaps: the point estimates agree with the displayed endpoint means to rounding, with the stated difference in mean-E window definitions correctly explained.
+- Onset latency: the table and accompanying count reconcile. The 454 chunk-0 episodes, six chunk-1 episodes and 20 no-onset episodes account for all 480 evaluation episodes.
+- Disclosures: the control fallback and its serious achieved imbalance are now visible rather than buried. The L-MN9 mechanism, incorrect preregistered refit expectation, seed 5515 void anomaly and six stalls are also disclosed.
+- Conclusions boundary: PASS. The report describes measurements and flags interpretations for the panel. It does not present a final scientific conclusion or claim that a pathway-specific feeding result has been established. The decoder-dependence issue is identified without silently converting it into a final conclusion.
+
+5. Final disposition
+
+REQUIRE CHANGES — two specific amendments remain:
+1. Add confidence intervals for the contact-onset-fraction estimates and relevant pooled comparison, using the registered contact-only denominator.
+2. Carry the registered E-max qualification, 0.7695 of raw published extremes, wherever E-max is cited.
+The seven original requirements are satisfied. Q1–Q4 are answered above; Q3 needs panel ratification, and Q2 should be treated as the registered decoder-dependence issue for panel consideration. No new episodes are indicated by these two remaining changes.
+This is a review of the supplied report text against the preregistration. I have not independently recomputed the supplied SHA-256 or verified the underlying JSON, artefacts, logs or code execution. The content review does not itself make the separate gate decision.
+
+Reviewer 2 has already passed the amended report. Reviewer 1 resumes at about 11:55 PM. No conclusions until the panel review completes.
+
+**Amendment Pass 2 is done and checked (28 Nov 2026, evening).** Both of Reviewer 3's new items are fixed. The contact-onset-fraction estimates now carry confidence intervals everywhere, computed over contact episodes only, with the denominator stated each time; the one judgement call is written out plainly in the report, because the usual per-seed pairing does not work for an endpoint that only exists where there was contact (it would give minus 0.0017 where the pooled difference is minus 0.0016). The E-max fraction now sits next to every E-max citation. I re-checked every new number myself from the raw values before committing: all 24 intervals reproduce exactly, every table cell matches the record, and re-running the script gives the identical file. Nothing else changed. The report is back with Reviewer 3.
