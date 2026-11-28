@@ -1264,3 +1264,140 @@ This is a review of the supplied report text against the preregistration. I have
 Reviewer 2 has already passed the amended report. Reviewer 1 resumes at about 11:55 PM. No conclusions until the panel review completes.
 
 **Amendment Pass 2 is done and checked (28 Nov 2026, evening).** Both of Reviewer 3's new items are fixed. The contact-onset-fraction estimates now carry confidence intervals everywhere, computed over contact episodes only, with the denominator stated each time; the one judgement call is written out plainly in the report, because the usual per-seed pairing does not work for an endpoint that only exists where there was contact (it would give minus 0.0017 where the pooled difference is minus 0.0016). The E-max fraction now sits next to every E-max citation. I re-checked every new number myself from the raw values before committing: all 24 intervals reproduce exactly, every table cell matches the record, and re-running the script gives the identical file. Nothing else changed. The report is back with Reviewer 3.
+
+**Reviewer 3's chat filled up halfway through the paste (28 Nov 2026, evening).** Three of the five parts of the report reached him and he confirmed he has them; the last two could not be sent because the chat hit its limit. I told the browser to open a fresh chat using ChatGPT's automatic summary, the same way the current chat was opened from the last full one, and to paste the whole report again there. No upgrade, no new cost. His verdict is still to come.
+
+**Reviewer 3 came back on Amendment Pass 2 (28 Nov 2026, evening).** The E-max fix is confirmed. But the new confidence intervals have a problem he caught: the pooled intervals treated episodes from the same seed as independent, when the seed is the registered independent unit. He wants them recomputed by resampling whole seed groups instead. He also caught a real seed clash I had missed: the bootstrap seed 20261128 was already allocated to the earlier rung analysis, and the rule says no seed is used for two purposes, yet the Part 7 analysis uses it for its intervals. His fix for that one is to say so plainly in the report and let the panel decide whether a new seed is needed, not to swap it silently. I have started Amendment Pass 3 for both. He also stressed that the matched-control imbalance limits what the conclusions can claim, especially for the sugar-neuron comparison, and the panel has to carry that into the wording. His verdict, in his own words:
+# Reviewer 3 — Part 7 analysis and results re-review
+
+REQUIRE CHANGES
+
+The report is complete and substantially improved. Amendment Pass 2 resolves the two previously outstanding wording/reporting items in substance, but the new contact-onset-fraction confidence intervals have a resampling-unit problem. I also identify a bootstrap-seed allocation conflict with the preregistration. The matched-control fallback is transparently disclosed and procedurally follows the registered fallback, but it materially limits what the lesion comparisons can establish.
+
+This is a review of the analysis and results, not the separate gate decision.
+
+1. Previous Reviewer 3 items
+
+R3-P7-8 — contact-onset-fraction CIs — Partially resolved. The report now gives the missing individual-configuration CIs and the pooled/difference CIs. However, the pooled-control and pooled-difference resampling does not respect the registered independent unit and paired-seed structure. See required change 1.
+
+R3-P7-9 — Emax fraction — Confirmed. The report now consistently qualifies E_max = 2.1746 rad as 0.7695 of the raw published extremes, 2.8258 rad. The qualification appears in the convention, M3 assessment, and scope.
+
+The Emax amendment is satisfactory. In particular, the corrected M3 assessment uses arm (b), as required: the characterisation result, 2.030 rad [2.016, 2.043], is below the registered band [2.0746, 2.2746]. The report correctly keeps this discrepancy visible and does not use the Part 7 arm (a) result as an M3 test. The preregistration defines M3 on arm (b).
+
+2. Required changes
+
+R3-P7-10 — pooled contact-onset-fraction CIs do not preserve the independent unit
+
+The preregistration specifies the seed as the independent unit, with paired comparisons resampling seed pairs.
+
+The report says that the pooled contact-onset-fraction CIs and the L-MN9-versus-pooled-control difference CI are bootstrapped over contact episodes. For the pooled control groups, this treats contact episodes from the same seed as independent observations.
+
+That is not the registered resampling structure. Each seed contributes up to five control episodes, and those five episodes belong to the same seed stratum. For the L-MN9 comparison, the lesion episode and its five matched-by-seed control episodes also belong to the same stratum.
+
+I agree with the report's explanation that the difference between the two pooled contact-only means is not necessarily the mean of per-seed differences. But that does not require abandoning seed-level resampling.
+
+Required correction:
+
+Resample the 20 seed strata, rather than independently resampling the 68 or 43 contact episodes.
+
+Within each resampled stratum, retain the relevant control episodes together.
+
+For the L-MN9 comparison, retain the lesion episode and its corresponding five-control stratum together.
+
+In each bootstrap replicate, recompute each group's pooled mean using contact episodes only. No-contact episodes remain undefined for this endpoint; they must not be converted to zero.
+
+Recalculate the pooled-control CIs and the difference CI, and update the report and JSON if the values change.
+
+This preserves the intended contact-only estimand while respecting the registered independent unit. The current individual-configuration CIs are not subject to this particular five-controls-per-seed clustering problem, since each configuration contributes one episode per seed.
+
+Consequently, I cannot yet confirm R3-P7-8 as fully resolved.
+
+R3-P7-11 — bootstrap seed 20261128 is already allocated to another analysis
+
+The preregistration's seed allocation identifies 20261128 as the rung ratio-bootstrap seed. It also states that no seed is used by more than one purpose.
+
+The Part 7 report uses 20261128 for its endpoint CIs, gap CIs and the new onset-fraction CIs.
+
+That is a seed-allocation conflict. It does not automatically mean the reported estimates are numerically wrong, but it is a deviation from the stated allocation and weakens the audit trail for the bootstrap results.
+
+Required correction: disclose the reuse explicitly and have the panel settle how it is to be handled. If the panel requires a new, uniquely allocated analysis seed, register that seed before rerunning the affected bootstrap calculations. Retain the existing results and identify the rerun as an amendment; do not silently replace the seed or the reported intervals.
+
+3. Matched-control fallback: procedural compliance, substantial inferential limitation
+
+Disclosure 1 is unusually important. It makes the achieved imbalance clear:
+
+L-MN9: only one of the five selected controls passes all matching tolerances. Four fail the out-degree tolerance, and C-MN9-3 also fails in-degree.
+
+L-GRN: none of the five selected controls passes all four tolerances. The discrepancies include substantially higher in-degree, higher out-degree, lower excitatory fraction, and lower baseline firing rate.
+
+The selection procedure itself follows the preregistered fallback: after exhausting each lesion's own stream, use the five lowest-distance candidate sets and disclose the screen failure. The preregistration explicitly allows that fallback; it does not permit widening tolerances after the fact.
+
+I therefore do not require the report to replace the controls or rerun the selection post hoc. That would introduce a new selection procedure after outcomes are known.
+
+But the distinction between procedural compliance and successful matching matters. The fallback produces the registered comparison groups; it does not make those groups well matched. In particular, the L-GRN comparison cannot support an unqualified claim that the targeted lesion differs from controls matched on the registered features. Even for L-MN9, the out-degree imbalance is substantial.
+
+The report correctly discloses this. The panel must carry it into the eventual conclusion:
+
+The reported tests establish differences between the targeted configurations and the preregistered fallback control distributions.
+
+They do not establish a clean pathway-specific effect beyond adequately matched controls.
+
+Any E-Pathway wording must be qualified by the actual imbalance, especially for L-GRN. The phrase "on the matched features" cannot imply that all, or even most, selected sets passed the registered matching tolerances.
+
+This is a constraint on interpretation, not a request to alter the observed results.
+
+4. Other substantive checks
+
+Confirmed
+
+Holm family: The nine-member family and fixed order are preserved. The stated adjusted values are arithmetically consistent with the reported ranks and plus-one permutation p-values. In particular, member 6's adjusted value of approximately 0.0016 is correct.
+
+Permutation constructions: The report describes the sign-flip and seed-stratified label-permutation procedures in a way consistent with the registered tests. The lesion comparisons retain the 20 seed strata and group sizes of 20 versus 100.
+
+Precision: The four lesion-comparison intervals meet the stated half-width targets, using the report's stated criteria.
+
+TOST: Member 6 can legitimately be both significantly different under the sharp-null permutation test and equivalent within the registered practical bound. Those tests answer different questions. Member 7 is not equivalent; the report does not mistake its non-equivalence result for proof of a meaningful difference beyond the bound.
+
+Contact-duration TOST: The report now distinguishes the code's 1.2 s bound from the registered 2.24875 s bound and does not claim demonstrated equivalence for Part 7 contact duration. That is the correct disclosure.
+
+M3: The arm (b) correction is correct and the discrepancy remains visible.
+
+Mean E definitions: The two examples now correctly show the opposing directions of the 60-chunk and 100-chunk means. The report also states which definition is used for the gap table.
+
+Onset latency: The previously missing endpoint is now reported with no-onset counts, rather than silently censoring those episodes.
+
+L-MN9 mechanism: The explanation that block_output removes outgoing weights but leaves MN9 spiking, with the decoder reading MN9 spikes directly, makes the non-degenerate refit result intelligible. The preregistered expectation of a degenerate L-MN9 refit was wrong, but the mechanical rejection threshold was not changed. Given the measured r_hi^X above 15 Hz, running the refit evaluation is consistent with the registered rule.
+
+Seed 5515 void anomaly and six stalls: These are disclosed rather than hidden. On the evidence in the report, they do not establish that a completed episode was lost or that an evaluation result was substituted. The overwritten partial void remains an audit-trail limitation, but I do not find a demonstrated completed-result corruption from the information supplied.
+
+Interpretation cautions to retain
+
+The report's own findings should remain prominent in any conclusion:
+
+The L-MN9 frozen separation is substantially reduced under refit; the refit comparison is secondary and does not demonstrate equivalence.
+
+The matched-control sets are heterogeneous, with especially severe imbalance in the L-GRN family.
+
+C-GRN-4 exceeds INT on both primary graded endpoints, while C-GRN-2 and C-GRN-3 have no frozen contact. The pooled means must not conceal this spread.
+
+The M2 analogue has a mean inside its materiality band, but 11 of 20 episodes fall outside it and every episode has a negative difference. The aggregate alone would give an incomplete account.
+
+The report's scope restrictions are appropriate: constructed sensory feedback, raised substrate, held neck joints, servo-limited extension, and no E-Total, E-Baseline or missing-ladder claim.
+
+5. Verdict
+
+REQUIRE CHANGES, for two specific outstanding items:
+
+R3-P7-10: Recompute the pooled contact-onset-fraction CIs and pooled difference CI using seed-stratified resampling that preserves the five-control grouping and paired-seed structure.
+
+R3-P7-11: Resolve and explicitly document the reuse of bootstrap seed 20261128, which the preregistration allocates to another analysis.
+
+R3-P7-9 is confirmed resolved. R3-P7-8 is substantially addressed but remains open until the pooled resampling method is corrected.
+
+The matched-control fallback is not itself a procedural failure: it was expressly registered and transparently reported. However, its severe achieved imbalance limits the strength and wording of any E-Pathway conclusion, particularly for L-GRN. I am not asking for post-hoc control replacement.
+
+This verdict concerns the analysis and results only. It makes no decision on the separate gate.
+
+Reviewer 2 passed the earlier version of the report. Reviewer 1 resumes at about 11:55 PM. No conclusions until the panel review completes.
+
+**Amendment Pass 3 is done and checked (28 Nov 2026, evening).** Both new items are fixed. The pooled intervals now resample whole seed groups instead of individual episodes, which is what the preregistration's independent unit requires: the sugar-neuron pooled control interval moves from [0.8479, 0.8508] to [0.8482, 0.8506], the difference interval from [minus 0.0050, 0.0021] to [minus 0.0053, 0.0024], and the sugar-neuron-family pooled control interval from [0.8493, 0.8543] to [0.8494, 0.8540]. The point estimates did not move at all, and no single-configuration interval changed. The seed clash is now disclosed in the report as a new item (10): the analysis reuses seed 20261128, which was already allocated to the earlier rung analysis, and the panel is to decide how that is handled. I picked no new seed and reran nothing under a different one. I re-ran the whole analysis from scratch and it reproduces the numbers byte for byte, and I recomputed the new intervals independently and they match.

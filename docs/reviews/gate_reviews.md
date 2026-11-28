@@ -2533,3 +2533,143 @@ This is a review of the supplied report text against the preregistration. I have
 Amendment Pass 2 (both new items) was delegated to a subagent on 28 Nov 2026 evening; its result, verification and re-presentation are recorded in the next entry. Reviewer 2 has already PASSED the amended report; Reviewer 1 resumes at about 23:55 WAT. No conclusions are written until the panel review completes.
 
 **Amendment Pass 2 COMPLETE, VERIFIED and COMMITTED (28 Nov 2026, about 20:41 WAT; commit a535c63, pushed; remote main verified at a535c63; all five frozen tags unmoved).** A subagent fixed Reviewer 3's two new items in docs/part7_analysis.md; Buddy verified every number independently before committing. Item 8 (contact-onset-fraction CIs): 95% percentile bootstrap CIs (10,000 resamples, seed 20261128) added to the sections 2.1 and 2.2 tables for all 24 configurations (denominator n stated in each cell; the four zero-contact configurations stay "none" with no CI) and to the section 4.3 pooled comparisons, with the difference CI for L-MN9 (minus 0.0016 [minus 0.0050, 0.0021]); the INT CI was also added to the section 6 M1 line. The CIs are computed over contact episodes only, from the per-episode values already in the machine-readable record. One construction decision, stated plainly in section 4.3 and flagged as the one exception in section 7(a): the pooled difference CI is bootstrapped as the difference of the two contact-episode means, not by per-seed paired differences, because the contact denominator varies by seed and the mean of per-seed differences (minus 0.0017) would not equal the reported pooled difference (minus 0.0016); Buddy verified that figure from the data. Item 9 (E-max fraction): the registered 0.7695 qualification (0.7695 of the raw published extremes, 2.8258 rad) is now carried at every E-max citation (section 1 global convention, section 6 M3 line, Disclosure 4, section 9 Scope); the E-max value and the M3 band are unchanged. New section 11 "Amendment pass 2" change log added; status line updated; closing sentence exact and last. Amended report: 267 lines, 46,798 bytes, SHA-256 64f8a2426fe89de079cc4fbdb4c26380f15a148b2a4501ad9bbfdd96c85d640d. Machine-readable record regenerated (SHA-256 cc66043860cd6b17bc47143544fd69f5c4d98a47be236b829f80d8ed54cddd42); field-by-field diff against the Pass 1 record shows exactly one differing path, steps.onset_fraction_cis (added), nothing else changed, nothing removed. Buddy's verification: all 24 per-config CIs reproduced EXACTLY with the script's own bootstrap construction (spawned stream, rng.integers); the pooled difference CI reproduced exactly; all 24 table cells parse and match the JSON; a full script re-run reproduces the JSON byte-identically; 0 em/en dashes, 0 AI names, closing sentence exact; no briefed number was wrong (all 24 denominators and all 24 previously reported means matched). No episode data changed; no previously reported number changed value. The amended report is being re-presented to Reviewer 3 in conversation (8).
+
+**Reviewer 3 re-presentation, Amendment Pass 2: conversation (8) went full mid-paste, 28 Nov 2026, about 21:09 WAT.** The browser pasted the full 267-line amended report in parts; Parts 1 to 3 were sent and acknowledged by Reviewer 3 (he confirmed he would treat Parts 1 to 5 concatenated as the sole review target and would not review until Part 5). Part 4 (sections 5, 6 and 7) was typed but could not be sent: ChatGPT showed "Context window full" with the Send button disabled ("Messages limit reached"). Part 5 was not sent, so no re-review verdict has been given. Buddy authorised the exception to the do-not-start-a-new-chat instruction: start a new chat via ChatGPT's automatic summary, the same route that created conversation (8) from conversation (7) earlier today, with the full report re-pasted in parts in the new chat and the re-review request sent after all parts are confirmed. No upgrade. The browser is carrying this out; the new conversation URL and the verdict will be recorded when they arrive.
+
+**Reviewer 3 re-review of Amendment Pass 2: REQUIRE CHANGES, two new items, 28 Nov 2026, about 21:20 WAT.** Route: conversation (8) went full mid-paste (Parts 1 to 3 sent and acknowledged; Parts 4 and 5 unsent), so the review moved to a new conversation (9), "Review Amendment Passages (2)", https://chatgpt.com/c/6b0b3528-51d8-83ea-848b-e7d79383c5d6, opened via ChatGPT's automatic summary as authorised, no upgrade. The full 267-line amended report (commit a535c63, SHA-256 64f8a242...) was re-pasted there in five parts, confirmed complete by Reviewer 3, and reviewed. R3-P7-9 is CONFIRMED resolved. R3-P7-8 is substantially addressed but remains open. Buddy verified both new items against the frozen preregistration before acting: item 10 is real (preregistration section 7: the seed is the independent unit, paired comparisons resample seed pairs, the lesion label permutation stratifies by seed; the Pass 2 pooled CIs resampled 68/43 contact episodes independently, treating same-seed episodes as independent); item 11 is real (preregistration section 7 line 172 allocates 20261128 as the rung ratio bootstrap seed, and line 155 states no seed is used by more than one purpose, while the Part 7 analysis uses 20261128 for its endpoint, gap and onset-fraction CIs; the preregistration also states Part 5 itself declares no 202611xx bootstrap seed for its own intervals). His section 3 (matched-control fallback) is a constraint on the eventual conclusions, not a report change: the tests establish differences from the preregistered fallback control distributions, not a clean pathway-specific effect beyond adequately matched controls, and any E-Pathway wording must be qualified by the actual imbalance, especially for L-GRN. Reviewer 3's verdict, verbatim:
+# Reviewer 3 — Part 7 analysis and results re-review
+
+REQUIRE CHANGES
+
+The report is complete and substantially improved. Amendment Pass 2 resolves the two previously outstanding wording/reporting items in substance, but the new contact-onset-fraction confidence intervals have a resampling-unit problem. I also identify a bootstrap-seed allocation conflict with the preregistration. The matched-control fallback is transparently disclosed and procedurally follows the registered fallback, but it materially limits what the lesion comparisons can establish.
+
+This is a review of the analysis and results, not the separate gate decision.
+
+1. Previous Reviewer 3 items
+
+R3-P7-8 — contact-onset-fraction CIs — Partially resolved. The report now gives the missing individual-configuration CIs and the pooled/difference CIs. However, the pooled-control and pooled-difference resampling does not respect the registered independent unit and paired-seed structure. See required change 1.
+
+R3-P7-9 — Emax fraction — Confirmed. The report now consistently qualifies E_max = 2.1746 rad as 0.7695 of the raw published extremes, 2.8258 rad. The qualification appears in the convention, M3 assessment, and scope.
+
+The Emax amendment is satisfactory. In particular, the corrected M3 assessment uses arm (b), as required: the characterisation result, 2.030 rad [2.016, 2.043], is below the registered band [2.0746, 2.2746]. The report correctly keeps this discrepancy visible and does not use the Part 7 arm (a) result as an M3 test. The preregistration defines M3 on arm (b).
+
+2. Required changes
+
+R3-P7-10 — pooled contact-onset-fraction CIs do not preserve the independent unit
+
+The preregistration specifies the seed as the independent unit, with paired comparisons resampling seed pairs.
+
+The report says that the pooled contact-onset-fraction CIs and the L-MN9-versus-pooled-control difference CI are bootstrapped over contact episodes. For the pooled control groups, this treats contact episodes from the same seed as independent observations.
+
+That is not the registered resampling structure. Each seed contributes up to five control episodes, and those five episodes belong to the same seed stratum. For the L-MN9 comparison, the lesion episode and its five matched-by-seed control episodes also belong to the same stratum.
+
+I agree with the report's explanation that the difference between the two pooled contact-only means is not necessarily the mean of per-seed differences. But that does not require abandoning seed-level resampling.
+
+Required correction:
+
+Resample the 20 seed strata, rather than independently resampling the 68 or 43 contact episodes.
+
+Within each resampled stratum, retain the relevant control episodes together.
+
+For the L-MN9 comparison, retain the lesion episode and its corresponding five-control stratum together.
+
+In each bootstrap replicate, recompute each group's pooled mean using contact episodes only. No-contact episodes remain undefined for this endpoint; they must not be converted to zero.
+
+Recalculate the pooled-control CIs and the difference CI, and update the report and JSON if the values change.
+
+This preserves the intended contact-only estimand while respecting the registered independent unit. The current individual-configuration CIs are not subject to this particular five-controls-per-seed clustering problem, since each configuration contributes one episode per seed.
+
+Consequently, I cannot yet confirm R3-P7-8 as fully resolved.
+
+R3-P7-11 — bootstrap seed 20261128 is already allocated to another analysis
+
+The preregistration's seed allocation identifies 20261128 as the rung ratio-bootstrap seed. It also states that no seed is used by more than one purpose.
+
+The Part 7 report uses 20261128 for its endpoint CIs, gap CIs and the new onset-fraction CIs.
+
+That is a seed-allocation conflict. It does not automatically mean the reported estimates are numerically wrong, but it is a deviation from the stated allocation and weakens the audit trail for the bootstrap results.
+
+Required correction: disclose the reuse explicitly and have the panel settle how it is to be handled. If the panel requires a new, uniquely allocated analysis seed, register that seed before rerunning the affected bootstrap calculations. Retain the existing results and identify the rerun as an amendment; do not silently replace the seed or the reported intervals.
+
+3. Matched-control fallback: procedural compliance, substantial inferential limitation
+
+Disclosure 1 is unusually important. It makes the achieved imbalance clear:
+
+L-MN9: only one of the five selected controls passes all matching tolerances. Four fail the out-degree tolerance, and C-MN9-3 also fails in-degree.
+
+L-GRN: none of the five selected controls passes all four tolerances. The discrepancies include substantially higher in-degree, higher out-degree, lower excitatory fraction, and lower baseline firing rate.
+
+The selection procedure itself follows the preregistered fallback: after exhausting each lesion's own stream, use the five lowest-distance candidate sets and disclose the screen failure. The preregistration explicitly allows that fallback; it does not permit widening tolerances after the fact.
+
+I therefore do not require the report to replace the controls or rerun the selection post hoc. That would introduce a new selection procedure after outcomes are known.
+
+But the distinction between procedural compliance and successful matching matters. The fallback produces the registered comparison groups; it does not make those groups well matched. In particular, the L-GRN comparison cannot support an unqualified claim that the targeted lesion differs from controls matched on the registered features. Even for L-MN9, the out-degree imbalance is substantial.
+
+The report correctly discloses this. The panel must carry it into the eventual conclusion:
+
+The reported tests establish differences between the targeted configurations and the preregistered fallback control distributions.
+
+They do not establish a clean pathway-specific effect beyond adequately matched controls.
+
+Any E-Pathway wording must be qualified by the actual imbalance, especially for L-GRN. The phrase "on the matched features" cannot imply that all, or even most, selected sets passed the registered matching tolerances.
+
+This is a constraint on interpretation, not a request to alter the observed results.
+
+4. Other substantive checks
+
+Confirmed
+
+Holm family: The nine-member family and fixed order are preserved. The stated adjusted values are arithmetically consistent with the reported ranks and plus-one permutation p-values. In particular, member 6's adjusted value of approximately 0.0016 is correct.
+
+Permutation constructions: The report describes the sign-flip and seed-stratified label-permutation procedures in a way consistent with the registered tests. The lesion comparisons retain the 20 seed strata and group sizes of 20 versus 100.
+
+Precision: The four lesion-comparison intervals meet the stated half-width targets, using the report's stated criteria.
+
+TOST: Member 6 can legitimately be both significantly different under the sharp-null permutation test and equivalent within the registered practical bound. Those tests answer different questions. Member 7 is not equivalent; the report does not mistake its non-equivalence result for proof of a meaningful difference beyond the bound.
+
+Contact-duration TOST: The report now distinguishes the code's 1.2 s bound from the registered 2.24875 s bound and does not claim demonstrated equivalence for Part 7 contact duration. That is the correct disclosure.
+
+M3: The arm (b) correction is correct and the discrepancy remains visible.
+
+Mean E definitions: The two examples now correctly show the opposing directions of the 60-chunk and 100-chunk means. The report also states which definition is used for the gap table.
+
+Onset latency: The previously missing endpoint is now reported with no-onset counts, rather than silently censoring those episodes.
+
+L-MN9 mechanism: The explanation that block_output removes outgoing weights but leaves MN9 spiking, with the decoder reading MN9 spikes directly, makes the non-degenerate refit result intelligible. The preregistered expectation of a degenerate L-MN9 refit was wrong, but the mechanical rejection threshold was not changed. Given the measured r_hi^X above 15 Hz, running the refit evaluation is consistent with the registered rule.
+
+Seed 5515 void anomaly and six stalls: These are disclosed rather than hidden. On the evidence in the report, they do not establish that a completed episode was lost or that an evaluation result was substituted. The overwritten partial void remains an audit-trail limitation, but I do not find a demonstrated completed-result corruption from the information supplied.
+
+Interpretation cautions to retain
+
+The report's own findings should remain prominent in any conclusion:
+
+The L-MN9 frozen separation is substantially reduced under refit; the refit comparison is secondary and does not demonstrate equivalence.
+
+The matched-control sets are heterogeneous, with especially severe imbalance in the L-GRN family.
+
+C-GRN-4 exceeds INT on both primary graded endpoints, while C-GRN-2 and C-GRN-3 have no frozen contact. The pooled means must not conceal this spread.
+
+The M2 analogue has a mean inside its materiality band, but 11 of 20 episodes fall outside it and every episode has a negative difference. The aggregate alone would give an incomplete account.
+
+The report's scope restrictions are appropriate: constructed sensory feedback, raised substrate, held neck joints, servo-limited extension, and no E-Total, E-Baseline or missing-ladder claim.
+
+5. Verdict
+
+REQUIRE CHANGES, for two specific outstanding items:
+
+R3-P7-10: Recompute the pooled contact-onset-fraction CIs and pooled difference CI using seed-stratified resampling that preserves the five-control grouping and paired-seed structure.
+
+R3-P7-11: Resolve and explicitly document the reuse of bootstrap seed 20261128, which the preregistration allocates to another analysis.
+
+R3-P7-9 is confirmed resolved. R3-P7-8 is substantially addressed but remains open until the pooled resampling method is corrected.
+
+The matched-control fallback is not itself a procedural failure: it was expressly registered and transparently reported. However, its severe achieved imbalance limits the strength and wording of any E-Pathway conclusion, particularly for L-GRN. I am not asking for post-hoc control replacement.
+
+This verdict concerns the analysis and results only. It makes no decision on the separate gate.
+
+Amendment Pass 3 (both new items) was delegated to a subagent on 28 Nov 2026 evening; its result, verification and re-presentation are recorded in the next entry. Reviewer 2 has already PASSED the Pass 1 amended report; his re-review of the Pass 2/Pass 3 report is still to be sought once the Pass 3 text settles. Reviewer 1 resumes at about 23:55 WAT. No conclusions are written until the panel review completes.
+
+**Amendment Pass 3: COMPLETE, VERIFIED, COMMITTED, 28 Nov 2026, about 21:31 WAT.** Subagent 39f92ebf-ad90-4d66-a8f8-e55b55109b99 ran the amendment (did NOT contact the panel, ran NO new episodes, modified NO results files, did NOT commit; Buddy verified and committed). Amended report: docs/part7_analysis.md, **276 lines, 50,326 bytes, SHA-256 c9ab598e7522c18ac32ad7f374c0294ee4933c6cceba7cdd65f42ed06cfda486** (was 267 lines, 64f8a242...). New JSON work/part7_analysis_values.json SHA-256 **04a7fb0e5937779731e9b58ccb1af22a06e2e7dbb2042b968767caca3ad176d2** (was cc660438...), cited in section 1; the old hash appears nowhere in the report. Script work/part7_analysis.py SHA-256 cb061890db1dc03f077fb0a7ba8b311c260a12d6ee10be000bd274aa8bf10752.
+1. **R3-P7-10 (pooled onset-fraction CIs, seed-stratified resampling):** the old independent resampling of pooled contact episodes is replaced by onset_fraction_pooled_stratum, resampling the 20 seed strata with replacement (10,000 resamples, seed 20261128, same spawned-stream method as the other endpoint CIs), keeping each stratum's lesion episode and five matched-by-seed control episodes together and recomputing each group's pooled mean over contact episodes only; the difference CI comes from the same replicates. OLD vs NEW (point estimates unchanged): pooled C-MN9 control CI [0.8479, 0.8508] to **[0.8482, 0.8506]** (n=68, mean 0.8494); L-MN9 difference CI [minus 0.0050, 0.0021] to **[minus 0.0053, 0.0024]** (mean minus 0.0016, widened as expected under clustering); pooled C-GRN control CI [0.8493, 0.8543] to **[0.8494, 0.8540]** (n=43, mean 0.8517). Individual-configuration CIs in sections 2.1 and 2.2 unchanged.
+2. **R3-P7-11 (seed reuse disclosed):** new Disclosure (10) in section 8, flagged from section 7(a): the analysis uses bootstrap seed 20261128, which the preregistration allocates to the rung ratio bootstrap and which the "no seed is used by more than one purpose" rule covers; the reuse is a deviation from the stated allocation; it does not by itself make the estimates numerically wrong (20261128 is an analysis RNG seed, not an episode seed, so it collides with no episode stream); the panel is to settle how it is handled, and if the panel requires a new uniquely allocated seed it is registered before any rerun, existing results are retained, and any rerun is identified as an amendment. No new seed picked, no interval rerun under a different seed.
+Buddy's verification, all passed: JSON field-by-field diff vs the Pass 2 backup (/tmp/part7_analysis_values_before_pass3.json, cc660438...): exactly 7 changed paths, all inside steps.onset_fraction_cis.pooled_frozen (the three CIs above, plus a 1e-16 floating-point rounding difference in the pooled C-GRN mean, 0.8517 at reported precision either way); every per-config frozen/refit value identical, nothing removed. Independent stratum-resampling recompute (plain loop, different RNG seed, 20,000 resamples) matches: pooled C-MN9 CI [0.8482, 0.8506] exactly, pooled C-GRN CI [0.8494, 0.8540] exactly, difference CI [minus 0.0054, 0.0024] vs script [minus 0.0053, 0.0024] (0.0001 Monte Carlo jitter, within the accepted tolerance); minimum contact controls per stratum is 2 in both families, so no replicate can have an empty group. A full re-run of work/part7_analysis.py reproduces the JSON byte-identically (04a7fb0e...). Report checks: 0 em/en dashes, 0 AI names, 0 we/our, closing sentence exact as the final line, 4 meta-only "conclu" uses; git diff vs a535c63 is exactly the 5 intended hunks (status line, JSON hash, section 4.3 both lines, section 7(a), Disclosure 10, section 12 log); section 11 Pass 2 record and the section 6 M1 line untouched. No briefed number was wrong.
