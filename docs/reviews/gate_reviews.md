@@ -2839,3 +2839,83 @@ Q1 — Proposed 'erases' criterion (refit CI includes zero AND excludes the froz
 Q2 — Direction-explicit wording and construct-validity scoping in the conclusions: Yes, I agree both must travel with the conclusions. Stating explicitly that the L-MN9 vs. pooled C-MN9 difference is driven by control sets falling below INT (with 2/5 peak E reversals and C-MN9-2 / C-MN9-3 carrying much of the gap) and keeping the construct-validity framing (L-MN9 close to INT because block_output() zeroes outgoing synapses rather than MN9 spikes read directly by the decoder; L-GRN at zero by construction under the lesion/decoder setup) prevents over-reading either lesion or control comparison under §11.
 
 Panel state on the Pass 4 version (commit 4361a8d, SHA-256 68a52df4...): Reviewer 2 PASS, with Q1 answered YES (accept the proposed "erases" criterion as the panel's working definition, applied to the secondary refit-variant comparison only, paired with the mechanism and the section 11 boundaries, not as a primary hypothesis test) and Q2 answered YES (direction-explicit wording and construct-validity scoping both travel with the conclusions). Reviewer 3 and Reviewer 1 re-reviews still in progress.
+
+**Reviewer 3 re-review of Amendment Pass 4: REQUIRE CHANGES, one wording correction only (29 Nov 2026, about 06:19 WAT).** Browser task ran 05:50 to 06:19 WAT (cloud browser, Environment 1). Original conversation "Review Amendment Passages (3)" (https://chatgpt.com/c/6b0b3fdb-573c-83e9-83f2-25cb17d77f8d): his fetcher failed the identity check again (257 lines, numbered 0-256, vs 291; SHA-256 "Could not compute"), so the full verified 291-line report (commit 4361a8d, SHA-256 68a52df4...) was pasted in three parts (lines 1-99, 100-199, 200-291). Parts 1 and 2 were pasted and receipt-confirmed in the original conversation; it then showed "Context window full", so ChatGPT's "Start a new chat with an automatic summary" feature was used (no upgrade; account remains Free) to start continuation conversation "Review Amendment Passages (4)" (https://chatgpt.com/c/6b0bb312-3ee8-83ea-86d5-e064c27ae10d); all three parts were re-pasted there, each receipt-confirmed, and he confirmed the full 291-line report was complete before reviewing. The re-review request was then sent. No repo files edited. Verdict: REQUIRE CHANGES, one wording correction only (section 4.1). Full verdict text, verbatim:
+
+Reviewer 3 — Part 7, Amendment Pass 4 re-review
+REQUIRE CHANGES — one wording correction
+
+Review target: docs/part7_analysis.md, commit 4361a8d, Amendment Pass 4, 291 lines, SHA-256 68a52df4dff1ea302783d3b0f9e962b3a118aa7a6d5ae49384609822f1804cb7.
+
+I have reviewed the complete three-part report as pasted. This is an analysis-and-results review, not a gate decision. I have not independently rerun the analysis or verified the underlying repository files, hashes, logs, or raw episode data.
+
+1. Previously raised Reviewer 3 items
+
+All four remain resolved:
+
+R3-P7-8 — contact-onset-fraction CIs: PASS. The individual configuration CIs use contact-only episodes and state their denominators. The pooled control and L-MN9 difference CIs use the corrected seed-stratified bootstrap, retaining each lesion episode and its five matched controls together. This preserves the seed-stratum resampling unit.
+
+R3-P7-9 — E-max qualification: PASS. The report carries the qualification that E_max = 2.1746 rad is 0.7695 of the raw published extremes, 2.8258 rad, at the relevant citations and in the scope statement.
+
+R3-P7-10 — pooled onset-fraction bootstrap: PASS. The Pass 3 correction is retained: resampling 20 seed strata, keeping the six episodes in each stratum together, and recomputing the contact-only pooled means. The revised CIs are consistently carried through the report.
+
+R3-P7-11 — bootstrap seed reuse: PASS as a disclosed exception. Disclosure (10) identifies the reuse of 20261128, its conflict with the preregistered allocation, and the fact that no alternative seed has been selected or used for a rerun. This is transparent disclosure, not preregistration compliance. The panel's previous acceptance of the disclosed reuse without a rerun remains the relevant disposition.
+
+2. Amendment Pass 4 checks
+Section 5 and the 22 recomputed gap CIs
+
+PASS on the stated construction.
+
+The new construction independently resamples the frozen and refit episode variants, then takes the difference of their means. Given the different seed blocks, not pairing episodes by index is appropriate. The report retains the point estimates and distinguishes the gap analysis from the registered frozen primary comparisons.
+
+The section 13 account is internally coherent:
+
+- 22 intervals are recomputed, with point estimates unchanged.
+- The reported maximum CI movement is 0.0230 rad.
+- The largest stated peak-E movement is 0.0056 rad.
+- The differences from the refit report's index-paired peak-E intervals are identified as a construction difference, not silently treated as a numerical inconsistency.
+- The refit report's 100-chunk mean-E values are retained as a verification record, not as the governing registered comparison.
+
+The change from index-paired to independent within-variant resampling is a meaningful methodological correction. I accept the rationale and reporting. I cannot independently reproduce all 22 intervals from the report alone without the underlying episode-level values and executable analysis.
+
+Other Pass 4 amendments — all PASS:
+- Section 1 seed-timing statement and qualification: the 20261128 reuse is explicitly identified as the exception; the report says the seed was fixed before the first run and has not changed.
+- Analysis-script SHA-256: the script hash is now cited in section 1.
+- Section 7(b) hashed-amendment sentence: the frozen hardcoded TOST bounds are explicitly identified as needing a hashed amendment before code reuse.
+- Section 6 M5 and M6: M5 correctly relies on the characterisation assessment rather than claiming a new Part 7 assessment; M6 remains diagnostic-only, with no force claim.
+- M2 analogue label: explicitly called an unregistered operationalisation of the registered M2 band.
+- Section 3.2 member 6 wording: 'The sharp null is rejected at Holm-adjusted p = 0.0016' is appropriately precise. It avoids conflating a permutation result with a broader claim that a difference is 'real'.
+- Unrounded TOST bounds: Peak E ±0.5110750 rad and mean E ±0.4387425 rad are stated, based on the unrounded INT frozen means.
+- Refit 100-chunk mean-E status: the section 6 definition governs registered comparisons; the refit report's 100-chunk values are explicitly superseded for those comparisons but retained as a verification record.
+- No other previously reported numerical changes: PASS, on the report's accounting — the stated exceptions are the 22 gap CIs and the more precise display of TOST bounds. The change log says no episode data changed and no other previously reported number changed value.
+
+The member 6 dual result remains correctly presented: its Holm test rejects the sharp null, while its 90% CI is inside the registered peak-E equivalence bound. Those are different inferential questions, and both results can hold. Member 7 remains not equivalent.
+
+3. One remaining change: section 4.1 wording
+
+REQUIRE CHANGES — precision of the comparison language.
+
+The change log says the revised sentence identifies L-MN9, C-MN9-1 and C-MN9-5 as 'sitting within the INT interval on both endpoints', with the parenthetical explanation that their CIs include zero.
+
+The underlying statistical classification is correct: the paired-difference CIs for those three comparisons include zero on both endpoints. But 'within the INT interval' is ambiguous and potentially inaccurate. It can be read as saying that their point estimates lie inside the INT arm's own confidence interval. For example, the frozen peak-E means for L-MN9 and C-MN9-1 are 2.0209 and 2.0239, respectively, below the INT peak-E CI of [2.0266, 2.0555].
+
+The intended claim is about the paired-difference confidence intervals, not membership in the INT arm's confidence interval.
+
+Please replace that phrase with wording such as:
+
+'The paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 include zero on both endpoints; the other controls are below INT on peak E by 0.08 to 1.06 rad.'
+
+This preserves the corrected classification and makes the statistical basis explicit. It is a wording correction, not a request to change any number or analysis.
+
+4. Panel questions
+Q1 — Accept the proposed 'erases' criterion? Yes. I accept the working criterion: The refit CI includes zero and excludes the frozen point estimate. This distinguishes a refit result compatible with no separation from one that remains compatible with the magnitude of the frozen separation. For L-MN9, both refit intervals satisfy that criterion: Peak E: [−0.0073, 0.0181], including zero and excluding the frozen separation of +0.1195. Mean E: [−0.0787, 0.1550], including zero and excluding the frozen separation of +0.5370. I would call this a refit sensitivity result that erases the frozen separation under the panel's working definition. It does not retroactively erase or invalidate the registered frozen result. The frozen and refit analyses answer different questions, and the refit comparisons remain secondary and without p-values.
+
+Q2 — Direction-explicit L-MN9 wording and construct-validity scoping? Yes. Both qualifications should travel with the conclusions. L-MN9: The frozen separation from pooled C-MN9 controls exists because the controls fall further below INT than L-MN9 does. It should not be described as evidence that the L-MN9 lesion improves extension relative to intact. Construct validity: L-MN9 is close to INT by construction in the relevant sense: the intervention zeroes outgoing synaptic weights, while MN9 continues to spike and the decoder reads MN9 spikes directly. L-GRN's zero response should likewise be described as a consequence of the implemented lesion and model pathway, not as independent evidence of a general biological result. These are important interpretive boundaries, not optional caveats. They should accompany the conclusions drawn from the pooled comparisons.
+
+5. Full verdict
+
+(His response ends with the heading "5. Full verdict" and no further paragraph after it, verified by re-reading the page; the verdict substance is in sections 1-4 above.)
+
+Buddy's triage: the one item is REAL and verified against the report: section 4.1 line 136 reads "L-MN9, C-MN9-1 and C-MN9-5 sit within the INT interval on both endpoints (their CIs include zero)", and the INT peak-E CI is [2.0266, 2.0555] while the L-MN9 and C-MN9-1 frozen peak-E means are 2.0209 and 2.0239, both below the INT CI, so "within the INT interval" can be misread as point-estimate membership. The classification itself is correct (all three paired-difference CIs include zero on both endpoints, verified from the section 4.1 table). Fix: adopt his phrasing for the first clause, but keep the C-GRN-4 sentence intact: his suggested merged sentence ("the other controls are below INT on peak E by 0.08 to 1.06 rad") would misclassify C-GRN-4, which sits above INT on both endpoints. Corrected sentence: "The paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 include zero on both endpoints. C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E." The section 13 item 6 wording, which describes the superseded sentence, is a historical record of Pass 4 and is left as-is; the correction is logged in the new section 14 (Pass 5). No number or analysis changes.
+
+Panel state on the Pass 4 version (commit 4361a8d, SHA-256 68a52df4...): Reviewer 2 PASS (Q1 YES, Q2 YES); Reviewer 3 REQUIRE CHANGES on this one wording item only, with Q1 YES and Q2 YES (his Q1 adds that the erasure is a refit sensitivity result under the working definition and does not retroactively erase or invalidate the registered frozen result; his Q2 adds that the L-MN9 separation must not be described as evidence the lesion improves extension relative to intact). The "erases" criterion now has two of three reviewers' acceptance (R2 and R3); the direction-explicit wording and construct-validity scoping likewise have two of three. Reviewer 1 re-review still in progress (on the Pass 4 report; the Pass 5 wording fix changes no number he is checking). Amendment Pass 5 runs next, applying the wording fix.
