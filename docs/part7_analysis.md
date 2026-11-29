@@ -1,6 +1,6 @@
 # Part 7 feeding intervention: analysis
 
-Status: analysis complete, amended (Amendment Pass 5, 29 Nov 2026, awaiting re-review). This report states the results of the Part 7 feeding intervention experiment and stops there.
+Status: analysis complete, amended (Amendment Pass 5, 29 Nov 2026). Conclusions added 29 Nov 2026, awaiting check. This report states the results and the conclusions of the Part 7 feeding intervention experiment.
 
 What I analysed: 13 configurations (INT intact; L-MN9; L-GRN; C-MN9-1 to C-MN9-5; C-GRN-1 to C-GRN-5 matched controls), all in the arm (a) closed loop configuration. Frozen evaluation: 260 episodes, seeds 5200 to 5219 shared, under the frozen decoder (r_hi 172.64875034982174 Hz). Refit evaluation: 220 episodes, seeds 5300 to 5319 shared, each non-degenerate configuration under its own r_hi^X. L-GRN is degenerate (r_hi 0.0 Hz) and ran no refit evaluation episodes. INT has no refit evaluation episodes either, since its refit is the section 4 calibration itself. Calibration: 120 episodes, seeds 5400 to 5519.
 
@@ -294,4 +294,34 @@ Amendment Pass 5, 29 Nov 2026, answering Reviewer 3's one remaining item on the 
 
 1. Section 4.1 wording (Reviewer 3 item 12): the summary sentence now reads: "The paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 include zero on both endpoints. C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E." The previous sentence read: "L-MN9, C-MN9-1 and C-MN9-5 sit within the INT interval on both endpoints (their CIs include zero). C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E." The old phrasing could be read as saying the three point estimates lie inside the INT arm's own confidence interval, but the frozen peak-E means for L-MN9 (2.0209) and C-MN9-1 (2.0239) sit below the INT peak-E CI [2.0266, 2.0555]; the new phrasing states the statistical basis plainly, that the paired-difference CIs include zero. The classification is unchanged: the paired-difference CIs for those three configurations include zero on both endpoints. His suggested merged wording was not adopted as written, because calling the other controls below INT would misclassify C-GRN-4, which sits above INT on both endpoints, so the C-GRN-4 sentence stays as its own sentence.
 
-Conclusions wait for the panel review of this analysis.
+## 15. Conclusions
+
+These conclusions stay inside the preregistration section 11 permitted wording. Every claim below carries the section 11 standing statements with it: feeding here is on a raised substrate with the neck held; the sensory signal is constructed from physical contact, not biological transduction; extension is a decoder-mapped, servo-limited model output (E_max 2.1746 rad, 0.7695 of the raw published extremes), not independent evidence that the wiring produced the movement; and no claim below is an E-Total claim, an E-Baseline claim, or a claim about the missing brain-only ladder. The lesion comparison intervals resample the per-seed differences d_j, the same seed-stratum unit the permutation uses (section 7(a)).
+
+### What closing the loop did
+
+Closing the loop changed the feeding outcome under this encoder, decoder and body: contact-sustained drive maintained extension after the scripted window ended. The closed loop held contact for 3.49 s longer than the open loop on the whole-episode definition (member 4, 95% CI [2.75, 3.91]). Peak extension between closed and open did not separate: member 3 is equivalent under the registered TOST bound. So the loop's demonstrated effect is on sustained contact and duration, not on peak extension. Against the no-drive control, the closed loop's peak and mean extension exceeded silence by 2.04 rad and 1.79 rad (members 1 and 2), which is the system responding to drive, not a closed-versus-open finding. Class E1 + D. No topology wording follows from this.
+
+### Bitter suppression
+
+Bitter drive suppressed the sugar response in the embodied loop, through the brain's response to the bitter GRN drive; the decoder contains no bitter path. The suppression ratio is 0.121, 95% CI [0.116, 0.127]. This result is OUTSIDE THE VALIDATED ENVELOPE (arm (d)) and is labelled so wherever it is reported.
+
+### MN9: a separation that is decoder-dependent and control-driven
+
+Blocking MN9's output changed peak E and mean E beyond its matched controls on the frozen decoder: peak E plus 0.1195 rad, 95% CI [0.0850, 0.1500], Holm-adjusted p = 0.0016; mean E plus 0.5370 rad, 95% CI [0.3395, 0.7088], Holm-adjusted p = 0.0009. The E-Pathway wording for this finding is: under this encoder, decoder and body, blocking MN9's output changed peak E and mean E beyond its matched controls, on the matched features of section 8.1; neuropil matching was not feasible and the interpretation is restricted accordingly.
+
+Three qualifications travel with that wording, and they change what it means. First, the separation exists because the controls fall below the intact result, not because the lesion raised extension: the lesion sits near intact on both endpoints (peak E 2.0209 against intact 2.0443; mean E 1.6552 against intact 1.7550), while the pooled control mean is pulled down by two sets that fall far below intact. This must never be read as the lesion improving extension. Second, the pooled difference is carried by two of the five control sets (C-MN9-2 and C-MN9-3); against the two sets closest to intact (C-MN9-1 and C-MN9-5) the lesion sits slightly below them on peak E. Third, the control sets fail the matching tolerances in four of five on out-degree, so this is a difference from the fallback control distributions, not a clean pathway-specific effect.
+
+The peak E finding also holds two readings at once: the difference is claimed under Holm, and it is also equivalent under the registered TOST bound (90% CI [0.0908, 0.1454] inside plus or minus 0.5110750 rad). Both follow from the rules as written. The equivalence here is between the lesion and its matched controls, not between the intact configuration and a null, so it carries no intact-versus-null consequence.
+
+Under the refit decoder the separation is gone. The refit peak E difference is plus 0.0058, 95% CI [minus 0.0073, 0.0181], and the refit mean E difference is plus 0.0480, 95% CI [minus 0.0787, 0.1550]. Both refit intervals include zero and both exclude the frozen point estimates, so the separation is decoder-dependent: a decoder refit per condition under the identical registered fitting rule removed it. This erases the frozen separation; it does not invalidate the frozen result, which stands as a frozen-decoder finding.
+
+### GRN: the lesion took effect; no pathway claim follows
+
+Blocking GRN's output removed the only input, and extension is exactly zero on every endpoint in all 20 episodes: peak E 0.0000, mean E 0.0000, MN9 rates 0.00 Hz on both sides, no contact, no ignition. The pooled differences are large (peak E minus 1.6133, mean E minus 0.9578, both claimed under Holm), but they are a check that the lesion took effect, not a result about the pathway's role in feeding. The loop depends on that input; nothing here says how the pathway is organised. The control sets for this family fail all four matching tolerances, so the pooled comparison is against the fallback distributions in any case.
+
+### What is not claimed
+
+The M3 band is outside: the sustained full-drive mean peak E is 2.030 rad against the prediction 2.1746 rad. That discrepancy stands, unadjusted. The preregistration expected the MN9 refit to be rejected; it was not (measured r_hi 168.30 Hz), because the lesion zeroes outgoing weights only while the decoder reads MN9 spikes directly. The decoder's fitted threshold therefore stands for MN9, and only GRN was rejected at 0.0 Hz, as expected.
+
+Four of the five section 8.6 obligations that must accompany this headline are absent, and I record them here: the encoder sensitivity grid was never run; the RQ-P1 parameter sensitivity was never run; the RQ-P2 sign-uncertainty Monte Carlo was never run; and no RQ-P6 animal-data case exists. The fifth, compute reporting, is reported: 600 episodes, mean wall clock 113.86 seconds per 10-second episode, 11.39 seconds of wall clock per 1 second of biological time. This headline is therefore not Core-A-complete. The bootstrap seed reuse stands as disclosed in Disclosure 10; no new seed was picked and no interval was rerun under a different seed.
