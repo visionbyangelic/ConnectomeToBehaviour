@@ -2922,3 +2922,81 @@ Panel state on the Pass 4 version (commit 4361a8d, SHA-256 68a52df4...): Reviewe
 
 **Amendment Pass 5: COMPLETE, VERIFIED, COMMITTED AND PUSHED (29 Nov 2026, morning).** Subagent ran the amendment (did not contact the panel, ran no new episodes, modified no results files, did not commit; Buddy verified and committed). Wording only, answering Reviewer 3's one remaining item on the version at commit 4361a8d. Amended report: 297 lines, 57,821 bytes, SHA-256 d29d58c17fa5211b81f4a0c6da7c577f9b2a931567ae424281930c4cff4f33b5. JSON and script untouched (no number changed, no recomputation). Change: section 4.1 sentence replaced with "The paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 include zero on both endpoints. C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E."; status line now "Amendment Pass 5"; new section 14 logs the change with old and new sentences in full, the reason (old phrasing could be read as point-estimate membership in the INT CI; L-MN9 2.0209 and C-MN9-1 2.0239 sit below the INT peak-E CI [2.0266, 2.0555]), that his suggested merged wording was not adopted as written because it would misclassify C-GRN-4, and that no number changed. Section 13 left untouched as the historical record of Pass 4. Buddy's verification, all passed: report 297 lines / 57,821 bytes / SHA-256 match; git diff vs 4361a8d is exactly the three intended hunks (status line, section 4.1 sentence, new section 14); 0 em dashes, 0 en dashes, 0 AI names, 0 "we"/"our", closing sentence exact as final line, 4 meta-only "conclu" uses; the phrase "within the INT interval" now appears only in section 13 (Pass 4 record) and section 14 (quoting the old sentence). No episode data changed; no file under results/ touched; panel not contacted.
 Re-presentation of the Pass 5 report to Reviewers 3 and 2 now in progress. Reviewer 1's re-review continues on the Pass 4 report; his verdict joins as a check, and the Pass 5 wording change alters no number he is checking.
+
+**Reviewer 3 re-review of Amendment Pass 5: PASS (29 Nov 2026, about 06:39 WAT).** Browser task ran 06:26 to 06:39 WAT (cloud browser, Environment 1). Conversation "Review Amendment Passages (4)" (https://chatgpt.com/c/6b0bb312-3ee8-83ea-86d5-e064c27ae10d); no new chat started, account remains Free. His fetcher failed the identity check again (the download failed, and a second retrieval attempt failed because the environment could not resolve the host), so he could not compute the line count or SHA-256; he stopped as instructed and asked for the full verified text, which was pasted verbatim in three numbered parts (lines 1-99, 100-199, 200-297), receipt confirmed for each part, and he treated only the pasted text as the review target. No repo files edited. Full verdict text, verbatim:
+
+Reviewer 3 — Amendment Pass 5 re-review
+PASS
+
+1. Section 4.1 wording — confirmed.
+
+The sentence reads exactly:
+
+The paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 include zero on both endpoints. C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E.
+
+The ambiguity is resolved. The sentence now identifies what includes zero: the paired-difference confidence intervals, not the configuration point estimates' membership in the INT arm's own confidence interval. The table supports the distinctions:
+
+L-MN9, C-MN9-1 and C-MN9-5 have paired-difference CIs spanning zero for both endpoints.
+
+C-GRN-4 has positive paired differences on both endpoints, with both CIs above zero.
+
+The other controls have negative peak-E differences, spanning the stated range.
+
+2. Section 14 amendment log — confirmed.
+
+It records the previous and replacement sentences verbatim, explains the specific ambiguity in the old wording, identifies the relevant INT peak-E CI and the two point estimates below it, and explains why the proposed merged wording was not adopted: it would incorrectly classify C-GRN-4. The log accurately describes the correction without suggesting that the underlying classification or results changed.
+
+3. Numerical changes — confirmed on the supplied record.
+
+Section 14 explicitly states that no episode data and no previously reported numerical value changed. The Pass 5 change described there is a wording correction. The section 4.1 table and its numerical values are unchanged in the supplied report. I see no indication in the supplied amendment record of another numerical result being altered.
+
+This is a confirmation against the pasted report and its amendment record, not an independent Git diff or raw-data audit; the earlier commit-pinned fetch could not be verified.
+
+4. Verdict: PASS.
+
+The sole outstanding Pass 4 wording issue, R3 item 12, is satisfactorily resolved. I require no further changes to this analysis-and-results report for Amendment Pass 5. No rerun or numerical amendment is required.
+
+Q1 and Q2 from the Pass 4 review stand as previously given. This verdict is strictly the analysis-and-results review, not the separate gate decision.
+
+Note on his item 3: his no-other-number-changed confirmation was against the pasted report and its amendment record, not an independent Git diff or raw-data audit, because the commit-pinned fetch could not be verified. The project-side verification (Buddy's check of the git diff vs commit 4361a8d) is the diff check: exactly the three intended hunks, no other change.
+
+**Reviewer 2 re-review of Amendment Pass 5: PASS (29 Nov 2026, about 06:39 WAT).** Browser task ran 06:26 to 06:39 WAT (cloud browser, Environment 1). Conversation "ConnectomeToBehaviour Plan Review" (https://gemini.google.com/app/2ea60e6534c5fe87), signed in as Angelic Charles (visionbyangelic@gmail.com). No new chat started, no plan upgrade, no usage limit appeared. The full verified text was pasted verbatim in 3 parts (lines 1-99, 100-199, 200-297), Gemini confirming receipt of each part before the next was sent, and only the pasted text was treated as the review target. No repo files edited. Full verdict text, verbatim:
+
+Reviewer 2 Re-Review — Amended Part 7 Feeding Intervention Analysis (docs/part7_analysis.md, commit 820eaee8082a87ceee50ca0d8624fbf690167a47)
+
+Verdict: PASS
+
+My Pass 4 approval stands on this 297-line Amendment Pass 5 version (docs/part7_analysis.md, commit 820eaee8082a87ceee50ca0d8624fbf690167a47, SHA-256 d29d58c17fa5211b81f4a0c6da7c577f9b2a931567ae424281930c4cff4f33b5). All requested checks are verified below.
+
+Verification of Requested Checks
+1. Pass 4 Approval Stands
+
+Confirmed. Every item verified in Amendment Passes 1 through 4—including the Section 3 Holm ordering and Member 6 value (0.0016), removal of the pooled MN9 total column from Sections 2.1 and 2.2, the Member 4 TOST baseline (±2.24875 s from the Part 5 characterisation arm (a) mean 8.995 s), the seed-stratum bootstrap in Section 4.3, Disclosure (10) on seed 20261128 reuse, the independent-resampling gap CIs in Section 5, the unrounded TOST bounds (±0.5110750 rad and ±0.4387425 rad), Section 9 (§11) scoping boundaries, and deferred conclusions—remains intact and unaltered.
+
+2. Section 4.1 Summary Sentence
+
+Confirmed. Section 4.1 now reads:
+
+"The paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 include zero on both endpoints. C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E."
+
+This accurately matches the Section 4.1 table:
+
+L-MN9: peak E [minus 0.0529, 0.0074], mean E [minus 0.3290, 0.1270] (both include zero).
+
+C-MN9-1: peak E [minus 0.0474, 0.0055], mean E [minus 0.3555, 0.0853] (both include zero).
+
+C-GRN-4: peak E plus 0.0144 [0.0032, 0.0321], mean E plus 0.2282 [0.1380, 0.3586] (above INT on both endpoints).
+
+Remaining controls (C-MN9-2, C-MN9-3, C-MN9-4, C-GRN-1, C-GRN-2, C-GRN-3, C-GRN-5): all sit below INT, spanning 0.0802 rad (C-GRN-1) to 1.0563 rad (C-GRN-2), i.e., 0.08 to 1.06 rad on peak E.
+
+3. Section 14 Amendment Pass 5 Log
+
+Confirmed. Section 14 (Amendment pass 5, dated 29 Nov 2026, matching the status line on line 3) reproduces both the old and new three-sentence passages verbatim, accurately explains why the prior phrasing ("sit within the INT interval") risked being misread as point-estimate membership inside the INT arm's own CI (whereas L-MN9 2.0209 rad and C-MN9-1 2.0239 rad sit below the INT peak-E CI [2.0266, 2.0555]), and correctly notes why C-GRN-4 remains separated in its own sentence.
+
+4. Number Stability
+
+Confirmed. No episode data, table entry, confidence interval, p-value, TOST bound, or SHA-256 hash for work/part7_analysis_values.json or work/part7_analysis.py changed between Pass 4 (4361a8d) and Pass 5 (820eaee).
+
+In short: PASS. His Pass 4 PASS stands on the Pass 5 version; the section 4.1 sentence and section 14 log are confirmed correct; no other number changed. His Q1/Q2 answers from the Pass 4 re-review stand and were not re-answered, as instructed.
+
+**Panel state on the Pass 5 version (commit 820eaee, SHA-256 d29d58c1...): Reviewer 2 PASS and Reviewer 3 PASS.** The analysis review is complete on the R2/R3 side; their Q1/Q2 answers stand. Reviewer 1's re-review of the Pass 4 report is still in progress; his verdict joins as a check (the Part 6 pattern) and does not gate the analysis. Next: conclusions are written once his verdict is in (or, per the standing delegation, when the panel review completes), then the Part 7 gate (full panel plus the owner's explicit approval).
