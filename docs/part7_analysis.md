@@ -1,6 +1,6 @@
 # Part 7 feeding intervention: analysis
 
-Status: analysis complete, amended (Amendment Pass 4, 29 Nov 2026, awaiting re-review). This report states the results of the Part 7 feeding intervention experiment and stops there.
+Status: analysis complete, amended (Amendment Pass 5, 29 Nov 2026, awaiting re-review). This report states the results of the Part 7 feeding intervention experiment and stops there.
 
 What I analysed: 13 configurations (INT intact; L-MN9; L-GRN; C-MN9-1 to C-MN9-5; C-GRN-1 to C-GRN-5 matched controls), all in the arm (a) closed loop configuration. Frozen evaluation: 260 episodes, seeds 5200 to 5219 shared, under the frozen decoder (r_hi 172.64875034982174 Hz). Refit evaluation: 220 episodes, seeds 5300 to 5319 shared, each non-degenerate configuration under its own r_hi^X. L-GRN is degenerate (r_hi 0.0 Hz) and ran no refit evaluation episodes. INT has no refit evaluation episodes either, since its refit is the section 4 calibration itself. Calibration: 120 episodes, seeds 5400 to 5519.
 
@@ -133,7 +133,7 @@ Differences are the configuration minus INT, with 95% bootstrap CIs. Secondary a
 | C-GRN-4 | plus 0.0144 [0.0032, 0.0321] | plus 0.2282 [0.1380, 0.3586] |
 | C-GRN-5 | minus 0.2895 [minus 0.3354, minus 0.2511] | minus 1.1611 [minus 1.2563, minus 1.0360] |
 
-L-MN9, C-MN9-1 and C-MN9-5 sit within the INT interval on both endpoints (their CIs include zero). C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E.
+The paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 include zero on both endpoints. C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E.
 
 ### 4.2 Lesion comparisons, refit variant (secondary, no p-values)
 
@@ -287,5 +287,11 @@ Amendment Pass 4, 29 Nov 2026, answering Reviewer 1's remaining items on the ver
 6. Section 4.1 wording (Reviewer 1 item 8): the summary sentence now names L-MN9, C-MN9-1 and C-MN9-5 as sitting within the INT interval on both endpoints, and the remaining controls as sitting below INT by 0.08 to 1.06 rad on peak E. The previous sentence wrongly included C-MN9-1 and C-MN9-5 among the controls sitting below INT and gave the range from 0.02.
 7. Member 6 wording (Reviewer 1 item 9): the section 3.2 member 6 bullet now says the sharp null is rejected at Holm-adjusted p = 0.0016, instead of saying the difference from zero is real by the permutation test.
 8. TOST bounds unrounded (Reviewer 1 verification note): section 1, section 3.2 and section 7(b) now state the bounds unrounded (peak E 0.5110750 rad, mean E 0.4387425 rad), computed from the unrounded INT frozen means (2.0443001 and 1.7549701 rad). The script used these exact bounds for every TOST assessment all along; the report had printed the rounded forms 0.5111 and 0.4387. No TOST outcome changes: member 6 stays equivalent on peak E, member 7 stays not equivalent on mean E, and members 3, 8 and 9 are unchanged.
+
+## 14. Amendment pass 5
+
+Amendment Pass 5, 29 Nov 2026, answering Reviewer 3's one remaining item on the version at commit 4361a8d, which Reviewer 2 passed. The change below states what changed and why. No episode data changed. No previously reported number changed value.
+
+1. Section 4.1 wording (Reviewer 3 item 12): the summary sentence now reads: "The paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 include zero on both endpoints. C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E." The previous sentence read: "L-MN9, C-MN9-1 and C-MN9-5 sit within the INT interval on both endpoints (their CIs include zero). C-GRN-4 sits above INT on both endpoints. The remaining controls sit below INT by amounts ranging from 0.08 to 1.06 rad on peak E." The old phrasing could be read as saying the three point estimates lie inside the INT arm's own confidence interval, but the frozen peak-E means for L-MN9 (2.0209) and C-MN9-1 (2.0239) sit below the INT peak-E CI [2.0266, 2.0555]; the new phrasing states the statistical basis plainly, that the paired-difference CIs include zero. The classification is unchanged: the paired-difference CIs for those three configurations include zero on both endpoints. His suggested merged wording was not adopted as written, because calling the other controls below INT would misclassify C-GRN-4, which sits above INT on both endpoints, so the C-GRN-4 sentence stays as its own sentence.
 
 Conclusions wait for the panel review of this analysis.
