@@ -1568,3 +1568,131 @@ Optional.
 My check on his one finding: the wrong cell was in the copy I pasted to him, not in the extract file. The pasted copy gave seed 5218 C-GRN-3 as 0.4623035413, which is seed 5219's value; the extract file carries 0.4524215091, and the values JSON gives 0.4524215090569476, exactly the value he inferred. I checked all 80 seed lines for members 6 to 9 in the extract against the JSON: 0 mismatches. The file's SHA-256 still matches the Pass 4 record (93eade97a...), so the file needs no correction; the error was mine in the pasted copy, and he caught it from the d_j inconsistency. The report needs no change, and his PASS stands as given. One small point on his item 8: the standalone "0.4387" that remains in the report is in section 13's change log (line 289), recording what the report used to print, not in any governing statement. His optional note (a one-line disclosure that the lesion arms in members 8 and 9 have zero variance) is recorded, not applied: the report is closed and the note is optional. One procedural note: the header-only messages I sent before parts 1 and 2 each cost a wasted reply, which spent free messages; next time the part goes in the same message as its header.
 
 **The 7b draft check is still to come (30 Nov 2026, about 19:45 WAT).** Right after the Task 1 verdict, his free usage ran out: the page shows "You are out of free messages until tomorrow at 12:30 AM" and the retry buttons are disabled. No upgrade, no retry. The 7b draft briefing was never sent and the draft was never fetched, so there is no 7b verdict yet. Next reset: 1 Dec at 00:30 AM. The check resumes after the reset; whether it resumes in this same new chat or a fresh one is decided then, under my rule to start a new chat when his usage is back.
+
+**Claude's check of the amended 7b draft: REQUIRE CHANGES (1 Dec 2026, about 00:45 WAT).** I collected his check in a new chat (https://claude.ai/chat/ed8deb27-68c7-4865-b84b-818a471c868e), per my rule; the previous chat (809d7699) was not opened. The browser ran 00:38 to 00:45 WAT, Environment 1, Free plan, no upgrade. He fetched the draft himself from the raw URL at commit 1170d66 and confirmed 303 lines and SHA-256 83cb415f…d8097a8d937, 98,771 bytes. Most of the 16 required changes are addressed, and he agrees with the decouple decision as implemented, but he found three blockers. His verdict, verbatim:
+
+"Verdict: REQUIRE CHANGES.
+
+The file I fetched matches: SHA-256 83cb415f…d8097a8d937, 303 lines, 98,771 bytes, checked with sha256sum and wc -l on a curl of the pinned URL.
+
+Most of the 16 items are addressed. But I found two design problems that block the freeze, one in the amended arm (b) and one in the aDN lesion, plus several smaller gaps.
+
+Blockers I found beyond the 16 items
+
+B1. Arm (b), as amended, reproduces arm (a) exactly, so the (a) vs (b) test cannot discriminate.
+
+Section 5 has arm (b) replay arm (a)'s "full sensory drive … at the same seed", with the JON and sugar-gate schedules both replayed.
+Section 3 P6 requires the stack to be bit-deterministic: the same seed and the same drive give the same spikes.
+The brain therefore sees identical input and gives identical spikes, and the decoder gives identical commands. A deterministic body then follows an identical trajectory.
+So all 20 paired (a) − (b) differences are exactly 0 by construction. The sign-flip p-value is 1.0, and TOST "equivalence" passes on a zero-width interval. Section 8.2 would then return "no feedback-sustained walking demonstrated", and section 10 would license "The assembled loop did not sustain feedback-driven walking." That would be a guaranteed result, not a measurement.
+The earlier pulse-only open control (Part 2b) did not have this problem. The amendment to ChatGPT #2 introduced it.
+The fix needs a design decision from you. Options: replay a different seed's closed-loop schedule (a derangement fixed in advance), give arm (b) its own seeds with a stated pairing, or keep same-seed replay but declare it a determinism check rather than a test and drop (a)-vs-(b) from the Holm family and the walking claim.
+
+B2. The L-aDN lesion may not reach the decoder.
+
+The decoder reads pooled aDN1 + aDN2-left spike counts (section 2). L-aDN applies block_output() to those same two neurons.
+Section 2 says block_output() zeroes outgoing weights, "not a silencing of its inputs".
+Unless the frozen implementation also changes the monitored or decoded spikes, or there is recurrence back onto those neurons, their firing is unchanged. The decoder output, the body trajectory and every endpoint would then be identical to intact. The five controls touch no readout neurons either.
+The result would again be a built-in null, reported as "equivalence demonstrated".
+I can't see the implementation, so this may be answered by a mechanism the draft simply doesn't state. It needs stating, plus a non-outcome premise check. For example: under scripted JON drive, brain-only, the lesioned pooled aDN rate and decoder input differ from intact. That check would sit next to P1–P6.
+
+B3. The aDN fall detector has no false-fall rate, and the "before" rule has no lag bound.
+
+Section 6.4 calls a halving "well outside the per-chunk count noise" and scans from contact to chunk 99 (up to about 75 chunks).
+At a pooled baseline of about 46 Hz (about 4.6 spikes per chunk), "below 50% for 2 consecutive chunks" means two chunks with 2 or fewer spikes. Under Poisson counts that is about 2.6% per chunk pair, and about 85% for at least one such run in 70 chunks. That is my calculation, and real driven firing is probably more regular than Poisson. But the draft only asserts the margin.
+Nothing requires the fall and the halt to be near each other. A noise dip at chunk 40 followed by a halt at chunk 90 reads as "aDN fall precedes body halt".
+Fix: register a false-fall rate estimated from existing Part 2b closed-loop aDN series, which are non-Part-7b data, and a maximum fall-to-halt lag for the "precedes" reading.
+
+The 4 Gemini changes
+
+Anchor order and 12.7 vs 10.7 mm/s: addressed.
+Section 5.2 runs seeds 8000–8004 first, before the rest of arm (a) and before arm (b). Section 8.1 matches this.
+Section 8.1 names three values with their windows: "12.7 mm/s … the anchor's reference", 10.7 as a standing-start window average, and 1.155 mm per chunk (11.55 mm/s) as a different episode.
+The arithmetic checks out: 3.21 mm / 0.3 s = 10.7, and 1.272 mm per chunk = 12.72 mm/s.
+
+Intervention seeds and L-aDN conditional on the halt source: deliberately not applied. Sections 1, 5.3 and 8.5 state "not conditional on a halt source". I think that is justified; see the decouple section below.
+
+Section 6.4 cross-reference: non-application is justified.
+6.4 says "the section 6 endpoint 5 halt chunk (velocity below 0.5 mm/s for at least 2 chunks)". Endpoint 5 is the halt-latency endpoint that defines that chunk.
+6.4 says "the chunk at whose end the event state is first ON (section 6 endpoint 6)". Endpoint 6 is contact occurrence and contact chunk.
+Both pointers are correct, so re-pointing to endpoint 6 would have broken the halt-chunk reference.
+
+Seed-check script: addressed. Section 12 item 7 names repo/scripts/check_7b_seeds.py. Its checks are pairwise block disjointness against the prior registries, and a scan of repo/results confirming every seed used is inside a listed block and none is in 8400–8499.
+
+The 12 ChatGPT changes
+
+Substantive:
+
+Halt readings cover every outcome: addressed, one wording residual.
+Section 6.4 has seven exhaustive and mutually exclusive readings. They include "Contact, no valid baseline", "Valid baseline, aDN fall, no body halt" and "Valid baseline, body halt, no aDN fall".
+The 6.4 text is ordering-only: "it does not identify a halt source or establish a brain-side halt mechanism".
+Residual: the section 10 row for body-halt-first says "consistent with the feedback latch, not with a brain-side halt". An ordering cannot rule a brain-side halt out. Trim it to "consistent with the feedback latch".
+The sentence in 6.4 calling a fall "compatible with the driven network inhibiting the descending pathway" should also be trimmed.
+Section 10's rows say "in a majority of contacting episodes" but don't say what applies when no reading has a majority.
+
+Open-loop sugar-gate schedule: addressed in wording, but see B1. Arm (b) replays arm (a)'s schedule. It runs sugar OFF if arm (a) had no contact. Sections 1, 2.1, 5 and 5's note (ii) are consistent.
+
+(a) vs (c) decision rule: addressed. Section 8.2 gives "differs", "equivalent" and "inconclusive", with a Holm and TOST basis and a matching row in section 10.
+
+Anchor values and the discrepancy rule: addressed.
+Section 8.1 sets the discrepancy threshold at 2 mm/s and notes "the band's maximum in-band deviation is 3.175 mm/s". The 25% band is 9.5–15.9, so the rule is now reachable inside it.
+The 11.55 vs 12.7 confusion is resolved by the three-window table.
+
+Exchangeability and bootstrap unit: addressed. Section 7 states sign-exchangeability per member and says "Sharing seed values does not by itself establish sign-exchangeability". It also states the bootstrap unit per design.
+Caveats: the lesion sign-flip is justified only by "paired-seed design and the matched-control construction". That is weak, but the draft says so and gives a fallback label.
+Section 7 says "all six configuration outcomes per seed", while there are seven configurations. This is fine if INT is excluded from the contrast, but the TOST bound uses the intact mean, so say which resample covers it.
+
+Target named as selected aDN1 + aDN2-left: addressed. Sections 5.3, 8.4, 10 item 9 and the section 10 table all use it. One stray phrase remains in section 1: "estimates E-Pathway for walking, for the aDN pathway". Reword it.
+
+Clarifications:
+
+Precision and N rule: partially addressed.
+The variance is taken from arm (a) across seeds, but no formula links it to the variance of the lesion contrast (L-aDN minus the mean of five controls).
+N rises in steps of 5 while the extension block is 8210–8219, ten seeds, and it isn't said that N = 25 uses 8210–8214.
+
+P5 toggle probe: partially addressed.
+The seed is unallocated. It cites "the Part 2b probe's form at seed 4102", which is Part 2b's block and not in section 7's table. If it runs at 4102, the section 12 seed script will flag it.
+The sugar-contact chunk index in the "scripted contact event" is not given.
+"Exact per-chunk JON spike counts and aDN counts across the two toggle runs" is ambiguous. The two runs differ in sugar, so their aDN counts need not match each other. State the reference for exactness.
+
+Matched-control algorithm: partially addressed.
+The distance metric, standardisation, assignment rule and tie-break are now fixed.
+The random component is undefined. Matching by nearest distance without replacement is deterministic, so what do sub-seeds 8301–8399 draw?
+How many candidate sets one sub-seed generates, and the RNG, are unstated.
+As written it isn't reproducible.
+
+What counts as successful walking: partially addressed, inconsistent.
+Section 6 defines it as (a) > (b) on both graded endpoints under Holm AND contact in at least half of arm (a)'s episodes.
+Section 10 item 7 says graded separations count as walking only when "contact occurrence, halt latency, halt-context reading" also show it. "Halt-context reading" is a leftover term that no longer exists as an endpoint.
+There is no per-episode rule for the lesion arms. Section 5.3's "if the lesion stops walking entirely" needs one, for example the anchor's mean travel above 0.5 mm per chunk.
+Unify these.
+
+OPEN-1 freeze condition and completion: addressed.
+OPEN-1 is resolved as measurement-only, and section 12 item 1 and section 8.5 agree.
+One wording quibble: item 1 says the expert check is "open before approval", but it sits at item 8, after the tag.
+
+Section 9 obligations vs completion: mostly addressed, one conflict.
+Statuses are explicit and the three levels of 8.5 are consistent with them.
+The same paragraph says absences are recorded "at the Part 7b gate" and then "at the Part 8 gate". Choose one.
+
+The decouple decision
+
+I agree with decoupling as implemented.
+
+The lesion estimates E-Pathway for walking. That inference doesn't depend on a halt source, and conditioning it on one would hold the freeze hostage to an unresolved OPEN.
+Gemini's underlying worry is covered by three things: the scoping statement "No halt-pathway claims", "halt test is not applicable" when walking stops, and the instruction that no report present these results as answering RQ-C4 in full.
+The real dependency is B2, not the halt source.
+Section 6.4 says halt readings are read "for the intervention, from each configuration's episodes". Section 5 and section 8.3 read them from arm (a) only. Pick one. I'd suggest arm (a) only, so the intervention stays walking-only.
+The report should say this freeze discharges only the walking half of plan §3.2 item 7.
+
+Other fixes
+
+Section cross-references: section 1 ("arm (c) (section 5.1)") and section 2.3 ("touch pulse … (section 5.1)") point to run integrity, but arms and the pulse are in section 5.
+Section 2.3 cites "run integrity, section 5.2", which is the run-order subsection. Run integrity is 5.1.
+Section 2.3 says "Only section 2 settle failures", while section 5 says "section 2.3". Section 2.3 here is Provenance. The settle rule is in section 2 (Part 4 §2.3).
+Section 6's "section 5.2 metrics" means plan §5.2.
+The opening says no trial may run until the checklist is complete, but P5 and P6 are runs inside the checklist. Say they are engineering runs and not trials.
+
+Once B1, B2 and B3 are resolved and items 7–10 and the wording fixes are in, I'd expect PASS on a re-check."
+
+I checked his three blockers against the draft before recording: arm (b) does replay the paired arm (a) episode's full sensory drive at the same seed (section 5), and the draft's own determinism statement (section 3) says all variation enters through the brain seeds, so his B1 follows from the draft's text; block_output() does zero outgoing weights without silencing the neurons' inputs (section 2), and L-aDN applies it to aDN1 and aDN2-left, the same two neurons the decoder reads (section 5.3), so his B2 follows too; and the 50% fall threshold is stated as "well outside the per-chunk count noise" with no false-fall rate registered (section 6.4), which is his B3. The verdict is REQUIRE CHANGES, so the draft stays DRAFT, not approved and not frozen, and no trial runs under it. The first blocker needs my decision before the next amendment pass: replay a different seed's schedule, give arm (b) its own seeds, or declare the same-seed replay a determinism check and drop (a) vs (b) from the Holm family and the walking claim. Once the three blockers, items 7 to 10 and the wording fixes are in, he expects PASS on a re-check.
