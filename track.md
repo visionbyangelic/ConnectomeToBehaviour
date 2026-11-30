@@ -1493,3 +1493,78 @@ c09921f -> e7ab9f1
 **The 7b draft amended on the two reviews (30 Nov 2026, about 16:10 WAT).** I amended the draft on Gemini's and ChatGPT's reviews, both REQUIRE CHANGES, with Angelic's decision to decouple: the halt measurement stays measurement-only and the aDN walking intervention runs independently as part of the freeze. The changes: the halt readings are now seven exhaustive categories with a valid-baseline rule of 20 Hz; the open-loop arm replays the full sensory drive (JON and sugar-gate schedules together); the (a) vs (c) decision rule is added; the anchor values are reconciled with their windows (12.7 mm/s is the Part 2b battery episodes' chunks 10-19 mean, 10.7 mm/s is the Part 1b standing-start average, 1.155 mm per chunk is the long episode's late travel) and the anchor metric is the mean forward velocity over chunks 10-19, with the discrepancy rule replaced by a reachable 2 mm/s threshold inside the band; the exchangeability rationale is rewritten and the lesion analysis uses seed-level contrasts; the precision and sample-size rule is operational with the extension seeds fixed as 8210-8219; the P5 toggle probe protocol is fixed; the matched-control procedure names its distance metric and assignment rule; successful walking is defined operationally; the section 9 obligations carry explicit statuses; and the seed registry is confirmed by script (repo/scripts/check_7b_seeds.py, both checks pass, 28 blocks, no overlaps). Two points I settled while amending: the extension seeds are 8210-8219, which are unallocated and unused in any run artefact (8200-8209 stays with the refit calibration counterparts, since its assignment is ambiguous); and seed 0, used by a Part 2 smoke run that predates the seed registry, is recorded in the script as a pre-registry exception, with no new use permitted. One of Gemini's required changes was not applied as written: the section 6.4 cross-reference to endpoint 5 stands, because endpoint 5 is Halt latency, which defines the halt chunk, and endpoint 6 is contact occurrence. The draft is still DRAFT, not approved and not frozen. Claude's check joins at 19:20 WAT.
 
 **Claude new-chat rule (Angelic, 30 Nov 2026, 16:22 WAT).** When Claude's free usage is back, I do not keep texting the same Claude chat, it keeps hitting the limit; I start a new chat instead. The 19:25 collection runs in a new chat; the old chat (e3e2b04f) is retired for this work.
+
+**Reviewer 1 re-review of the Part 7 report: PASS, as a check (30 Nov 2026, about 19:45 WAT).** I collected his re-review in a new chat (https://claude.ai/chat/809d7699-c380-4722-be30-7928342d0ff6), per my rule; the old chat (e3e2b04f) was not opened. The browser ran 19:31 to 19:45 WAT, Environment 1, Free plan, no upgrade. He fetched the report himself at commit 4281665c and confirmed 327 lines and SHA-256 da3a85b9f2f2e8a38aa6e2c3aa7d6fe1aa2770fbd3f1da27341a8c1f95972ffa, confirmed receipt of all three parts of the recompute extract in full, recomputed from the pasted per-seed values, and gave PASS on the report. His verdict, verbatim:
+
+"Verdict: PASS on the report, with one correction needed to the extract file, not to the report.
+
+Recomputed strictly from the pasted values, Member 9 does not reproduce until one cell in the extract is corrected: seed 5218, C-GRN-3 for mean E. The report's own tables show that the report is right and the extract is wrong at that cell. Details are in section 1.
+
+1. Member 9, recomputed from the pasted per-seed values
+
+Quantity | Stated | From pasted values | With seed 5218 C-GRN-3 corrected
+Lesion mean | −1.179476e-06 | −1.179476e-06 | same
+Pooled control mean | 0.9578040304 | 0.9579028508 | 0.9578040
+Difference | −0.9578052099 | −0.9579040302 | −0.9578052
+Mean of stated d_j | −0.9578052099 | n/a | n/a
+
+The one discrepancy.
+• At seed 5218 the stated d_j is −0.8023889614, but the five listed controls give −0.804365368.
+• The five listed controls sum 0.009882 too high.
+• C-GRN-3 for seed 5218 (0.4623035413) is identical to seed 5219's value to ten digits, so it looks like a copy error in the extract.
+
+Why I think the extract is wrong and the report is right.
+• Section 3.1 gives the C-GRN-3 mean-E set mean as 0.4248. The extract's column mean is 0.4253, and lowering that one cell by 0.009882 gives 0.42483.
+• The other 19 per-set means in section 3.1 (peak and mean E, both MN9 and GRN) match the extract exactly at four decimals.
+• The implied correct value is about 0.4524215. That is my inference, not something I read from the JSON, so please confirm it there and correct the extract.
+
+Impact on the Member 9 line. If the listed value had been right instead, the table would print −0.9579, not −0.9578. The report is evidently built from the correct data, so no change is needed to it.
+
+Intervals.
+• 95% CI: stated [−0.9992, −0.9135]. With the stated d_j and 400,000 resamples I get about [−0.9990, −0.9130].
+• 90% CI: stated [−0.9930, −0.9205]. I get about [−0.9928, −0.9206].
+• The two agree to within about 0.0003, which is bootstrap noise at B = 10,000. I can't reproduce the exact endpoints without your RNG stream.
+
+The Member 9 line in section 3.2 is correct.
+• The unrounded bound 0.4387425 is right: 25% of 1.7549701 is 0.438742525, and the extract's 0.4387425151 is 25% of 1.75497006. Both round to 0.4387425.
+• The claim 'far outside ±0.4387425, equivalence not demonstrated, claimed under Holm' holds. The CI's nearer end is about 0.92 from zero, more than twice the bound.
+
+Everything else from the extract (Members 1–8). All point estimates match. The permutation p-values agree within Monte Carlo noise. The Holm-adjusted values (0.000899910009, 0.001599840016, 0.1453854615) match, and all four TOST outcomes (Members 6–9) are consistent.
+
+2. Your eight items
+I'm going by your description of my items. I don't have my original review text in this chat.
+1. Seed 20261128 reuse (timing and qualified section 1 wording): addressed.
+• Section 1 now names the reuse as the one disclosed exception.
+• Disclosure 10 declares it as an explicit registry exception, says the seed was fixed before the script's first run, and leaves any remaining handling to the panel.
+• I can confirm the statements are present. I can't verify the timing claim itself.
+2. TOST code-vs-rule and script hash: addressed. Section 1 cites the script SHA-256 (matching your extract header). Section 7(b) states that the hard-coded values are the same as the values the script computes.
+3. Gap CIs: addressed. Section 5 now says independent resampling within each variant and 'paired by configuration'. It explains that the gap CIs are differences between the paired-bootstrap intervals, not intervals computed from the episode-level differences.
+4. Refit 100-chunk mean E superseded: addressed. The statement appears in section 5 and section 7(f).
+5. M5 and M6 in section 6, M2 analogue labelled: addressed. M5 is assessed in the characterisation report and not re-assessed here, M6 is diagnostic-only with no registered inference, and the M2 analogue is labelled an unregistered operationalisation.
+6. Section 4.1 sentence: addressed in its Pass 5 wording.
+• It no longer says 'within the INT interval'. It now says the paired-difference CIs for L-MN9, C-MN9-1 and C-MN9-5 are all entirely inside the INT interval.
+• I checked this against the table: all six intervals include zero.
+• C-GRN-4 is above INT on both endpoints.
+• The remaining controls sit 0.0802 to 1.0563 rad below INT on peak E, which is '0.08 to 1.06'.
+7. Member 6 bullet: addressed. It reads 'the sharp null is rejected at Holm-adjusted p = 0.0016'.
+8. TOST bounds unrounded: addressed. 0.5110750 and 0.4387425 appear at lines 19, 103, 106, 108 and 211. The only remaining '0.4387' is the four-decimal display in the section 3.2 summary table, which rounds 0.4387425 correctly.
+
+3. What I did and did not check
+Checked.
+• I fetched the report at commit 4281665c and confirmed 327 lines and SHA-256 da3a85b9…72ffa.
+• I recomputed Members 1–9 from your pasted per-seed values, using my own RNG.
+• I cross-checked section 3.1 and section 4.1 against the extract and against each other.
+• I read sections 1, 3, 4.1, 5, 6, 7, 10 and 13–14 of the report.
+Not checked.
+• The pasted extract's 261-line count.
+• The hashes of the values JSON, the script, analysis.py and the preregistration. I only confirmed the report quotes them consistently with your header.
+• That the script reproduces the JSON.
+• Pass 4 items 1 and 2 beyond the text of the report: I could not recompute the 22 gap CIs without episode-level data.
+• The 90% CIs for Members 3–5, and the contact-duration bound figures.
+• Section 15, as agreed.
+Optional.
+• A one-line note in the disclosures that the lesion arms in Members 8 and 9 have zero variance (identical values at every seed)."
+
+My check on his one finding: the wrong cell was in the copy I pasted to him, not in the extract file. The pasted copy gave seed 5218 C-GRN-3 as 0.4623035413, which is seed 5219's value; the extract file carries 0.4524215091, and the values JSON gives 0.4524215090569476, exactly the value he inferred. I checked all 80 seed lines for members 6 to 9 in the extract against the JSON: 0 mismatches. The file's SHA-256 still matches the Pass 4 record (93eade97a...), so the file needs no correction; the error was mine in the pasted copy, and he caught it from the d_j inconsistency. The report needs no change, and his PASS stands as given. One small point on his item 8: the standalone "0.4387" that remains in the report is in section 13's change log (line 289), recording what the report used to print, not in any governing statement. His optional note (a one-line disclosure that the lesion arms in members 8 and 9 have zero variance) is recorded, not applied: the report is closed and the note is optional. One procedural note: the header-only messages I sent before parts 1 and 2 each cost a wasted reply, which spent free messages; next time the part goes in the same message as its header.
+
+**The 7b draft check is still to come (30 Nov 2026, about 19:45 WAT).** Right after the Task 1 verdict, his free usage ran out: the page shows "You are out of free messages until tomorrow at 12:30 AM" and the retry buttons are disabled. No upgrade, no retry. The 7b draft briefing was never sent and the draft was never fetched, so there is no 7b verdict yet. Next reset: 1 Dec at 00:30 AM. The check resumes after the reset; whether it resumes in this same new chat or a fresh one is decided then, under my rule to start a new chat when his usage is back.
