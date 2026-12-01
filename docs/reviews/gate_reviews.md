@@ -3540,3 +3540,193 @@ Item-by-item verdicts:
 Overall Verdict on Amended Draft (commit 6b9aa48): REQUIRE CHANGES. "The draft is nearly ready for freeze — all major structural, statistical, and blocker issues (B1, B2, B3, O1-O4, Items 7 and 9) are resolved cleanly — but four small, concrete text fixes are needed before approval and tagging: (1) Section 1 ("What the intervention arms certify, and what it does not"): Update "and the open-loop replay arm (b) is the RQ-P3 instance (plan section 2.3)" to include the bundle qualification ("the own-vs-foreign sensory-history bundle of section 5"), matching §1's first bullet, §5, §8.2, and §10. (2) Section 2.3 ("Provenance, in the required words"): Replace "they become E2 only to the extent the Part 7b separation results support it, under section 10's permitted wording" with §10's actual wording rule ("they support an E-Pathway limited topology-contribution claim only to the extent the Part 7b lesion separation results support it, under section 10's permitted wording"), because E2 does not appear anywhere in §10. (3) Section 3 (P5, "Toggle equivalence probe") and P7 ("Lesion premise check"): In P5, add one sentence noting explicitly that simultaneous mid-run JON + sugar toggling is not exercised [...] and extend the probe so the chunk-10 sugar gate transitions under active JON drive (e.g. JON ON in chunks 8-15). In P7, state the exact discrete EMA update formula from src/first_loop/decoder.py and note that because the intact command saturates at R_SAT_HZ = 40 Hz after the initial ramp-up chunks, L-aDN must pull pooled firing meaningfully below 40 Hz during chunks 0-19 to achieve the > 25% mean-command reduction. (4) Section 7 ("Cyclic-shift dependence, stated in advance"): Add a brief clause clarifying that the conservativeness [...]. Document Status: DRAFT — reviewed, not approved, not frozen. No trial may run until the Section 12 freeze checklist is complete [...]"
 
 My check on his verdict (verified against the file at 6b9aa48, src/first_loop/decoder.py and docs/resting_acceptance_test.md before recording): B1 is now ACCEPTED as implemented, with one small wording fix in section 1. The section 1 first bullet already says "under the fixed derangement of section 5" and describes the comparison as open-loop replay of another episode's sensory drive, while line 24's "the open-loop replay arm (b) is the RQ-P3 instance (plan section 2.3)" lacks the bundle qualification, so the fix is right. B3 PASS is right (his Wilson intervals and Poisson figures match my own recomputation exactly). 1.1, 1.3, 1.4, 2.1, 2.3, items 7 and 9, section 12 item 2, O1, O2, O3 and the structural fixes all PASS and check out against the file. 1.2 REQUIRE CHANGES is right and agrees with ChatGPT's 1.2 in substance: the telescoping arithmetic is correct for an additive schedule main effect, and the conservative claim needs the positive-coupling qualification, which is the lighter version of ChatGPT's fix (state the additive separability as an assumption). 2.2 REQUIRE CHANGES is right: decoder.py states the exact update (alpha = 1 - exp(-duration_s / tau), tau 0.2 s, dt 0.1 s, so alpha about 0.3935; R_ON 2.0 Hz, R_SAT 40.0 Hz; amplitude = clip((rate_ema - 2) / 38, 0, 1)), and recomputed with the frozen constants under his immediate-jump assumption the intact mean command over chunks 0-19 is about 0.95 (he said roughly 0.90 to 0.93), pinned at the ceiling from chunk 4 onward, 16 of 20 chunks, so a greater than 25% drop needs pooled firing below about 28 Hz; his direction is right and the compression is if anything stronger than he states. The draft's "the mean over chunks 0-19 is below the ceiling" is literally true (0.95 is below 1.0) but understates the compression, so the fix stands (state the exact formula and the ceiling-compression caveat). Item 8 REQUIRE CHANGES is right: P5 has JON OFF in chunks 6 to 19 while the sugar gate toggles at chunk 10, and Part 2b's probe toggled JON only once, so simultaneous JON and sugar toggling, part of the walk/halt pattern, is probed nowhere; extending P5 with JON ON in chunks 8 to 15 closes the gap. The wording fix is right: "E2" appears nowhere in section 10 (its only occurrence in the draft is line 52 in section 2.3), while section 10 assigns E-Pathway with the plan section 5.6 limited topology-contribution wording. O4 PASS on the mechanics is right (his step-by-step Holm check is correct: the two (a) vs (c) members achieve the minimum p-value 1/10001, below alpha/6, given arm (a) walks and arm (c) does not), but it does not settle ChatGPT's wording objection: "cannot fail" still asserts a fact about the observed data that the design does not logically guarantee (it depends on every arm (a) episode walking), so the consequence must still be stated conditionally; the conditional fix satisfies both verdicts. Even with a few zero-difference episodes the p-values stay tiny (ties still pass alpha/6), so the practical risk is negligible, but the wording fix stands. The extra wall-clock note is right: section 2.4's projection covers only the 200 evaluation episodes and omits P3 and P6; the resting record shows P3 episodes are 30 chunks, so his 20 to 30 minute figure for the two together is right, and the fix is a parenthetical. The draft stays DRAFT, not approved, not frozen. Next: Claude's re-check resumes about 16:55 WAT after his free-message reset; the draft is amended once all three verdicts are in, then the freeze needs Angelic's explicit approval.
+
+**Claude's re-check of the third-pass draft (1 Dec 2026, about 17:05 WAT).** REQUIRE CHANGES, seven items. Resumed in the preserved chat (https://claude.ai/chat/651ebd2b-6e15-499a-b44b-79e73e0b232c) after his free-message reset at 4:50 PM WAT; the four draft parts were already pasted there and he had acknowledged each part. The END OF DRAFT prompt was re-run at about 4:58 PM WAT and his reply generated in full. Free plan, no upgrade was clicked (an upgrade dialog that appeared afterwards was dismissed). His free messages are exhausted again until 9:50 PM WAT. He fetched the draft himself from the pinned URL and confirmed 329 lines and SHA-256 6572fdfac9f6f915b3a9d2943daf48474214a54c4da5d340900764399b70d451; I verified the file myself at 329 lines, SHA-256 6572fdfa, so the review is on the full content. His verdict reads verbatim:
+
+Re-check verdict on the amended Part 7b draft (commit 6b9aa48)
+
+Overall verdict: REQUIRE CHANGES.
+
+Most of the amendments hold. Seven items need fixes, and none of them needs a design rethink. This is a reviewer verdict on the draft only. It does not approve the preregistration, authorise a tag, permit trial runs, or replace Angelic's approval at the gate. The draft remains DRAFT.
+
+Step 0: fetch and integrity
+- I fetched the pinned URL and also pulled it with curl. The file is 329 lines and the SHA-256 is 6572fdfac9f6f915b3a9d2943daf48474214a54c4da5d340900764399b70d451. Both match.
+- I read the pasted Parts 1-4 against the fetched file and found no divergence.
+- I did not byte-diff the paste, because I only had the pasted text to compare against. My review rests on the fetched file, and the paste reads identically.
+- I also fetched your gate log and read the third-amendment entry.
+
+B3: fall-detector re-measurement. PARTIAL, REQUIRE CHANGES
+
+Figures I verified from the draft's own numbers:
+- 1/62 gives Wilson [0.0028, 0.0858], which rounds to [0.003, 0.086]. ✓
+- 9/62 gives [0.078, 0.253]. ✓
+- 0/146 gives an upper bound of 3.84/149.84 = 0.0256, so [0.000, 0.026]. ✓
+- 62 windows: pseudo-contact c runs from 14 to 75. ✓
+- 146 triples: 134 in the long episode plus 12 in the battery episodes. ✓
+- 194 chunks: 146 + 3×16. ✓
+- Poisson P(X≤1) at mean 3.62 is 0.1236, per-triple 0.0019, and at least one in 73 triples about 0.13. ✓
+- Poisson per-pair 0.0154 against the empirical 0.0133. ✓
+- The wrong count-≤2 figures (0.299 per chunk, 0.089 per pair, 0.999 in 74 pairs) also reproduce. ✓
+- The 2-chunk independence figure of about 0.63 per window reproduces: 1−(1−0.0133)^74 = 0.629. ✓
+- 18/194 = 0.093. ✓
+- The bootstrap figures are internally consistent. P(rate ≥0.25) = 0.035 sits with a 95% interval top of 0.29.
+
+Item 3.1: the 9/62 count stands.
+- It is consistent with a window-specific threshold, because each window's pre-contact baseline sets its own count cutoff. No recount is needed.
+- The detector change from 2 to 3 chunks is a legitimate response.
+- The 2-chunk rule was shown to be too noisy on a position-independent basis. The change is registered in the amendment history.
+
+1. The "count of 0 or 1" statement is wrong in general.
+- The cutoff is half of each episode's own baseline. At a baseline above 40 Hz, a count of 2 qualifies as a fall.
+- Baselines ran 26-41 Hz, and the only firing window sits at the top of that range.
+- Back-of-envelope, using my own arithmetic and not data: at a 41 Hz baseline the Poisson false-fall chance is about 1.7% per chunk, and the measured data cannot separate that from a 2-count firing.
+- Under-dispersion lowers the real figure. But the valid-baseline rule has a lower bound (20 Hz) and no upper bound, so a future episode could fire on a 2-count at a high baseline.
+
+2. "Passes on either number" and "well below the limit" are overstated.
+- The bootstrap 95% interval's upper end (0.290) is not below 0.25.
+- The Wilson interval treats 62 overlapping windows as independent. A single 146-chunk episode holds at most about 49 non-overlapping windows, so the intervals are too tight.
+- The 2→3 retune was made on the same series it was then measured on, so the 1/62 is in-sample.
+
+3. "The Poisson figure did not overstate the rate" is imprecise.
+- 0.0154 against 0.0133 per pair, and 0.124 against 0.093 per chunk, is a slight overstatement.
+
+4. Two scope caveats are missing.
+- The false-fall series has no sugar drive and no disc, so the post-contact null may differ.
+- The 0/146 figure uses a trailing baseline, not the detector's fixed pre-contact baseline, so it is descriptive only.
+
+5. The "precedes" denominator is undefined.
+- It could be all arm (a) episodes, contacting episodes, or valid-baseline episodes.
+
+Items 1.1 to 1.4
+
+1.1 PASS (one wording nit).
+- The operative null, symmetry assumed not derived, and the "model-based approximate test" label are all present.
+- Nit: the sentence "Falsifying the sharp null falsifies an approximate model" makes an approximate test sound conclusive. Say "model-based evidence against", or soften "falsifies" to "counts against".
+
+1.2 PASS (one wording nit).
+- The dependence is stated correctly.
+- Adjacent d_s and d_(s−1) share one schedule with opposite signs, so the covariance is negative and the variance of the mean is smaller than the naive (independent-seed) value.
+- "Telescopes to exactly zero" is true for the schedule-driven component common to both arms, i.e. under the operative null. The draft says that, but the phrase can be read as claiming the whole dependence cancels.
+- Add one clause saying it cancels the common component from the mean difference, not from the variance.
+
+1.3 PASS with two small fixes.
+- Level (2) is defined identically in sections 6, 8.2 and 10, the stale equivalence row is gone, and the majority reading-7 row is added.
+- Section 6 says the "six outcomes of section 8.2" are "the only walking readings", but that list omits "Insufficient contact" and "Inconclusive". Fix the list or the claim.
+- The section 10 equivalence row says "closing the loop made no demonstrated difference". That is feedback from the open loop, so say "the replayed own-history sensory sequence" instead.
+- "Not demonstrated" is the label for TOST equivalence, but it also reads naturally for the inconclusive outcome. Keep the label, but do not reuse it elsewhere.
+- The denominator for "at least half of arm (a)'s episodes" (valid episodes or 20) is not stated.
+
+1.4 NOT RESOLVED.
+- The rule names the wrong partner.
+- Arm (b) episode s replays arm (a) episode s+1, so b_s replays σ_{s+1}. The episode that loses its schedule when a_s is INVALID is b_(s−1), not b_s.
+- Removing b_s leaves σ_(s+1) used by nobody, so "each arm (a) schedule is still used exactly once" is false.
+- b_(s−1) is left with no schedule, and the draft says none is substituted.
+- The (a)-(c) pair handling is not stated.
+- Settle uses no brain input and MuJoCo is deterministic, so settle may be identical across all seeds. A settle-pattern INVALID would then void the whole run set.
+
+Items 2.1 to 2.3
+
+2.1 PASS (scope nit).
+- The run order reads P6, P5, P7, then arm (a). Section 11.1 says a failed premise "stops its run set", but P1-P4 are not in the run order at all, and P7's failure scope is not stated. Scope P7's failure to the intervention set, or state that it stops the whole freeze.
+
+2.2 NOT RESOLVED as stated.
+- "Below the ceiling" is trivially true and says nothing about headroom.
+- I checked this assuming an EMA with α = 1−e^(−0.5) and the 2-40 Hz ramp, driven at 46 Hz. This is my assumption, not a fetched fact; the decoder's EMA constant is not in the draft.
+- The command reaches the ceiling in about 5 chunks, and the intact 20-chunk mean is about 0.95 of full scale.
+- A lesion that raises the rate can move the mean by at most about 5%.
+- A rate that stays between 40 and 46 Hz barely moves it either.
+- A pass therefore needs a decrease only, and the steady pooled rate has to fall to roughly 30 Hz or lower for the 20-chunk mean to move by 10%.
+- "A lesion-induced change in the pooled rate therefore moves the mean command" is not generally true.
+- Required: state the predicted intact mean command (computed from the frozen decoder, outcome-blind) and the floor the lesion rate must reach for the mean to move by the P7 pass threshold.
+
+2.3 PASS.
+- The "blocking the output weights of the selected aDN1 + aDN2-left output set" wording appears in sections 2, 5.3 and 8.4.
+
+Items 7 to 9
+
+Item 7 PASS (minor).
+- s squared is defined on first use. I checked the contrast variance: with a common correlation ρ among the six seeds, the 1.2 s² coefficient is right for the five-control mean contrast.
+- State that the rule uses the worse of the two primary endpoints.
+- 1.96 is a z value, and t at 19 degrees of freedom is 2.09. Note it.
+
+Item 8 PARTIAL, REQUIRE CHANGES.
+- P5 is self-contradictory.
+- The schedule puts a one-chunk JON toggle at chunk 5 in all four runs, so the probe does exercise a JON toggle.
+- The text then says the probe "covers only the sugar toggle" and "excludes" the JON toggle.
+- The opening rationale still says the probe is required because the loop toggles JON.
+- State plainly what is exercised (the one-chunk JON toggle plus the sugar toggle) and what is not (the 2-chunk pulse and hysteresis).
+
+Item 9 PARTIAL, REQUIRE CHANGES.
+- The RNG and labelling are correct: PCG64 via default_rng(8300), sub-seeds 8301-8399 as labels, first five passing, and fallback over all 99. Two gaps remain:
+- The fallback does not say whether the five lowest-distance sets must avoid overlap, how ties break, or whether tolerance failures rank. The table says "independently selected", so add a non-overlap rule (greedy in ascending distance).
+- Feasibility (recommended, outcome-blind): 99 random pairs against ±25% degree, exact excitatory-fraction and rate tolerances will probably yield fewer than five passes. The fallback then becomes the real procedure, and the controls are just the nearest of 99 random pairs. Compute the acceptance rate from the frozen feature table before freeze, and raise the draw budget by formal change if the expected passes are below five.
+
+Wording and cross-references
+- Fixed: 5.3 cites items 1, 2 and 3; "settle per Part 4 section 2.3"; section 9 cites Part 4 section 5.3; section 1 cites section 2.
+- No stale "6.4" in the body. The only hits are in the amendment history, which carries a numbering note.
+- Gap: PLAN 5.2's "halt-context correctness" is cited in the governing decisions but is neither defined in section 6 nor declared out of scope.
+- Nit: "re-run… is not re-run unless" in P3. The first sentence says it re-runs, and the last says it does not. Say "after the one required re-run, not re-run unless…".
+
+Section 12 item 2 and O1 to O3
+
+Section 12 item 2 PASS.
+- The condition is explicit, and item 1 now comes first. Nit: item 1 says "review of this frozen preregistration" before it is frozen. Say "as it will be frozen".
+
+O1 PASS.
+- There are no PROPOSED tags in the body. The only occurrences are in the first and last history entries, which record the original text and the removal.
+
+O2 PASS.
+- The configuration B provenance is correct and the re-run is required. Fix the contradictory last sentence noted above.
+
+O3 PASS with a caveat.
+- The symmetric-command basis is stated.
+- A 0.5 mm-radius disc is narrow against the front legs' lateral stance. Straight walking does not by itself guarantee tarsus contact.
+- P2 must pass on a trajectory with the decoder's own command profile, not only the Part 1b scripted walk.
+
+O4: Holm mechanics. CORRECT, with two qualifiers
+
+Step by step:
+- Holm sorts p(1) ≤ … ≤ p(6) and compares p(i) with α/(6−i+1).
+- If the two (a) vs (c) members have the two smallest p and both reject, as they should, they take α/6 and α/5.
+- Their MC floor is 1/10001 = 1e-4, below α/6 = 0.0083.
+- The remaining four are then tested at α/4, α/3, α/2 and α, which is exactly a four-member Holm family.
+- Including them therefore does not loosen the thresholds. Adding hypotheses to Holm can only tighten them.
+
+Qualifiers:
+- "Cannot fail" is an expectation, not a guarantee. Arm (c) is defined as able to false-positive. If an (a) vs (c) p is not among the smallest, the lesion and (a) vs (b) members take the strict slots instead, and inclusion tightens their thresholds.
+- Say "expected to" in place of "pass them".
+- The related note: velocity and distance are nearly collinear, so the six hypotheses are effectively fewer. That is conservative and not an error.
+
+Structural fixes. PASS
+- 6.1 renumbered, with no stale references in the body.
+- Section 2.4 exists and holds "Episode shape" and "Wall-clock". The wall-clock arithmetic checks: 8 min × 60 episodes ≈ 7-8 h and 140 episodes ≈ 19 h. Minor: arm (b)'s "6 min" comes from a Part 2b open control with no JON drive. A replayed-JON arm probably runs nearer 8 min, immaterial against the 72 h bound.
+- The section 2 heading is reworded.
+- The seed registry reads correctly. The 8301-8399 block holds 99 draws, 8140-8209 holds 70 seeds for seven configurations, and the P5, P6 and P7 seeds do not collide.
+
+Required changes (exact list)
+1. B3: correct the "count of 0 or 1" statement and make the false-fall figure baseline-dependent. Report it for baselines below and above 40 Hz, or bound the valid baseline from above. Replace "passes on either number" and "well below the limit" with the honest wording above, add the single-episode and in-sample caveats, and add the no-sugar scope caveat. Fix "did not overstate". Define the denominator of the "precedes" fraction.
+2. 1.4: replace the partner rule. When a_s is INVALID, b_(s−1) loses its schedule. Fix the "used exactly once" claim and state the (a)-(c) handling. State what happens if settle failure is seed-independent.
+3. 2.2: quantify the P7 saturation check. State the predicted intact mean command, that P7 can only pass on a decrease, and the minimum detectable rate change.
+4. Item 8: make P5's scope statement consistent with its own schedule and rationale.
+5. Item 9: add the non-overlap and tie rules to the fallback.
+6. Holm: state the Holm family used if P7 fails and no lesion members run. Soften "pass them" to "expected to".
+7. Wording:
+- the section 10 equivalence row ("closing the loop");
+- the "six outcomes… only walking readings" list;
+- P3's contradictory sentence;
+- the 1.1 sharp-null falsification sentence;
+- the 1.2 telescoping clause;
+- a decision on halt-context correctness (register it or declare it excluded).
+
+Recommended (non-blocking)
+- Add P1-P4 to the run order, and scope P7's failure to the intervention set.
+- Run P2 on the decoder's own command profile.
+- Run the outcome-blind control-matching feasibility check before freeze.
+- State per endpoint (or the worse of the two) in the precision rule, and note z versus t.
+- In 6.1, say a body halt at index k can't be brain-caused by brain chunk k. The brain chunk precedes the body chunk causally. State that coincident indices count as body-first because the body needs about 0.2 s of zero command to stop.
+- Say "as it will be frozen" in item 1.
+
+Overall: REQUIRE CHANGES.
+The draft remains DRAFT, not approved and not frozen. Nothing was recorded in the repo.
+
+My check on his verdict (verified against the file at 6b9aa48, the raw Part 2b series in results/first_loop/ep_closed_4200.json, ep_closed_4201.json, ep_closed_4202.json and ep_long_4203.json, and src/first_loop/decoder.py before recording): Step 0 is right: I verified the file myself at 329 lines, SHA-256 6572fdfa, and the paste matches the fetched file. B3: every figure he recomputed matches my own recomputation from the raw series exactly (1/62 Wilson [0.003, 0.086]; 9/62 [0.078, 0.253]; 0/146 upper bound 0.0256; 62 windows c = 14 to 75; 146 triples, 134 in the long episode plus 12 in the battery episodes; 194 steady chunks, 146 + 3x16; Poisson P(X at most 1) 0.1237, per-triple 0.0019, at least one in 73 triples 0.13; per-pair 0.0153 against the empirical 0.0133; the wrong count-at-most-2 figures 0.299, 0.089 and 0.999 reproduce; the 2-chunk independence figure 0.629; 18/194 = 0.093). The block-bootstrap figures also reproduce in substance under my own reconstruction (a 10-chunk block bootstrap over the long episode's steady chunks, 2000 resamples): the 3-chunk figures exactly (median 0.000, mean 0.055, 95% interval [0.000, 0.290], P(rate at least 0.25) about 0.034 against the draft's 0.035) and the 2-chunk figures closely (median 0.435 against 0.419, P(rate at least 0.25) 0.616 against 0.589; the small difference is the bootstrap seed, which the draft does not state). Item 3.1 stands: my recomputation gives exactly the 9 windows (c = 14 to 21 and 69) under the 2-chunk rule with window-specific thresholds. His point 1 is RIGHT and the data itself shows it: the only firing window (pseudo-contact 69, baseline 41 Hz, threshold 20.5 Hz) fired on the dip at chunks 129-131, rates 0, 20 and 20 Hz, counts 0, 2 and 2, so a count of 2 qualifies as a fall at a baseline above 40 Hz and the draft's "a fall chunk is a count of 0 or 1" is wrong in general. His back-of-envelope 1.7% is a slip, though: 1.7% is P(X = 0) at lambda 4.1, not the false-fall chance; the correct Poisson figures at a 41 Hz baseline are about 22% per chunk below threshold and about 1.1% for three consecutive chunks. The conclusion stands; the number does not. Point 2 is RIGHT in substance: the bootstrap 95% interval tops at 0.290, above the 0.25 limit, so "well below the limit" overstates, and the 2-to-3 retune was made on the same series it was then measured on, so the 1/62 is in-sample; the Wilson optimism is already disclosed in the draft, and his quantification is right (a 146-chunk episode holds at most about 49 non-overlapping windows). Point 3 is RIGHT: 0.0153 against 0.0133 per pair and 0.1237 against 0.0928 per chunk is a slight overstatement, so "did not overstate" is imprecise. Point 4 is HALF WRONG: "no disc" is right, the Part 2b arena had no food disc, but "no sugar drive" is wrong on the facts — sugar_grn_right fires at 367 to 463 spikes per chunk in every chunk of all four episodes, about 200 Hz per neuron, so the sugar drive was ON throughout the false-fall series, and the scope caveat must say "no disc" only. The trailing-baseline point is RIGHT: the draft says the 0/146 triples are below 50% of the trailing baseline, while the detector uses the fixed pre-contact baseline. Point 5 is RIGHT: the draft never states the denominator of the "precedes" fraction. 1.1 PASS is right, but the nit as quoted does not apply: the sentence "Falsifying the sharp null falsifies an approximate model" is not in the draft; the draft's sentence is "the record falsifies it", where "it" is the sharp null itself, and that is a defensible factual claim (JON drive recruits the aDNs at 22 to 24 Hz, no drive leaves them silent). 1.2 PASS with a nit is noted, but it does not settle ChatGPT's 1.2, which was REQUIRE CHANGES: his clause (the telescoping cancels the common component from the mean difference, not from the variance) is the lighter version, and the amendment must take ChatGPT's fix (state the additive separability of the schedule effect as an assumption), which covers Claude's clause too. 1.3: his named omissions are WRONG — "Insufficient contact" and "Inconclusive" are both in the section 6 list — but the list does omit the three (a) vs (c) readings, so the "only walking readings" claim is still inaccurate, for a different reason than he names. The section 10 row fix is right in direction ("closing the loop made no demonstrated difference" misstates the own-history vs foreign-history comparison), but his replacement wording is WRONG: arm (b) replays a foreign episode's sensory history, not its own, so the row must say "open-loop replay of a foreign sensory history", mirroring the demonstrated row. The "not demonstrated" caution is a fair nit, and the missing denominator for "at least half of arm (a)'s episodes" (20 or valid episodes) is a real gap. 1.4 NOT RESOLVED is RIGHT, and it is a genuine error in the third amendment: pi(s) = s + 1, so arm (b) episode s replays arm (a) episode s + 1, and the episode that loses its schedule when a_s is INVALID is b_(s-1), not b_s; removing b_s leaves the s + 1 schedule unused and b_(s-1) with no schedule, so "each arm (a) schedule is still used exactly once" is false under the draft's rule; the (a)-(c) handling is unstated, and a seed-independent settle failure is unstated too. 2.1's scope nit is RIGHT: P1-P4 are not in the run order, and P7's failure scope (intervention set or whole freeze) is unstated. 2.2 NOT RESOLVED is RIGHT in substance, with his numbers corrected: from the frozen decoder (alpha = 1 - exp(-0.1/0.2), about 0.3935; R_ON 2.0 Hz, R_SAT 40.0 Hz; amplitude = clip((rate_ema - 2)/38, 0, 1)) the intact mean command at sustained 46 Hz is 0.9509, at the ceiling from chunk 4 onward, 16 of 20 chunks, with at most about 5% headroom above it, so "a lesion-induced change in the pooled rate therefore moves the mean command" is not generally true. But his "roughly 30 Hz or lower for the 20-chunk mean to move by 10%" is WRONG: the exact figures are about 37.4 Hz for a 10% move and about 31.5 Hz for the 25% P7 pass threshold (Gemini's "about 28 Hz" was the steady-state approximation; the exact decoder computation gives about 31.5 Hz). The required fix stands: state the predicted intact mean command and the floor the lesion rate must reach. 2.3 PASS is right. Item 7's minors check out (s squared defined on first use; the worse of the two endpoints is not stated; 1.96 is a z value and t at 19 degrees of freedom is 2.09, and the draft says "under the normal approximation"). Item 8 PARTIAL is RIGHT: the P5 schedule puts a one-chunk JON toggle at chunk 5 in all four runs, which contradicts "The probe covers only the sugar toggle" and "the JON toggle is covered by Part 2b's probe alone"; Gemini's item 8 (extend P5 with JON ON in chunks 8-15) is a different, complementary fix, and both stand. Item 9 PARTIAL is RIGHT: the fallback does not state a non-overlap rule, tie-breaking, or tolerance-failure ranking, and the section 5.3 table's "independently selected" supports the gap; the feasibility concern is supported by the Part 7 record, where the same tolerances passed only 2 of 49 draws for L-MN9 and 0 of 50 for L-GRN (the fallback was the real procedure for L-GRN), and the 7b procedure draws uniformly at random with no distance guidance, so its pass rate will be lower still and the fallback will very likely be the real procedure for the aDN target. The wording gaps check out (halt-context correctness is cited in the governing decisions and never defined in section 6 nor declared out of scope; P3's "It is not re-run" sentence needs the "after the one required re-run" qualifier; section 12 item 1 says "review of this frozen preregistration" while the document is DRAFT). Section 12 item 2 PASS, O1 PASS and O2 PASS are right; O3 PASS with a caveat is right (P2 uses the Part 1b scripted walk, not the decoder's own command profile). O4 is CORRECT with qualifiers, agreeing with ChatGPT's conditional wording ("cannot fail" is an expectation, not a guarantee; say "expected to"), and his required change 6 is a real gap: the draft does not state the Holm family used if P7 fails and no lesion members run. The structural fixes PASS and check out (no stale 6.4 in the body; section 2.4 holds episode shape and wall-clock; 8 min x 60 episodes is 7-8 h and 140 episodes is about 19 h; the seed registry reads correctly, 8301-8399 is 99 draws, 8140-8209 is 70 seeds, and the P5, P6 and P7 seeds do not collide). His free messages are exhausted again until 9:50 PM WAT; no upgrade was clicked. The draft stays DRAFT, not approved, not frozen. Next: all three verdicts are now in (Claude, ChatGPT and Gemini, all REQUIRE CHANGES), so the draft is amended on all three, then the freeze needs my explicit approval.
