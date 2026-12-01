@@ -38,6 +38,8 @@ RESULTS = REPO / "results"
 BLOCKS = [
     # This gate's blocks (section 7 seed-block allocation).
     ("7b characterisation arms (a)-(c)", 8000, 8019),
+    ("7b toggle probe P5", 8020, 8020),
+    ("7b lesion premise check P7", 8021, 8025),
     ("7b determinism check P6", 8099, 8099),
     ("7b intervention, frozen decoder", 8100, 8119),
     ("7b intervention, refit decoder", 8120, 8139),
