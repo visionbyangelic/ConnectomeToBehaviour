@@ -3838,3 +3838,206 @@ Section 12 item 1 ("Expert check or waiver recorded"): Update the OPEN: status i
 Document Status: DRAFT — reviewed, not approved, not frozen. No trial may run until the Section 12 freeze checklist is complete, and freezing requires Angelic's explicit approval."
 
 My check on the verdict (verified against the file at 6b38b35 before recording): both items are RIGHT. The Leg 2 sentence does say "P5-A must be JON ON in every chunk, and P5-C must be JON ON in chunks 10 to 19 and OFF in chunks 0 to 9", while the JON schedule above it is ON in chunk 5 and chunks 8-15 only, so the labels are swapped and the rule as written fails both runs by construction; the runs themselves were checked against the correct schedules and passed, so the fix is a text fix, not a re-run. Section 12 item 1 line 315 still reads "OPEN: no expert check is on record for this gate" although the waiver was signed 2 Dec 2026, commit e1fbeff, so item 1 is stale and must record the waiver as satisfying it, keeping the warning that the document must not be described as expert-checked and the expert check remains owed at Part 8. The draft stays DRAFT, not approved, not frozen. Next: the remaining reviews of these amendments are collected, then the draft is amended on everything they require, and approval still waits for me.
+
+**Independent review of the fifth and sixth amendments: REQUIRE CHANGES (2 Dec 2026, about 14:56 WAT).** I collected the review in a new conversation (https://chatgpt.com/c/6b1021f2-24ac-83e9-8f98-455d4a3c4c85), signed in as Angelic Charles. The browser ran 14:49 to 14:56 WAT, Environment 1. No sign-in phone tap was needed; the account was already signed in. The commit-pinned raw URL was given first; the fetcher reported the draft as 490 lines instead of the stated 333, said it had not verified a full-document read, and said it would not begin the review until that was resolved, so I fetched the draft myself from the same raw URL at commit 6b38b35 and pasted it in 5 numbered parts, each part in the same message as its header, and receipt of each part was confirmed in turn; the review question was sent verbatim. One caveat on the paste: Parts 1 to 4 were pasted in full as transcribed from the raw file, and in Part 5 sections 7 to 12 and the Amendment 5 and Amendment 6 history entries were pasted in full, but in Part 5 the early amendment-history entries and the section 10 permitted-conclusions table were condensed to summaries and key rows rather than pasted in full, so the consistency check in item (f) did not rest on a full verbatim read; items (a) to (e) rest on text seen in full. The verdict, verbatim:
+
+"Reviewer 3 — targeted Amendment 5 and 6 review
+REQUIRE CHANGES
+
+The amendments are mostly internally consistent. Amendment 5's seed relocation is correct, and the arena correction is technically well motivated. The two points preventing a clean PASS are:
+
+The 500-draw feasibility calculation does not appear to model the full matched-control selection algorithm, particularly its non-overlap constraint.
+
+P7's new 10% pass criterion was adopted after the 16.4% result was known. The document does not yet establish that the complete pass rule was fixed independently before the first P7 data were examined.
+
+P5 is acceptable in principle, but its post-probe allowances need a more exact, auditable definition.
+
+(a) Is the 500-draw budget consistent?
+
+Yes, with one important qualification about the feasibility calculation.
+
+The document's revised allocation is internally consistent:
+
+Section 5.4 now specifies 500 sequential draws.
+
+The selection stream is 8301–8800: exactly 500 sub-seeds.
+
+Seed 8300 remains the selection algorithm's seed.
+
+The fallback procedure refers to all 500 draws.
+
+Section 7 and section 12 both use the revised range.
+
+The arithmetic quoted in the amendment is also correct under an independent-binomial calculation with p = 0.02125:
+
+Draw budget | Expected tolerance-passing pairs | Probability of at least five
+99 | 2.104 | 0.0605
+500 | 10.625 | 0.9815
+
+Those values reproduce the stated figures.
+
+The qualification: section 5.4 does not accept a pair merely because it passes the four feature tolerances. It also rejects pairs that overlap with previously accepted sets. The feasibility calculation is described as estimating the probability of passing the four tolerances, not the probability of being accepted by the complete sequential procedure.
+
+Consequently, 0.9815 is not yet established as the probability that the actual algorithm will find five acceptable, non-overlapping sets. The probability can change as sets are accepted and candidates become unavailable.
+
+Required change: make the outcome-blind feasibility check run the actual section 5.4 procedure, including sequential non-overlap rejection, the prescribed distance ordering and the fallback rule. Report the probability of obtaining five non-overlapping sets under that procedure. Record the simulation seed and code or analysis hash so the check is reproducible.
+
+This does not mean 500 is necessarily insufficient. It means the current calculation does not fully demonstrate that 500 is sufficient for the algorithm actually registered.
+
+(b) Is the permutation seed move correct?
+PASS
+
+The revised allocation is correct:
+
+Matched-control selection occupies 8301–8800.
+
+Permutation tests occupy 8801–8900.
+
+The six confirmatory tests receive 8801–8806 in family order.
+
+The remaining 8807–8900 are reserved for permutation use under this freeze.
+
+The old 8400–8499 block is superseded; it cannot remain reserved because it now lies inside the 8301–8800 selection stream.
+
+The revised ranges do not overlap. The section 7 table and section 12 script-check description agree. The permutation seeds are analysis seeds, not episode seeds, and the document explicitly preserves that distinction.
+
+There is no lost reservation: the 100-seed permutation allocation has moved intact to a new 100-seed range. The old range must simply be treated as released, not as an additional reservation.
+
+(c) Does the arena fix honestly address the veer, and is the wider disc justified?
+PASS
+
+The phase reset addresses the identified cause rather than merely masking its consequence.
+
+The specified starting phases are:
+
+L1, L3 and R2: phase 0
+
+L2, R1 and R3: phase π
+
+That is the alternating tripod arrangement described in section 6. Resetting those phases before every run removes the uncontrolled initial phase draw that was producing the initial yaw. It is a reproducible controller initialization, not a new heading-feedback mechanism.
+
+The wider disc is also reasonably justified by the geometry given:
+
+The front feet are approximately 1.8 mm apart.
+
+The closest front-tarsus approach on straight walks is 0.20–0.60 mm.
+
+A 0.5 mm-radius disc can therefore be missed even by a reasonably straight walk.
+
+A 2.0 mm radius spans the stance gap and provides a more reliable contact target.
+
+Importantly, the amendment does not pretend the larger disc alone solves the veer. It explicitly says the disc alone would have provided only 0.28 mm of margin over the worst veering walk, and that the phase reset was also needed.
+
+The subsequent P2, P3 and P6 checks on the corrected build are relevant confirmation. The recorded P2 contact and resting checks, and the P6 bit-identical repeat with the sugar branch exercised, are consistent with the revised arena definition.
+
+One limitation remains correctly implicit in the design: resetting the tripod phases does not add heading feedback. Residual yaw remains a possible body or decoder finding, as section 6 already recognizes.
+
+(d) Is the P5 re-scope sound?
+
+The two-leg re-scope is sound in principle; the allowances need sharper documentation.
+
+The original single-run toggle reference cannot be constructed using the frozen Brian2 input mechanism, according to the stated API limitation. Requiring a model change merely to construct that reference would violate the frozen-implementation constraint.
+
+The revised division is a reasonable alternative:
+
+Constant-drive chunked-versus-single-run comparison checks that chunking itself preserves the frozen simulation.
+
+Toggle exactness checks the chunked schedule, chunk boundaries and resulting aDN recruitment under the available per-chunk drive configuration.
+
+That is a meaningful engineering check of the implementation that will actually be used. It should not, however, be described as proving equivalence to an arbitrary continuously time-varying drive within a single Brian2 run. Its scope is chunk-boundary switching under the frozen model.
+
+The switch-off-step and 20 ms tail allowances are the concern.
+
+The amendment history openly acknowledges that these allowances were set after the first probe showed the relevant events. That is better than presenting them as blind preregistration, but the fact that they are described as structural does not by itself make them independently justified.
+
+For the P5 pass rule to be auditable, the document should state:
+
+the exact timestep or timesteps covered by the switch-off-step allowance;
+
+the exact start and end of the 20 ms recruitment-tail allowance, in integer timesteps;
+
+whether the switch-off step is included within the 20 ms interval or is additional to it;
+
+the specific frozen-model timing or update-order rule that justifies each allowance.
+
+The 20 ms explanation should identify the relevant model time constant or constants, rather than only saying that the interval comes from the model's time constants.
+
+Required change: add those exact boundaries and their implementation basis. Preserve the first-probe results and identify the allowances as post-probe structural clarifications, not as a blind pass criterion. With that clarification, I would accept the two-leg P5 design.
+
+(e) Is the P7 re-scope sound?
+
+The distinction between reach and materiality is scientifically sensible. The pass criterion's chronology is not yet adequately protected.
+
+The document correctly acknowledges what the original result showed:
+
+The first P7 check did not meet the 25% criterion.
+
+The mean decoded-command fall was 16.4%.
+
+The fall was positive at all five seeds.
+
+The intervention therefore does not test the selected set at the 25% materiality band.
+
+Sections 1, 3, 7, 8.4 and 10 consistently carry that limitation forward. In particular, the document does not quietly turn the 16.4% result into evidence that the selected set was silenced or that its contribution was removed. That is good.
+
+The difficulty is the change from the original 25% pass criterion to the new rule:
+
+mean command fall greater than 10%; and
+
+a fall at every seed.
+
+That rule was adopted after the 16.4% result was known. The amendment says that the 10% value was calculated as a minimum detectable change before P7 ran. That statement helps, but it does not fully resolve the chronology. It does not establish that the complete conjunctive rule, including the all-five-seeds condition, was fixed before the first P7 data were examined.
+
+There is a crucial difference between:
+
+calculating an independent 10% threshold before data collection; and
+
+adopting a new pass rule after observing that the existing data exceed that threshold.
+
+The second is outcome-informed even if the numerical threshold itself was calculated independently.
+
+The bit-identical rerun under the new rule does not solve this problem. It establishes reproducibility of the same measurements, not independent confirmation of a criterion selected after the first result.
+
+Required change: do one of the following:
+
+1. Provide a dated, independently verifiable record showing that the full 10%-plus-all-seeds rule was fixed before the first P7 data were examined. The record should include the derivation of the 10% threshold and the origin of the all-seeds condition. If that evidence exists, explicitly reconcile the amendment history's chronology with it.
+
+2. If the full rule was not fixed in advance, retain the 25% result as a failure of the original P7 criterion. Describe the 16.4% result as a measured, reproducible perturbation, but do not call the re-scoped P7 a preregistered pass. Any decision to proceed with intervention runs on that basis must be recorded as an explicit formal change or waiver, with the sub-material perturbation limitation retained.
+
+I am not disputing the decision to distinguish reach from materiality. I am disputing the use of a post-result rule as though it had already passed a preregistered premise check.
+
+(f) Does anything else in the document contradict these changes?
+
+I found no additional direct contradiction in the supplied text concerning these amendments.
+
+In particular:
+
+Section 5.4, section 7 and section 12 agree on the 500-draw selection stream and the revised permutation block.
+
+Section 7 retains the six-member Holm family and the lesion comparisons. That is consistent with the stated decision that P7 now certifies reach rather than materiality, provided the P7 gate-status issue above is resolved.
+
+Sections 8.4 and 10 correctly preserve the 16.4% measured response and prohibit claims that the selected set was tested at the 25% band.
+
+Section 2 and the Amendment history agree on the tripod reset and 2.0 mm disc.
+
+Section 12 requires the analysis script and its synthetic tests to be verified and hashed before the script is used on real evaluation outputs. The reported 61 passing checks are consistent with that requirement; the freeze record still needs to preserve the script hash and test result.
+
+The arena change does not, by itself, require a change to the brain-only P5 or P7 protocol. The document reports the relevant body-dependent checks as rerun on the corrected build.
+
+The remaining issue with P5 is not a contradiction between sections; it is the need for more precise documentation of the post-probe timing allowances.
+
+Final verdict
+
+REQUIRE CHANGES, limited to these three items:
+
+R3-A5-1 — 500-draw feasibility: Recalculate feasibility using the full sequential non-overlap and fallback algorithm, not just the four-tolerance pass probability. Record the reproducible procedure.
+
+R3-A6-1 — P5 allowances: Define the switch-off step and 20 ms tail in exact timestep terms, including whether the intervals overlap, and cite the frozen implementation's timing basis.
+
+R3-A6-2 — P7 chronology: Establish that the complete 10%-plus-all-seeds rule was fixed before the first P7 data were examined, or stop describing the re-scoped P7 as a preregistered pass and record an explicit formal change or waiver for proceeding.
+
+Amendment 5's permutation move: PASS. Amendment 6's arena correction: PASS. The P5 architecture is acceptable subject to the timing clarification. The P7 reach-versus-materiality distinction is acceptable, but its current pass status is not adequately justified by the chronology presented.
+
+I have not reopened the derangement, fall detector or Holm family."
+
+My check on the verdict (verified against the file at 6b38b35 and the freeze-prep records before recording): all three items are RIGHT. A5-1: the feasibility check used Binomial(500, 0.02125) for tolerance-passing only, but section 5.4 also discards a passing set that overlaps an already accepted set, so the quoted 0.9815 does not demonstrate the full procedure's reliability; the actual selection run found 8 passing and accepted 5 non-overlapping, so the budget worked in fact, but the figure must be recomputed with the full sequential procedure. A6-1: the draft states the allowances as "switch-off-step" and "first 20 ms" and says the 20 ms comes from the model's time constants, but does not pin the exact timesteps, the exact start and end in integer timesteps, whether the switch-off step is inside or additional to the 20 ms interval, or the specific time constant. A6-2: the 10% value was computed before P7 ran, but the full conjunctive rule was adopted after the 16.4% result was known, as the freeze-prep record itself states, so option 1 is not available and option 2 applies. The draft stays DRAFT, not approved, not frozen. Next: the remaining review of these amendments is collected, then the draft is amended on everything they require, and approval still waits for me.
