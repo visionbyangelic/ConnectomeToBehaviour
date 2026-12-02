@@ -2181,3 +2181,79 @@ P7, the weak lesion. What was wrong: the first check failed the 25% criterion (m
 Item 7, the 7b analysis script. What was wrong: no 7b analysis script existed; the only one in the repo is the Part 5/7 feeding analysis, which implements none of the 7b endpoints. What changed: I built src/closed_loop/analysis_7b.py (SHA-256 1eb01292f0babcefa177b74d9d6daa1a37e9e912b7fd82703dc0b7e25b5a3dd6, 1,266 lines) with its test src/closed_loop/tests/test_analysis_7b.py (SHA-256 58fa90da769151f3f0e77d17c0cb061acecc2d3ef90126b966de1f8b2f006a16, 302 lines). It implements the section 6 endpoints 1 to 7, the section 6.1 halt measurement (all eight readings, the valid-baseline rule, the 5-chunk lag bound), the section 7 inference (bootstrap, permutation, Holm six- or four-member family, TOST, precision projection), the section 8.1 anchor, the section 8.2 and 8.4 readings, the section 5.2 derangement and INVALID rule, plus a P7 bonus. Why this and not reuse: the Part 5/7 script implements none of the 7b endpoints, so reuse was not possible. Cost and risk: two flags for whoever builds the 7b runner. The runner must log the exact field names food_contact_at_chunk_end, thorax_heading_rad and leg_contact_flags, or yaw rate and tripod index return None; and a draft gap, when a difference is both significant under Holm and TOST-equivalent at once, the section 8.2 readings do not order the two verdicts. Check result after the fix: the synthetic self-test passes, 61 checks, exit 0, and pytest passes 29 tests.
 
 What still waits for me: the targeted re-check of the fifth amendment (it waits on the browser task; the pack is prepared at work/panel_recheck_5th_amendment.md); the re-check of this sixth amendment, which is the same route; and approval (item 2). The draft stays DRAFT. No intervention episode ran, and none runs until the checklist is complete. OPEN-8 and OPEN-9 stay open; OPEN-10 is resolved as a signed waiver (2 Dec 2026), which corrects the still-open lists in the amendment proposals, where it was listed as open.
+
+**Independent review of the fifth and sixth amendments: REQUIRE CHANGES (2 Dec 2026, about 14:48 WAT).** I collected the review in the existing chat (https://gemini.google.com/app/2ea60e6534c5fe87), signed in as Angelic Charles. The browser ran 14:41 to 14:48 WAT, Environment 1. No sign-in phone tap was needed; the chat was already signed in. The draft was fetched from the raw URL at commit 6b38b35 and pasted in 8 numbered parts, each part in the same message as its header, and receipt of each part was confirmed in turn; the review question was sent verbatim as Part 9 of 9. The verdict, verbatim:
+
+"Hard-Gate Review — Amendments 5 & 6 (commit 6b38b35, SHA-256 386f0afc, 333 lines)
+
+Item-by-Item Evaluation
+
+(a) Matched-Control Draw Budget Raised from 99 to 500 Draws (§5.4): PASS
+
+Consistency across the document: Section 5.4 (sub-seed 8301 ... through sub-seed 8800, the 500th draw, fallback over all 500 draws), §7's seed-block table (8300 selection seed, 8301-8800 500 sub-seeds), §12 item 8 (8300-8800), and the 2 Dec 2026 Amendment history entry are all aligned, with zero lingering references to 99 draws or 8399 in the body.
+
+Arithmetic & justification: Raising the budget before any intervention episode runs based on an outcome-blind check of the frozen feature table (p = 0.02125 per draw → E[passes | 99] = 2.1038, P(X >= 5) = 0.0605 vs. E[passes | 500] = 10.625, P(X >= 5) = 0.9815, verified exact under Binomial(n, 0.02125)) prevents the fallback from becoming the de facto selection rule while preserving determinism and outcome blindness. The greedy non-overlapping fallback over all 500 draws is also cleanly specified.
+
+(b) Permutation-Test Seed Block Move (8400-8499 → 8801-8900, Seeds 8801-8806): PASS
+
+No collision & no lost reservation: Expanding the sub-seed labels to 8301-8800 collided with 8400-8499. Shifting the permutation block to 8801-8900 avoids 8301-8800 cleanly (8800 < 8801), keeps a full 100-seed reserved block (8801-8900, matching the prior 100-seed size), and remains disjoint from every prior block (3000-3089, 41xx/42xx, 5000-6099, 6100-6379, 7000-7219, 8000-8219, 9998-9999). Section 7's table, §7's disjointness audit note, and §12 item 8 (8801-8900) all match.
+
+Family-order assignment: Seeds 8801-8806 map one-to-one in exact order to the six Holm family members listed in §7 (8801: (a) vs (c) velocity; 8802: (a) vs (c) distance; 8803: (a) vs (b) velocity; 8804: (a) vs (b) distance; 8805: L-aDN vs pooled C-aDN velocity; 8806: L-aDN vs pooled C-aDN distance).
+
+(c) Tripod Phase Reset & Food Disc Radius Increase (0.5 mm → 2.0 mm, §2): PASS
+
+Honest treatment of the veer: Resetting HybridTurningController CPG phases to the tripod starting phases (0, pi, 0, pi, 0, pi) via a single shared helper (src/closed_loop/arena_7b.py) directly fixes the ~11° initial yaw artifact caused by the packaged controller's out-of-phase random initialization rather than masking it with an oversized target.
+
+Justification for the 2.0 mm radius: Even on a true straight walk, the two front tarsi stand ~1.8 mm apart (0.20–0.60 mm closest segment approach to the center line), so a 0.5 mm radius disc can be straddled cleanly by gait-phase luck. Raising the radius to 2.0 mm while keeping height at 0.05 mm and center at 30 mm ensures genuine straight-line traversal registers contact without altering obstacle geometry, and P2 + P3 were re-run and passed on the updated build.
+
+(d) P5 Toggle Probe Re-Scope & Post-Hoc Allowances (§3): REQUIRE CHANGES (Internal Contradiction in Leg 2 Specification)
+
+Structural re-scoping is sound, but §3's Leg 2 text contradicts the schedule immediately above it:
+
+Why the re-scope itself is acceptable: The frozen Brian2 2.9.0 model cannot mutate drive rates or active flags inside a single continuous run without altering the model definition, so splitting P5 into Leg 1 (constant-drive chunked-vs-single bit-identity) and Leg 2 (within-run toggle exactness on chunked runs P5-A and P5-C) is an honest engineering adaptation. Likewise, the switch-off-step and 20 ms recruitment-tail allowances are explicitly disclosed as post-observation structural rules tied to the membrane/synaptic time constants rather than fitted counts.
+
+The fatal text contradiction in §3 (P5, Leg 2):
+
+In the paragraph right above the P5 table, §3 defines the two toggled runs (P5-A and P5-C) as having: "JON toggle inactive in chunks 0 to 4, active for one 100 ms chunk at chunk 5, inactive in chunks 6 to 7, active in chunks 8 to 15, inactive in chunks 16 to 19", with P5-A having sugar ON throughout (0–19) and P5-C having sugar OFF in chunks 0–9 and ON in chunks 10–19.
+
+Immediately below the table, the Leg 2 pass rule says: "P5-A must be JON ON in every chunk, and P5-C must be JON ON in chunks 10 to 19 and OFF in chunks 0 to 9, with the same chunk boundaries, except that JON ON is allowed on the switch-off step, and sugar ON is allowed only in the ON chunks. The pooled aDN count must be above zero in every ON chunk and in no OFF chunk except inside the first 20 ms of the first chunk after a switch-off".
+
+Look at what happened: Whoever edited Leg 2 swapped "sugar" and "JON" in that sentence (P5-A has sugar ON in every chunk 0–19, and P5-C has sugar ON in chunks 10–19 and OFF in 0–9, while both P5-A and P5-C share the JON schedule: ON in chunk 5 and chunks 8–15, OFF in 0–4, 6–7, 16–19!). As currently written, Leg 2 fails P5-A and P5-C by construction because P5-A has JON OFF in 0–4, 6–7, 16–19 and P5-C has JON ON in 5 and 8–9 and OFF in 16–19.
+
+Required fix in §3 (P5 Leg 2): Rewrite that sentence so it states the actual schedules:
+
+Sugar exactness: P5-A has sugar ON in chunks 0–19; P5-C has sugar OFF in chunks 0–9 and ON in chunks 10–19 (sugar ON allowed only in the designated sugar-ON chunks).
+
+JON exactness (both P5-A and P5-C): JON ON in chunk 5 and chunks 8–15, and OFF in chunks 0–4, 6–7, and 16–19 (with JON ON allowed on the switch-off step).
+
+aDN recruitment exactness: Pooled aDN count > 0 in every JON-ON chunk (5 and 8–15) and 0 in every JON-OFF chunk (0–4, 6–7, 16–19) except inside the first 20 ms of the first chunk after a JON switch-off (6 and 16).
+
+(e) P7 Lesion Premise Re-Scope (25% Materiality → > 10% Reach + Unanimous Direction, §3): PASS
+
+Soundness & provenance: Decoupling premise reach (P7) from behavioural materiality (§8.4) is methodologically sound: block_output() leaves aDN inputs intact and acts only through network recurrence, and 10% was already derived outcome-blind from the frozen decoder's EMA ceiling curve (~37.4 Hz minimum detectable change) before P7 ran.
+
+Honest down-scoping across the draft: Rather than hiding the post-observation threshold adjustment, the draft pairs it with an explicit downgrade of every intervention claim (§§1, 3, 5.3, 8.4, 10 Standing Statement 10 & Permitted Conclusions table) from a test at the 25% materiality band to a measured output-weight perturbation, forbidding any claim that a null walking result shows the selected set plays no role in walking.
+
+(f) Cross-Document Consistency Check Against Amendments 5 & 6: REQUIRE CHANGES (One Residual Contradiction Outside P5)
+
+Analysis script & rest of document: Sections 1, 2, 2.4, 5, 5.2, 5.3, 5.4, 7, 8.4, 10, 11, 12 and the Amendment history are consistent on the 500-draw budget, 8801-8900 permutation block, tripod reset + 2.0 mm disc, P7 perturbation scoping, and src/closed_loop/analysis_7b.py synthetic verification (§12 item 7).
+
+One residual contradiction found in §12 item 1 (OPEN-10):
+
+The 2 Dec 2026 Amendment history states: "OPEN-10 is resolved as a signed waiver (2 Dec 2026). Not yet approved, not frozen."
+
+However, §12 item 1 still reads: "OPEN: no expert check is on record for this gate, and this document must not be described as expert-checked... if no expert check is obtained by the freeze, I sign the logged waiver at project_foundations.md section 6.3, and the waiver joins the freeze record."
+
+Because OPEN-10 is now resolved by the signed waiver of 2 Dec 2026, §12 item 1 should record that the 2 Dec 2026 signed waiver satisfies item 1 (while keeping the warning that the document must not be described as expert-checked and that the human expert check remains owed at Part 8), so item 2's prerequisite is visibly met in the checklist itself.
+
+Overall Verdict: REQUIRE CHANGES
+
+Two small, surgical text fixes are required before approval and tagging:
+
+Section 3 (P5, "Toggle equivalence probe", Leg 2 pass criteria): Fix the swapped JON / sugar labels in the Leg 2 sentence so that sugar is checked against 0–19 (P5-A) and 10–19 (P5-C), while JON and aDN counts are checked against the actual JON schedule (ON in chunk 5 and chunks 8–15; OFF in chunks 0–4, 6–7, and 16–19, with the switch-off-step and 20 ms recruitment-tail allowances on chunks 6 and 16).
+
+Section 12 item 1 ("Expert check or waiver recorded"): Update the OPEN: status in item 1 to match the 2 Dec 2026 Amendment history entry (OPEN-10 resolved via signed waiver on 2 Dec 2026, filed in the freeze record, with the document not described as expert-checked and the expert check remaining owed at the Part 8 final gate).
+
+Document Status: DRAFT — reviewed, not approved, not frozen. No trial may run until the Section 12 freeze checklist is complete, and freezing requires Angelic's explicit approval."
+
+My check on the verdict (verified against the file at 6b38b35 before recording): both items are RIGHT. The Leg 2 sentence does say "P5-A must be JON ON in every chunk, and P5-C must be JON ON in chunks 10 to 19 and OFF in chunks 0 to 9", while the JON schedule above it is ON in chunk 5 and chunks 8-15 only, so the labels are swapped and the rule as written fails both runs by construction; the runs themselves were checked against the correct schedules and passed, so the fix is a text fix, not a re-run. Section 12 item 1 line 315 still reads "OPEN: no expert check is on record for this gate" although the waiver was signed 2 Dec 2026, commit e1fbeff, so item 1 is stale and must record the waiver as satisfying it, keeping the warning that the document must not be described as expert-checked and the expert check remains owed at Part 8. The draft stays DRAFT, not approved, not frozen. Next: the remaining reviews of these amendments are collected, then the draft is amended on everything they require, and approval still waits for me.
