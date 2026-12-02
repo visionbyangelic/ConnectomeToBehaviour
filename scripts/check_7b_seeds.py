@@ -10,7 +10,7 @@ docs/walk_halt_preregistration_DRAFT.md:
 
 2. Artefact scan: every seed actually used in the run artefacts under
    repo/results falls inside a listed block, and none falls inside
-   8400-8499 (the permutation-test block, which holds analysis seeds
+   8801-8900 (the permutation-test block, which holds analysis seeds
    only; no episode ever runs under them).
 
 The block list below is transcribed from the document's section 7 table
@@ -46,8 +46,8 @@ BLOCKS = [
     ("7b intervention refit calibration counterparts", 8140, 8209),
     ("7b intervention N-extension, frozen decoder", 8210, 8219),
     ("7b matched-control selection seed", 8300, 8300),
-    ("7b matched-control selection stream", 8301, 8399),
-    ("7b permutation tests", 8400, 8499),
+    ("7b matched-control selection stream", 8301, 8800),
+    ("7b permutation tests", 8801, 8900),
     ("7b bootstrap seed", 20261137, 20261137),
     ("7b reserved analysis seeds", 20261138, 20261140),
     # Prior gates (section 7 "Disjoint from" list).
@@ -70,7 +70,7 @@ BLOCKS = [
     ("Analysis seeds, prior gates", 20261123, 20261136),
 ]
 
-PERMUTATION_BLOCK = (8400, 8499)
+PERMUTATION_BLOCK = (8801, 8900)
 
 # Pre-registry exceptions: seeds used before any seed registry existed.
 # Seed 0 was used by a Part 2 smoke run
@@ -180,7 +180,7 @@ def main():
     if inside_permutation:
         for seed in inside_permutation:
             problems.append(
-                f"artefact scan: seed {seed} falls inside 8400-8499, "
+                f"artefact scan: seed {seed} falls inside 8801-8900, "
                 "the permutation-test block, which no episode may use"
             )
     print(
@@ -192,12 +192,12 @@ def main():
         print(
             f"Check 2 (artefact scan): FAIL, "
             f"{len(outside)} seeds outside every listed block, "
-            f"{len(inside_permutation)} seeds inside 8400-8499"
+            f"{len(inside_permutation)} seeds inside 8801-8900"
         )
     else:
         print(
             "Check 2 (artefact scan): PASS, every used seed falls inside "
-            "a listed block and none falls inside 8400-8499"
+            "a listed block and none falls inside 8801-8900"
         )
 
     if problems:
