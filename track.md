@@ -2460,3 +2460,92 @@ Amendment 5's permutation move: PASS. Amendment 6's arena correction: PASS. The 
 I have not reopened the derangement, fall detector or Holm family."
 
 My check on the verdict (verified against the file at 6b38b35 and the freeze-prep records before recording): all three items are RIGHT. A5-1: the feasibility check used Binomial(500, 0.02125) for tolerance-passing only, but section 5.4 also discards a passing set that overlaps an already accepted set, so the quoted 0.9815 does not demonstrate the full procedure's reliability; the actual selection run found 8 passing and accepted 5 non-overlapping, so the budget worked in fact, but the figure must be recomputed with the full sequential procedure. A6-1: the draft states the allowances as "switch-off-step" and "first 20 ms" and says the 20 ms comes from the model's time constants, but does not pin the exact timesteps, the exact start and end in integer timesteps, whether the switch-off step is inside or additional to the 20 ms interval, or the specific time constant. A6-2: the 10% value was computed before P7 ran, but the full conjunctive rule was adopted after the 16.4% result was known, as the freeze-prep record itself states, so option 1 is not available and option 2 applies. The draft stays DRAFT, not approved, not frozen. Next: the remaining review of these amendments is collected, then the draft is amended on everything they require, and approval still waits for me.
+
+**Independent review of the fifth and sixth amendments: REQUIRE CHANGES (2 Dec 2026, about 15:02 WAT).** I collected the review in a new chat (https://claude.ai/chat/9624f55e-8706-4235-b1f0-b16d5fe88d3f), signed in as Angelic Charles. The browser ran 14:57 to 15:02 WAT, Environment 1. No sign-in step was needed; the account was already signed in. No free-message limit was reached, and no phone tap or code was requested. Before reviewing, he confirmed the file: he downloaded it from the commit-pinned URL at commit 6b38b35 and checked the SHA-256 (386f0afc48403cc0a5537a032d6ffc62ee812160f5328e67f259de6fa2a6251e, beginning 386f0afc, matching the supplied hash), the line count (333), the size (156,112 bytes, HTTP 200), and the header (Status: DRAFT). His fetch tool returned a truncated copy, cut off partway through the section 10 permitted-conclusions table, but he hashed the file from a separate full download and read the full file from disk for the review, so sections 10 to 12 were not missing. His confirmation, verbatim:
+
+"Confirmed. I downloaded the file directly from the commit-pinned URL and checked it:
+
+SHA-256: 386f0afc48403cc0a5537a032d6ffc62ee812160f5328e67f259de6fa2a6251e. It begins with 386f0afc, matching your hash.
+Line count: 333, matching yours (wc -l).
+Size: 156,112 bytes, HTTP 200.
+Header: # Part 7b preregistration: the walk/halt repeat (Core-B) followed by Status: DRAFT. Reviewed, not approved, not frozen.
+
+Two things you should know before sending the review question:
+
+The fetch tool returned a truncated copy. It cut off partway through the section 10 permitted-conclusions table, in the row for “aDN fall precedes body halt in a majority of contacting episodes”. I hashed the file from a separate full download, so the hash and line count are for the complete file. For the review I can read the full file from disk, so sections 10 to 12 won’t be missing.
+The file’s end matches your draft state. Its last lines say OPEN-8 (the refit rule) and OPEN-9 (the null families and rule baselines) are still open, OPEN-10 is resolved as a signed waiver dated 2 Dec 2026, and the document is “Not yet approved, not frozen.”
+
+I only checked that the file matches your pinned hash and line count. I haven’t done any review yet. Send your review question whenever you’re ready."
+
+His review, verbatim:
+
+"Verdict: REQUIRE CHANGES. Amendment 5 passes as written. Amendment 6 has two defects that must be fixed in the text and a few smaller ones.
+
+I read the full file from disk (the fetch had truncated it) and recomputed the numbers.
+
+(a) 500-draw budget: consistent
+Arithmetic: the exact binomial at p = 0.02125 gives P(≥5) = 0.0605 at 99 draws and 0.9815 at 500. The expected counts of 2.10 and 10.62 are correct.
+Document consistency: section 5.4 is internally consistent at 500, covering the stream, the sub-seeds 8301–8800, the fallback over all 500 draws and the “first five passing in draw order” rule. The only remaining “99” references are in superseded Amendment history entries, which are historical.
+Non-blocking: the 0.9815 uses the point estimate of p, and the pass-probability CI isn’t stated. At the lower end of the p interval it is still about 0.98, so I’d add one sentence saying so. Overlap discards among 2-neuron sets are negligible.
+(b) Permutation move: correct
+No collision: 8801–8900 is disjoint from 8300–8800 and from all episode blocks. The old 8400–8499 sat inside the new stream, so the move was necessary.
+No lost reservation: the block is still 100 seeds, with 8801–8806 assigned and the remainder reserved. Section 12 item 8 and the section 7 text are updated to match.
+Family order: 8801–8806 map in the section 7 family order: (a)v(c) velocity and distance, (a)v(b) velocity and distance, then the lesion contrasts.
+Caveat: I can only check disjointness within this file. check_7b_seeds.py against the prior registries must be re-run on the amended table and its output hash recorded.
+(c) Arena fix: honest on cause, but not fully evidenced
+
+What’s good: the fix targets the cause (starting phases) rather than only widening the disc. The history also says openly that the larger disc alone would not have been the fix. The 2.0 mm radius is justified by the front-foot stance gap.
+
+Required changes:
+
+Same-chunk claim. Section 2 says “first force and event ON fall in the same chunk in the check runs.” Amendment history contradicts this for two of the three runs. The decoder-profile run has force at chunk 25 and event ON at 26. P6 has force from chunk 21 and event ON at 22. Only the scripted P2 walk is same-chunk. The history also quotes contact “chunks 19 to 25”, which is force timing, while the registered contact chunk is event timing (19 to 26). Fix the sentence and the range.
+Anchor reference. The 12.7 mm/s anchor (section 8.1) and the false-fall series both come from Part 2b runs with the default random CPG phases. Every Part 7b run now starts from tripod phases. The ±25% STOP rule could then fire from the reset alone. Add a sentence that the reference predates the reset. Record thorax speed under reset in the P2 record, and say whether a shift is treated as a discrepancy or a STOP.
+Harness hash list. Section 12 item 7 lists the decoder, bridge/driver code and analysis script. The reset now lives in src/closed_loop/arena_7b.py, so name it explicitly. P1 (“body identity”) should also mention that the controller initial condition is a registered departure from the audited default.
+
+Check the veer arithmetic. An 11° heading held over 30 mm is about 5.8 mm of lateral offset, far more than a 2.0 mm disc. The history says the larger disc alone would clear the worst veering walk by 0.28 mm. Both can be true only if the 11° is an early transient rather than a steady heading. Please record lateral offset at 30 mm and residual yaw for both builds so “straight walking” is a measured claim, not an assertion.
+
+Minor consequence: the false-fall measurement assumed contact at chunk 25 (a 75-chunk window). Observed event-ON chunks of 19–26 imply windows of about 74–81 chunks. The 0-of-61 point estimate is unlikely to change, but the window sentence should be restated.
+
+(d) P5 re-scope: sound in concept, but the text contradicts itself
+
+Required change. The JON schedule in section 3 and the Leg 2 pass rule disagree.
+
+The schedule says JON is off in chunks 0–4, on at chunk 5, off in 6–7, on in 8–15 and off in 16–19.
+Leg 2 then says “P5-A must be JON ON in every chunk, and P5-C must be JON ON in chunks 10 to 19 and OFF in chunks 0 to 9.” That is the sugar schedule from the table, labelled as JON.
+The pooled-aDN rule (“above zero in every ON chunk”) depends on which one is meant.
+In the table, “P5-A” and “Constant-drive chunked” are the same configuration (sugar ON throughout, chunked), so they are one run listed twice.
+“P5-C compared against P5-A” has no stated pass criterion.
+
+Rewrite Leg 2 with an explicit per-run, per-chunk table of expected JON state, sugar state and aDN-count rule.
+
+Scope statement. With no single-run toggled reference possible, the probe no longer shows that toggled chunked runs equal a continuous run. Part 4 §6.1(3) says equivalence is claimed only where probed. Add a sentence saying toggled-schedule equivalence is not established and not claimed. The probe establishes constant-drive chunking neutrality, correct toggle timing and reproducibility.
+
+Allowances. The switch-off-step and 20 ms tail allowances are acceptable as structural rules. They are disclosed as post hoc, which is the right treatment. Two additions are needed:
+
+Name the model constant the 20 ms comes from. If it is the membrane time constant, say so.
+Because the executed probe can no longer fail on the allowances, report raw counts in the allowance window. Also monitor post-switch-off counts in every arm (a) episode as a free out-of-sample check.
+(e) P7 re-scope: acceptable as a reach check, but the rationale is overstated
+
+What holds up: certifying reach separately from materiality is reasonable. The size judgement correctly moves to the walking endpoints, and sections 1, 5.3, 8.4 and 10 consistently refuse to treat the lesion as tested at the 25% band. The data support reach: per-seed falls average 16.5% with SD 6.5, which gives t(4) ≈ 5.7, and the command falls at all five seeds.
+
+Required change: the text says the 10% bar “is not a figure chosen after seeing the 16.4% result.” The 37.4 Hz figure did exist in the 1 Dec draft. But adopting 10% as the pass bar happened after the 16.4% result, and every possible outcome consistent with the data passes it. Any bar between 9.6% and 16.4% would have. State plainly that the criterion is post hoc and that P7 passes by construction.
+
+Also rename “minimum detectable change”: it is a decoder-arithmetic sensitivity floor, not a statistical detectability bound. Optionally add the t-statistic as a descriptive supplement.
+
+(f) Other contradictions
+
+Besides the items above:
+
+Sugar duration: with a 2 mm radius disc, event ON lasted three chunks in P6 and sugar ON lasted about three chunks. If the fly walks off, sugar switches off again. Nothing breaks, but section 2.1’s “feeding context” wording should note that contact duration, and therefore sugar duration, depends on disc size and whether the fly halts.
+Section 3 status wording: P3 still reads as pending. Section 12 item 6 covers this with freeze-record entries, so it is non-blocking.
+Summary of required changes
+Rewrite P5 Leg 2 and the run table so the JON and sugar schedules and pass rules are consistent.
+Add the P5 non-claim sentence about toggled-schedule equivalence.
+Fix the “same chunk” sentence and the contact-chunk range in section 2.
+State the anchor-reference caveat for the tripod reset.
+Add arena_7b.py to the item 7 hash list and note the reset under P1.
+Rewrite the P7 rationale as post hoc, and rename “minimum detectable change”.
+Record lateral offset and residual yaw for both builds, to reconcile the veer arithmetic.
+Re-run check_7b_seeds.py on the amended table and record the hash."
+
+My check on the verdict (verified against the file at 6b38b35 and the freeze-prep records before recording): his items are RIGHT in substance. The Leg 2 label swap is the same defect found in the first review of these amendments, confirmed. The "same chunk" sentence contradicts the recorded runs (decoder-profile force 25, event ON 26; P6 force from 21, event ON 22; only the scripted P2 walk is same-chunk) and the history's "chunks 19 to 25" is force timing while the registered contact chunk is event timing (19 to 26). The anchor caveat is real: the 12.7 mm/s anchor and the false-fall series come from Part 2b runs with default random CPG phases, and every Part 7b run now starts from tripod phases. The arena_7b.py hash-list omission is real: the module was created in the sixth amendment, after the freeze-prep hash list was recorded. The P7 post-hoc point is right and agrees with the second review's option 2; his "any bar between 9.6% and 16.4%" is slightly loose (the rule as written thresholds only the mean, so any bar below 16.4% passes the mean condition, and the all-seeds condition is a direction check, not a threshold), but the core claim stands: the criterion was adopted after the result and P7 passes by construction. His t-statistic recomputes exactly from the per-seed falls (mean 16.5%, SD 6.5, t(4) about 5.7). His note that overlap discards are negligible stands in tension with the second review's requirement to model the full procedure; the resolution is to run the full-procedure simulation, which should confirm the negligible claim quantitatively. His fetch was truncated partway through the section 10 table, but he read the full file from disk, so the review rests on the complete file. The draft stays DRAFT, not approved, not frozen. Next: the draft is amended on everything the three reviews require, and approval still waits for me.
