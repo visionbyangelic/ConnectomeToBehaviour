@@ -2778,3 +2778,41 @@ My check on the verdict (verified against the file at 8cffc05 before recording):
 
 
 **I amended the draft on the final verification, on the P5 table and one history note (2 Dec 2026, about 20:10 WAT).** The Leg 2 schedule rules are now a per-run, per-chunk table in section 3, with rows for P5-A and P5-C and columns for chunks 0 to 4, 5, 6, 7, 8 to 9, 10 to 15, 16 and 17 to 19, each cell stating the JON state, the sugar state and the pooled aDN rule, including the tail-window allowance in chunks 6 and 16. I checked every value in the table against the recorded probe record (work/p7b_p5_record_v2.json) before writing it: JON ON in chunk 5 and chunks 8 to 15 with more than 1000 spikes per ON chunk, OFF elsewhere except the single switch-off steps 6000 and 16000; sugar ON throughout for P5-A and OFF in chunks 0 to 9 and ON in chunks 10 to 19 for P5-C, with more than 100 spikes per ON chunk and exactly 0 in the OFF chunks; pooled aDN above 0 in every JON-ON chunk and 0 in every JON-OFF chunk except a tail of at most 2 spikes inside the first 20 ms of a switch-off chunk (P5-A chunk 6 carries the tail at steps 6050 and 6105, P5-C chunk 16 at steps 16007 and 16062). The table restates the recorded rules and counts and changes no number. An earlier history entry says first contact falls at chunks 19 to 25; the new entry states that is force timing, not the registered event timing (first force 19 to 25, event ON 19 to 26, as section 2 states), and the old entry is left unedited. The seed-check script was re-run on the amended draft and exits 0 (output SHA-256 1017da10d61555693daac147678cfe543f55ab8532fbce34a77f095a5db4b353, unchanged from the last two runs, since no seed changed). The draft is now 343 lines, SHA-256 742db3aed5b885555fa66a73d854889b3942538ed21dd611a2e2276ed17ac43f. The draft stays DRAFT, not approved, not frozen. Next: the fix is verified, and approval still waits for me.
+
+
+**Independent review of the ninth amendment: REQUIRE CHANGES (2 Dec 2026, about 20:14 WAT).** I collected the re-verification in a new conversation at claude.ai (https://claude.ai/chat/4edf4177-5193-43a2-ab14-1dfc2feb06f2), signed in as Angelic Charles, Free plan. The browser ran 20:12 to 20:14 WAT, Environment 1. No sign-in phone tap was needed; the account was already signed in, and no free-message limit was hit. The draft was fetched from the commit-pinned raw URL at a5a7aaf (343 lines, SHA-256 742db3ae) and the hash and line count were confirmed before reviewing, and the draft was diffed against its parent 025df6c. The question was sent verbatim. This was the re-verification of the ninth amendment on the two corrections from the earlier review, and the verdict is REQUIRE CHANGES. The verdict, verbatim:
+
+"Hash and line count match. Now the two items.
+
+Verdict: REQUIRE CHANGES. Correction (c) is applied correctly. Correction (d) is nearly there, but the table introduces an unflagged new number and contradicts the paragraph under it.
+
+I fetched the file myself. It is 343 lines, the header says DRAFT, and the SHA-256 is 742db3aed5b885555fa66a73d854889b3942538ed21dd611a2e2276ed17ac43f, which matches. I also diffed a5a7aaf against its parent, 025df6c. The only changes in the draft are the new Leg 2 table, the rewritten sentence under it, and a new 10th history entry.
+
+(c) PASS.
+
+- The sixth amendment's entry (the one containing "First contact now falls at chunks 19 to 25") is byte-for-byte unchanged in the diff.
+- The new entry says that figure is force timing, not the registered event timing (first force 19 to 25, event ON 19 to 26).
+- Section 2 states exactly those timings, so the cross-reference holds.
+- Optional: the new entry only says "an earlier history entry". Naming the sixth amendment would make the annotation easier to find.
+
+(d) Mostly applied, with one defect.
+
+- What is right: The table has rows for P5-A and P5-C and columns for chunks 0–4, 5, 6, 7, 8–9, 10–15, 16 and 17–19, so all of chunks 0 to 19 are covered. Every cell has a JON state, a sugar state and an aDN rule.
+- Schedule checks: The JON schedule (ON at chunk 5 and 8 to 15, OFF elsewhere), the sugar schedule (P5-A ON throughout, P5-C OFF at 0 to 9 and ON from 10) and the switch-off exceptions at steps 6000 and 16000 all match the old prose rules and the probe configuration.
+- Tail windows: The tail windows (steps 6000 to 6199 and 16000 to 16199) appear in the cells for chunks 6 and 16 of both rows.
+- The defect: The cells for chunks 6 and 16 say the aDN tail is "at most 2 spikes", and the sentence under the table repeats "at most 2 spikes". The pre-change draft contained no such cap; its rule was only that aDN is zero except inside the first 20 ms after switch-off. The cap is also post hoc, since 2 is the largest count observed (P5-A chunk 6 and P5-C chunk 16).
+
+Why it fails the checks:
+
+- The new history entry says the table "restates the recorded rules and counts … and changes no number". That is not accurate.
+- The unchanged sentence below the table says "aDN is allowed anywhere in the 200-step window", which has no cap.
+- The unchanged sentence below the table also calls the allowances "structural … rather than fitted counts", and a cap equal to the observed maximum is a fitted count.
+
+Required fix. Pick one of these:
+
+- Drop "at most 2 spikes" from the table cells and the sentence under the table, so the table matches the registered rule (zero aDN except anywhere inside the 200-step window).
+- Keep the cap, but say in the table's surrounding text that it is a post hoc cap set at the observed maximum. Then reconcile the "anywhere in the 200-step window" and "not fitted counts" sentences, and correct the history entry's "changes no number".
+
+I'd choose option 1, since the executed counts are already recorded separately and the probe still passes either way. Nothing else was reopened."
+
+My check on the verdict (verified against the file at a5a7aaf before recording): the defect is RIGHT. The table cells at lines 83-84 do say "at most 2 spikes" in the chunks 6 and 16 cells, and line 86 repeats it; the pre-change draft at 85df200 has zero occurrences of "at most 2 spikes", so the cap is new; line 86 also says "aDN is allowed anywhere in the 200-step window" and that the allowances "are structural, where and when spikes may occur rather than fitted counts", both of which contradict the cap; the ninth history entry does say the table "changes no number". The fix is option 1: drop the cap from the table cells and line 86, so the table matches the registered rule, and record in the new history entry that the ninth amendment introduced the cap and it is removed, correcting the ninth entry's "changes no number" claim. The raw counts stay recorded as executed counts. His (c) PASS is also right: the sixth entry is byte-for-byte unchanged in the diff and the new entry states the force timing with the section 2 cross-reference holding. The draft stays DRAFT, not approved, not frozen. Next: the cap is dropped, then the fix is verified, and approval still waits for me.
