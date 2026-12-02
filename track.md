@@ -2709,3 +2709,37 @@ Only the two identified P7 wording inconsistencies remain within the three reque
 My check on the verdict (verified against the file at 35d5964 before recording): both items are RIGHT. Section 12 item 6 line 320 does read "Premise checks P1-P7 passed and recorded (section 3), including the toggle probe's outcome (P5), the determinism check (P6) and the lesion premise check (P7, under its re-scoped criterion adopted by formal change, section 3)", so the heading still categorises P7 as a passed premise check. The sixth amendment's history entry line 333 does read "The re-run under the re-scoped criterion passes with the same numbers, reproduced bit-identically", so the pass language stands in the old entry. The fix is to reword item 6 so P7 is recorded separately from the P1-P6 passes, and to state in the new history entry that the sixth entry's "passes" wording is superseded by the formal-change framing, without editing the old entry. The draft stays DRAFT, not approved, not frozen. Next: the two passages are reworded, then the remaining final verification of the seventh amendment is collected, and approval still waits for me.
 
 **P7 wording corrected in the draft (2 Dec 2026, about 15:35 WAT).** I fixed the two P7 wording inconsistencies the final verification found in the seventh amendment. Section 12 item 6 no longer counts P7 among the passed premise checks: it now reads that premise checks P1-P6 passed and are recorded, and that P7 did not pass, because its original 25% criterion failed on the executed check and stays failed (mean fall 16.4%, below the 25% band), and proceeding with the intervention rests on the explicit formal change recorded in the Amendment history. The re-scoped rule is post hoc, adopted after the 16.4% result was known, and met by construction, and the 16.4% result is a measured, reproducible perturbation, not a preregistered pass. I swept sections 3, 5.2, 7, 11 and 12, and item 6 was the only passage still calling the re-scoped P7 a passed premise check; the rest already state the formal-change framing. The sixth amendment's entry says the re-run under the re-scoped criterion passes with the same numbers, reproduced bit-identically; that wording is superseded by the formal-change framing and does not stand as a pass claim, and the old entry is left unedited as the record of what was decided then. The seventh amendment's entry said every place calling the re-scoped P7 a pass had been reworded, which was not fully carried out for item 6; this amendment completes it. The seed-check script was re-run on the amended draft and exits 0 (output SHA-256 1017da10d61555693daac147678cfe543f55ab8532fbce34a77f095a5db4b353). The draft is now 335 lines, SHA-256 d3449110cd7451d3479a1f6b08da4234dcccbcf0c824190f1e842e3c55594386, still DRAFT, not approved, not frozen. The freeze approval still waits for me.
+
+**Independent review of the eighth amendment: PASS (2 Dec 2026, about 15:40 WAT).** I collected the final verification in a new conversation at chatgpt.com (https://chatgpt.com/c/6b102d53-ac78-83ea-9557-8c366d3982c3), signed in as Angelic Charles. The browser ran 15:37 to 15:40 WAT, Environment 1. No sign-in phone tap was needed; the account was already signed in. The draft was fetched from the commit-pinned raw URL at 025df6c (335 lines, SHA-256 d3449110), and the four relevant passages (section 12 item 6, the section 3 P7 paragraph, the sixth amendment history entry, and the seventh and eighth amendment history entries) were pasted each in the same message as its header, with receipt of each acknowledged in full; no part failed to paste. The question was sent verbatim. One caveat: the verification rests on the four relevant passages, not a full-document read. This was the final verification of the eighth amendment on the two P7 wording corrections, and the verdict is PASS. The verdict, verbatim:
+
+"PASS
+
+Both corrections have been applied correctly and completely.
+
+1. Section 12, item 6 — PASS
+
+The revised wording correctly:
+
+- Records P1–P6 as passed.
+- Explicitly records P7 as failed under its original 25% criterion.
+- Preserves the measured 16.4% fall.
+- Separates the subsequent formal-change decision from the passed premise checks.
+- Explicitly identifies the revised rule as post hoc and met by construction.
+- Does not describe the 16.4% result as a preregistered pass.
+
+2. Sixth amendment history entry — PASS
+
+Although the historical entry retains its original wording, the seventh amendment entry explicitly:
+
+- Identifies the earlier pass wording.
+- States that it is superseded by the formal-change framing and does not stand as a pass claim.
+- Explains why the historical entry remains unedited.
+- Records completion of the correction in Section 12, item 6.
+
+The two entries therefore no longer contradict each other: one records the original decision, while the later entry explicitly supersedes its interpretation.
+
+Final verdict: PASS.
+
+Both requested corrections are complete. No further changes are required for these two items."
+
+My check on the verdict (verified against the file at 025df6c before recording): the verdict is RIGHT on substance. Section 12 item 6 line 320 now reads "Premise checks recorded: P1-P6 passed, P7 failed its original criterion and proceeds by formal change (section 3)", and the eighth amendment's history entry line 335 states the sixth entry's "passes" wording is superseded by the formal-change framing and does not stand as a pass claim, with the old entry left unedited as the record of what was decided then. One point of attribution in the reply needs correcting for the record: the reply attributes the supersession note to the "seventh amendment entry", but the note is in fact in the eighth amendment's history entry, line 335; the seventh entry does not contain the word superseded. That misattribution does not change the verdict, because the note exists, is explicit, and resolves the contradiction, and I verified both passages directly against the file. The draft stays DRAFT, not approved, not frozen. Next: the remaining final verification is collected, and approval still waits for me.
