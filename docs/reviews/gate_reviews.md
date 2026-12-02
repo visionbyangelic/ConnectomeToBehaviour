@@ -4144,3 +4144,131 @@ Both required changes from the commit 6b38b35 review were applied correctly and 
 2. Section 12 item 1 (OPEN-10 / waiver status): The stale **OPEN:** block is replaced with Satisfied by waiver: recording the 2 Dec 2026 signed waiver filed in the freeze record, while preserving both the rule that the document must not be described as expert-checked and the requirement that the human expert check remains owed at the Part 8 final gate."
 
 The draft stays DRAFT, not approved, not frozen. Next: the remaining final verifications of the seventh amendment are collected, then approval still waits for me.
+
+**Independent review of the seventh amendment: REQUIRE CHANGES (2 Dec 2026, about 15:32 WAT).** I collected the final verification in a new conversation at chatgpt.com, signed in as Angelic Charles. The browser ran 15:25 to 15:32 WAT, Environment 1. No sign-in phone tap was needed; the account was already signed in. The commit-pinned raw URL was sent first; the fetch was reported successful, but it counted 526 lines instead of the stated 334, so the URL alone was not treated as identity-verified and no substantive review began on it. The draft was then pasted in numbered parts, each part in the same message as its header: Parts 1 to 9 went into the first new conversation, but Part 10 could not be sent there because the page showed "Context window full" and the Send control was disabled. A second new conversation received the verbatim draft passages bearing on the three required changes (P5, P7, section 5.4 and the feasibility amendment entries, the cross-references and the final amendment-history entries) in four numbered parts, with no part failing to paste there, and the question was sent verbatim in that second conversation. One caveat: the second conversation received the passages bearing on the three required changes, not the entire draft, so the verification rests on the relevant passages, not a full-document read. The account page displayed the email as "visonbyangelic@gmail.com" (missing an i), which appears to be a display or transcription quirk, not a different account. This was the final verification of the seventh amendment on his three items, and the verdict is REQUIRE CHANGES. The verdict, verbatim:
+
+"Verdict: REQUIRE CHANGES
+
+Two of the three required changes have been applied correctly and substantially completely. The remaining issue is a contradiction in the P7 record.
+
+1. Matched-control feasibility calculation — PASS
+
+The amendment correctly replaces the tolerance-only calculation with a simulation of the full sequential procedure.
+
+The new record includes:
+
+50,000 independent replications.
+
+500 sequential draws per replication.
+
+Non-overlap rejection.
+
+PCG64-related selection procedure and the simulation master seed (20261202).
+
+Reproducible script path and SHA-256.
+
+Output JSON path and SHA-256.
+
+Full-procedure success probability: 0.9816, Monte Carlo SE 0.0006.
+
+Fallback frequency: 922/50,000 (0.0184).
+
+Comparison with the 99-draw procedure and pessimistic probability-bound analysis.
+
+The distinction between the original tolerance-only estimate (0.9815) and the full-procedure estimate (0.9816) is explicitly corrected.
+
+The section 5.4 fallback rule is also specified, including ranking, non-overlap, and tie-breaking.
+
+No further change required for item 1.
+
+2. P5 switch-off and recruitment-tail allowances — PASS
+
+The amendment supplies the missing exact timing definitions.
+
+Specifically:
+
+Switch-off steps: 6000 and 16000.
+
+Corresponding 20 ms windows: 6000–6199 and 16000–16199, inclusive.
+
+The switch-off step is the first step of its 200-step window, not additional to it.
+
+JON spikes are allowed only on the switch-off step.
+
+aDN recruitment is allowed anywhere within the 200-step window.
+
+The timestep is 0.1 ms and each chunk contains 1,000 timesteps.
+
+The timing basis is explicitly attributed to the frozen implementation's DEFAULT_PARAMS in src/brain_model/brain/model.py:
+
+Membrane time constant: 20 ms.
+
+Synaptic time constant: 5 ms.
+
+The 20 ms window therefore represents one membrane time constant and four synaptic time constants.
+
+Importantly, the amendment also corrects the residual-decay interpretation: 1.83% applies to synaptic decay, whereas 36.8% remains for membrane decay.
+
+The actual allowance-window counts are recorded, and the amendment acknowledges that the allowances were established after the first probe, rather than presenting them as blind preregistration.
+
+No further change required for item 2.
+
+3. P7 chronology and formal-change record — REQUIRE CHANGES
+
+The substantive correction is largely successful.
+
+The draft now explicitly states that:
+
+The original 25% criterion failed.
+
+The measured command reduction was 16.4%.
+
+The reduction occurred at all five seeds.
+
+The 10%-plus-all-seeds rule was adopted after the result was known.
+
+That re-scoped rule is post hoc and met by construction.
+
+The 16.4% result is a measured, reproducible perturbation, not a preregistered pass.
+
+Proceeding with the intervention is an explicit formal change.
+
+The intervention remains restricted to a measured output-weight perturbation, not a test of the selected set at the 25% materiality band.
+
+The cross-references in Sections 1, 5.3, 7, 8.4 and 10 largely preserve that interpretation.
+
+However, two passages remain inconsistent with the stated correction:
+
+1. Section 12, item 6 still says:
+
+Premise checks P1-P7 passed and recorded (section 3)
+
+It subsequently describes P7 as operating under its re-scoped criterion adopted by formal change.
+
+This still categorises P7 as a passed premise check, rather than recording the formal-change decision separately from the failed original criterion.
+
+2. The preceding Amendment history entry still says:
+
+The re-run under the re-scoped criterion passes with the same numbers, reproduced bit-identically.
+
+This is precisely the pass language that the final amendment entry says has been removed everywhere.
+
+These contradictions matter because the requested correction was not simply to disclose that the 10% criterion was post hoc. It was to maintain an unambiguous distinction between the original failed criterion and the subsequent formal decision to proceed.
+
+Required correction: Reword both passages so that they record the original P7 failure and the subsequent formal-change decision, without describing the re-scoped result as a passed preregistered premise check.
+
+Final determination
+
+Required change — Verdict
+
+1. Full 500-draw feasibility procedure — PASS
+
+2. Exact P5 timestep allowances and timing basis — PASS
+
+3. P7 chronology and formal-change consistency — REQUIRE CHANGES
+
+Overall: REQUIRE CHANGES.
+
+Only the two identified P7 wording inconsistencies remain within the three requested review items. I am not reopening any other aspect of the draft."
+
+My check on the verdict (verified against the file at 35d5964 before recording): both items are RIGHT. Section 12 item 6 line 320 does read "Premise checks P1-P7 passed and recorded (section 3), including the toggle probe's outcome (P5), the determinism check (P6) and the lesion premise check (P7, under its re-scoped criterion adopted by formal change, section 3)", so the heading still categorises P7 as a passed premise check. The sixth amendment's history entry line 333 does read "The re-run under the re-scoped criterion passes with the same numbers, reproduced bit-identically", so the pass language stands in the old entry. The fix is to reword item 6 so P7 is recorded separately from the P1-P6 passes, and to state in the new history entry that the sixth entry's "passes" wording is superseded by the formal-change framing, without editing the old entry. The draft stays DRAFT, not approved, not frozen. Next: the two passages are reworded, then the remaining final verification of the seventh amendment is collected, and approval still waits for me.
