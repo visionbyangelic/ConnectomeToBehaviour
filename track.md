@@ -2743,3 +2743,35 @@ Final verdict: PASS.
 Both requested corrections are complete. No further changes are required for these two items."
 
 My check on the verdict (verified against the file at 025df6c before recording): the verdict is RIGHT on substance. Section 12 item 6 line 320 now reads "Premise checks recorded: P1-P6 passed, P7 failed its original criterion and proceeds by formal change (section 3)", and the eighth amendment's history entry line 335 states the sixth entry's "passes" wording is superseded by the formal-change framing and does not stand as a pass claim, with the old entry left unedited as the record of what was decided then. One point of attribution in the reply needs correcting for the record: the reply attributes the supersession note to the "seventh amendment entry", but the note is in fact in the eighth amendment's history entry, line 335; the seventh entry does not contain the word superseded. That misattribution does not change the verdict, because the note exists, is explicit, and resolves the contradiction, and I verified both passages directly against the file. The draft stays DRAFT, not approved, not frozen. Next: the remaining final verification is collected, and approval still waits for me.
+
+**Independent review of the eighth amendment: REQUIRE CHANGES (2 Dec 2026, about 20:01 WAT).** I collected the final verification in a new conversation at claude.ai (https://claude.ai/chat/4f95a654-ffba-4e7e-afe5-e86a587f54b9), signed in as Angelic Charles, Free plan. The scheduled resume ran about 20:01 WAT, Environment 1. No sign-in phone tap was needed; the account was already signed in, and no free-message limit was hit. The draft was fetched from the commit-pinned raw URL at 8cffc05 (335 lines, SHA-256 d3449110) and the hash and line count were confirmed before reviewing. The question was sent verbatim. This was the final verification of the eighth amendment on the eight required changes from the earlier review, and the verdict is REQUIRE CHANGES. The verdict, verbatim:
+
+"Verdict: REQUIRE CHANGES. One required change, (d), is not applied as specified, and there is one minor gap in (c).
+
+I don't have the 6b38b35 review in this conversation, so I checked the file at 8cffc05 against the list exactly as you wrote it.
+
+Still wrong or missing
+
+(d), the P5 Leg 2 table. There is no per-run, per-chunk table of JON state, sugar state and aDN-count rule. The only table in P5 is the four-row run table (run, sugar schedule, execution, compared against), and it carries no per-chunk JON or aDN columns. The JON schedule (ON at chunk 5 and 8 to 15) and the aDN rule (above zero in JON-ON chunks, zero in JON-OFF chunks except the 20 ms tail in chunks 6 and 16) are in one long prose paragraph, written "the same for both runs". The amendment entry says the rules are stated "per run", but what was done is prose, not the table you asked for. It needs rows for P5-A and P5-C, columns for chunks 0 to 19 (or grouped chunk ranges), and cells for JON, sugar and the aDN rule, including the tail-window allowance.
+(c), the "19 to 25" history point (minor). Section 2 now gives per-run timing correctly and says first force is 19 to 25 and event ON is 19 to 26. The sixth-amendment entry, however, still says "First contact now falls at chunks 19 to 25", and nothing annotates that as force timing rather than the registered event timing. The eighth entry's rule that old entries stay unedited is fine, but a one-line note on that entry is still missing.
+
+Applied correctly
+
+(a): The amendment history says that at the lower end of the interval (p = 0.02062) the chance of at least five passing sets among 500 draws is 0.9771, "about 0.98".
+(b): The seed-check re-run is recorded as exit 0, output SHA-256 1017da10…b4b353. I could not reproduce this hash. The script scans a results/ directory I don't have.
+(c), the rest:
+The section 2 contact timing is correct and consistent with the restated false-fall windows (81 chunks for contact at 19 down to 74 for contact at 26).
+The anchor-reference caveat is in 8.1: speed under the reset is 14.1333 mm/s, recorded in the P2 record, and it is not a discrepancy and not a STOP.
+arena_7b.py is in the item 7 hash list.
+P1 notes the reset as a departure from the audited default.
+Lateral offset and residual yaw are given for both builds.
+The false-fall window sentence is restated.
+(d), the rest:
+"Toggled-schedule equivalence is not established and not claimed" is present.
+The 20 ms constants are named: t_mbr = 20 ms and tau = 5 ms in DEFAULT_PARAMS in model.py.
+Raw counts in the allowance window are reported.
+Post-switch-off counts are monitored in every arm (a) episode, in both P5 and section 5.
+(e): The P7 rationale says plainly that the criterion is post hoc and met by construction, and the item 12 wording is consistent with it. "Minimum detectable change" is renamed the decoder-arithmetic sensitivity floor, and the t-statistic is added (t(4) = 5.67, which matches the per-seed falls). The old term survives only in the unedited sixth-amendment entry, which is acceptable as record.
+(f): The section 2.1 note on contact and sugar duration is present, with the P6 example."
+
+My check on the verdict (verified against the file at 8cffc05 before recording): both items are RIGHT. The P5 section's only table is the four-row run table at lines 72-77 (Run | Sugar schedule | Execution | Compared against), with no per-chunk JON or aDN columns; the Leg 2 rules sit in a prose paragraph ("What is compared: Leg 1... Leg 2, toggle exactness..."), so there is no per-run, per-chunk table as specified. The sixth amendment's history entry line 333 does read "First contact now falls at chunks 19 to 25 across the check runs, one chunk before the section 2." with no annotation that it is force timing. The fix is to build the table and to state the force-timing annotation in the new history entry, without editing the old entry. Note also that the verdict rests on the draft at 8cffc05, whose draft content is identical to 025df6c (commit 8cffc05 only recorded the previous verification outcome in the gate log and track.md; the draft file is unchanged, 335 lines, SHA-256 d3449110). The draft stays DRAFT, not approved, not frozen. Next: the table is built and the note added, then the fix is verified, and approval still waits for me.
