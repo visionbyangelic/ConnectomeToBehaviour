@@ -75,3 +75,5 @@ Each run records the frozen brain-model commit and tag (`e1f40462a68cfd2f87325ec
 
 - **OPEN-8** (refit rule, §4) gates only the refit variant; it does not block this freeze.
 - **OPEN-9** (null families and rule baselines, §1) is a follow-on preregistration; it does not block this freeze.
+
+**Dated note, appended after tagging (2 Dec 2026).** Freeze commit: `cd21efbe6c7a46589fd3ca70c40ae04657b67fa9` ("Freeze the walk/halt preregistration under tag part7b-prereg-v1"). Annotated tag `part7b-prereg-v1` created on that commit and pushed; verification by ls-remote after the push: main at the freeze commit, `part7b-prereg-v1` pointing at it, and the five earlier frozen tags unmoved (`part3-prereg-v2` at e1f4046, `part3-rung2-v1` at b62a0fe, `v0-prototype-final` at ab30ab4, `part5-prereg-v1` at b88520b, `part6-tests-v1` at 1861238). The §12 checklist is complete. The Part 7b intervention runs follow from this frozen state; none had run at the freeze.
