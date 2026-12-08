@@ -219,7 +219,6 @@ The project is finished: all 12 parts closed, release v1.0. Two experiments carr
 - **No total fraction.** This release is pathway-only. It does not say what fraction of the fly's behaviour the wiring explains in total, because the total was never measured.
 - **No baseline claim.** The hand-written rules comparison was never built as a registered baseline, so no claim is made against it.
 - **The headline is not Core-A-complete.** Four checks that should accompany it were never run, because I have no GPU and cannot afford the compute: the encoder sensitivity grid, the RQ-P1 and RQ-P2 sensitivity checks, and no animal-data comparison (RQ-P6).
-- **No human expert reviewed this release.** The checks were my own, by research, and the human expert check remains unobtained.
 
 ---
 
@@ -243,7 +242,6 @@ The project is finished, release v1.0, all 12 parts closed.
 - **The claims are model-conditional.** They describe this simulated brain under the choices documented here and in the preregistrations, not the living animal.
 - **The release is pathway-only.** It makes no claim about what fraction of the fly's behaviour the wiring explains in total, and no claim against a hand-written rules baseline, because neither was built under registered scope.
 - **The headline is not Core-A-complete.** The encoder sensitivity grid, the RQ-P1 and RQ-P2 sensitivity checks, and the RQ-P6 animal-data comparison were never run, because I have no GPU and cannot afford the compute.
-- **No human expert reviewed this release.** The checks were my own, by research, and the human expert check remains unobtained.
 - **The MN9 finding is labelled RQ-C5 open.** Every public MN9 figure carries that label.
 - **The neuron model is deliberately simple.** Every neuron uses the same standard firing rule. Real neurons differ by type, and those differences are not in this model.
 - **Taste is constructed.** The body has no real taste organs. The taste signal is built from physical contact events, and it is labelled as constructed everywhere it is used.
