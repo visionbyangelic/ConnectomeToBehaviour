@@ -7,7 +7,7 @@
 
 <br>
 
-[![Status](https://img.shields.io/badge/●_Ongoing-1a1a1a?style=for-the-badge&labelColor=1a1a1a&color=f0c14b)](https://github.com/)
+[![Status](https://img.shields.io/badge/●_Complete-1a1a1a?style=for-the-badge&labelColor=1a1a1a&color=6ee7b7)](https://github.com/)
 [![License](https://img.shields.io/badge/License-MIT-1a1a1a?style=for-the-badge&labelColor=1a1a1a&color=6ee7b7)](LICENSE)
 [![Started](https://img.shields.io/badge/Started-6_Sep_2026-1a1a1a?style=for-the-badge&labelColor=1a1a1a&color=93c5fd)](https://github.com/)
 
@@ -19,7 +19,7 @@
 
 > ### 💡 The Project in Plain English
 >
-> Scientists have mapped a fruit fly's central brain, the main part of its brain: every neuron, and every connection between them. This project takes that map and switches it on inside a computer. The simulated brain is connected to a simulated fly body, so it can sense the world and move, and what it does changes what it senses next, in a loop. Then comes the real test. I change the wiring on purpose: I scramble it, cut out specific pathways, and replace it with simple hand-written rules, and I watch what happens to the behaviour each time. That is how I find out how much of what the fly does is really written in its wiring, and how much comes from the extra parts I had to build around it. Where it stands: the brain is rebuilt and checked against the published model it follows, the loop is running, and the behaviour tests are being measured now.
+> Scientists have mapped a fruit fly's central brain, the main part of its brain: every neuron, and every connection between them. This project takes that map and switches it on inside a computer. The simulated brain is connected to a simulated fly body, so it can sense the world and move, and what it does changes what it senses next, in a loop. Then comes the real test. I change the wiring on purpose: I scramble it, cut out specific pathways, and replace it with simple hand-written rules, and I watch what happens to the behaviour each time. That is how I find out how much of what the fly does is really written in its wiring, and how much comes from the extra parts I had to build around it. Where it stands: the project is finished. The brain is rebuilt and checked against the published model it follows, the loop ran, and the behaviour tests are complete. The results are in section 9.
 
 ---
 
@@ -105,6 +105,8 @@ Everything else is held identical across the four: the same body, the same trans
 
 One more thing is fixed in advance: what counts as "the same". If a changed wiring produces behaviour that falls inside the bounds set before the run, the honest conclusion is that the behaviour does not depend on the wiring in that way, at that resolution. Equivalence is a result, not a failed experiment, and it will be reported as one.
 
+What actually ran: for feeding, the intact, cut, and matched-control arms ran, with the refit check alongside. The scrambled and rules arms were never built under registered scope, so the finished release is pathway-only, with no total or baseline claim. Section 9 states the results, and section 11 states the limits.
+
 ---
 
 ## 6. Meet the System
@@ -156,9 +158,31 @@ Feeding comes first, for one reason: its pathway can be followed through the wir
 
 In a living fly, taste neurons on the mouthparts and legs detect chemicals such as sugar and bitter compounds. Their signal travels into the brain, through a chain of interneurons (neurons whose job is to pass signals between other neurons), and reaches a pair of motor neurons called **MN9** (motor neurons are the neurons whose firing directly drives a movement). MN9 drives the **proboscis**, the fly's feeding tube: when MN9 fires, the proboscis extends and the fly feeds. Every step of that chain exists as named neurons in the wiring map, which makes feeding the cleanest behaviour in this project to test.
 
-Before the wiring experiment itself, I am measuring the baseline: how the rebuilt brain responds to four taste conditions on their own. Sugar. Bitter. Sugar and bitter together. And water. The question inside the baseline is one a living fly answers every day: **does bitter quiet the brain's answer to sugar, and by how much?** (In the project's registered documents, this question is labelled RQ-C2.) In the living animal, bitter suppresses feeding. Whether this model shows the same suppression, and how strong it is, is one of the first things the baseline will say.
+Before the wiring experiment itself, I measured the baseline: how the rebuilt brain responds to four taste conditions on their own. Sugar. Bitter. Sugar and bitter together. And water. The question inside the baseline is one a living fly answers every day: **does bitter quiet the brain's answer to sugar, and by how much?** (In the project's registered documents, this question is labelled RQ-C2.) In the living animal, bitter suppresses feeding. This model shows the same suppression, and how strong it is, is in section 9.
 
-Walk and halt behaviour comes after feeding: whether the model stops walking when it feeds, the way real flies do.
+Walk and halt behaviour came after feeding: whether the model stops walking when it feeds, the way real flies do. Its results are in section 9 too.
+
+### Watching the closed loop feed
+
+These are renders of one real episode, arm (a) closed-loop sugar, seed 5111, drawn from the episode's recorded body trajectory. They are pictures and video to look at, not evidence: a rendering replay of the recorded episode, not a new run and not new data. The replay check is exact, the largest proboscis-angle difference between the replay and the record is 0.00 rad. The fly's colours are the model's own defined colours, applied at render time only, and the food disc is coloured amber so it reads as food. Colour changes nothing in the physics or the numbers. Click a still to open its clip.
+
+[![The fly at rest, before the episode starts](assets/arm_a_seed5111_rest_color.png)](assets/arm_a_seed5111_episode_color.mp4)
+
+*At rest, settled before chunk 0. The pale shape under the head is the fly's mouth, part of the fly, not food. The amber disc is the food, and at rest the mouth is not touching it.*
+
+[![The fly mid-extension, reaching for the food](assets/arm_a_seed5111_mid_extension_color.png)](assets/arm_a_seed5111_episode_color.mp4)
+
+*Mid-extension, end of chunk 1, the first chunk reaching half the episode's peak extension. Peak extension in this episode is 1.969 rad.*
+
+[![The fly in contact with the food](assets/arm_a_seed5111_contact_color.png)](assets/arm_a_seed5111_reach_slow_color.mp4)
+
+*In contact, end of chunk 3, the first chunk whose end state has the taste event on. The mouth is on the food disc.*
+
+Three clips of the same episode:
+
+- [Full episode, colour](assets/arm_a_seed5111_episode_color.mp4): the settled rest, then the episode's 100 chunks at 10 frames per second, so the video runs at simulation speed. First food contact at chunk 3, peak extension 1.969 rad.
+- [Full episode, grey](assets/arm_a_seed5111_episode.mp4): the same episode without colour, the grey originals untouched.
+- [The reach, slowed down](assets/arm_a_seed5111_reach_slow_color.mp4): in the full video the reach happens in about a third of a second, at real speed, so the fly looks as if it was already holding the food. This cut slows down exactly that part: the first two seconds are the settled rest, then chunks 0 to 9 play at four times slow motion, the mouthparts extend, first food contact at chunk 3, and the start of the hold.
 
 ---
 
@@ -171,19 +195,56 @@ Walk and halt behaviour comes after feeding: whether the model stops walking whe
 
 ---
 
-## 9. Status
+## 9. What the Experiments Found
 
-- The brain has been rebuilt from the published sources, and validated against the published model's own output.
-- The simulated body was audited for what it can honestly express, and qualified for the feeding behaviour.
-- The closed loop, brain to body and back again, is built and running.
-- The taste baseline (sugar, bitter, both together, and water) is being measured now.
-- Next comes the feeding wiring experiment: intact, scrambled, cut, and rules. Walk and halt behaviour follows.
+The project is finished: all 12 parts closed, release v1.0. Two experiments carry the answer, feeding and walk and halt. The full reports are `docs/part7_analysis.md` and `docs/part7b_analysis.md`, and every number below is taken from them.
+
+### Feeding: bitter quiets sugar, and the loop holds contact
+
+- **Bitter suppresses the sugar response.** When bitter was added alongside sugar, the brain's sugar response fell to 0.121 of its size, about 12 percent, 95% CI 0.116 to 0.127. This result is outside the validated envelope, and it is labelled so wherever it appears.
+- **Closing the loop changed feeding.** Against no drive at all, the closed loop's peak extension (peak E) was higher by 2.043 rad, 95% CI 2.032 to 2.051, with food contact in 20 of 20 episodes. Against the open loop, the loop's demonstrated effect is on sustained contact, not on peak extension: it held contact 3.49 s longer, 95% CI 2.75 to 3.91, while peak extension did not separate.
+- **Nine comparisons were tested together.** Eight were claimed, and one, the closed-versus-open peak extension comparison, was equivalent and not claimed. The motor pathway comparison was claimed and equivalent at the same time: the difference is real, and it is small against the registered bound. Both readings hold, because they answer different questions.
+- **Cutting the MN9 motor pathway gave a decoder-dependent result.** On the frozen decoder the separation from its matched controls was claimed, but the lesion itself sits near intact, and refitting the decoder to each condition erased the separation entirely: refit peak difference 0.0058, 95% CI minus 0.0073 to 0.0181. The MN9 finding is labelled RQ-C5 open, and every public MN9 figure carries that label.
+- **Cutting the GRN taste pathway took effect.** Extension fell to exactly zero on every endpoint in all 20 episodes. That is a check that the cut worked, not a claim about how the pathway is organised.
+
+### Walk and halt: the fly walks to food and does not stop
+
+- **The fly does not halt at food in any episode the frozen rule can read.** In the 6 episodes with a valid baseline, the descending signal did not fall and the body did not stop: 0 of 6 halted. The other 14 of 20 episodes could not be read, because the pre-contact brain signal ran at 41 to 51 Hz, above the frozen 20 to 40 Hz window. So the halt question is limited by the baseline window, not answered by a halt.
+- **Replayed walking matches self-steered walking.** Own-history advantage not demonstrated: under this decoder and body, open-loop replay of a foreign sensory history made no demonstrated difference to the walking endpoints, within the registered bounds.
+- **The aDN lesion slows walking by about 13 percent.** Blocking the selected aDN1 plus aDN2-left output set slowed the fly by 13.0 percent by speed and 13.1 percent by distance, against a 25 percent bar. A real change, below the bar that would make it material. The five matched controls turned out bit-identical to intact, so the comparison is effectively lesion against intact, not lesion against five distinct control cuts. That limitation travels with the reading.
+- **The anchor passed.** Mean forward speed 13.50 mm/s, inside the 9.5 to 15.9 mm/s band, walking in 20 of 20 episodes, contact in 20 of 20.
+
+### What this release does not claim
+
+- **No total fraction.** This release is pathway-only. It does not say what fraction of the fly's behaviour the wiring explains in total, because the total was never measured.
+- **No baseline claim.** The hand-written rules comparison was never built as a registered baseline, so no claim is made against it.
+- **The headline is not Core-A-complete.** Four checks that should accompany it were never run, because I have no GPU and cannot afford the compute: the encoder sensitivity grid, the RQ-P1 and RQ-P2 sensitivity checks, and no animal-data comparison (RQ-P6).
+- **No human expert reviewed this release.** The checks were my own, by research, and the human expert check remains unobtained.
 
 ---
 
-## 10. Limitations and Boundaries
+## 10. Status
+
+The project is finished, release v1.0, all 12 parts closed.
+
+- The brain has been rebuilt from the published sources, and validated against the published model's own output.
+- The simulated body was audited for what it can honestly express, and qualified for the feeding behaviour.
+- The closed loop, brain to body and back again, was built and run.
+- The taste baseline (sugar, bitter, both together, and water) was measured.
+- The feeding wiring experiment ran: intact, cut, and matched controls, with the refit check alongside. The scrambled and rules arms were never built under registered scope, which is why the release is pathway-only, with no total or baseline claim.
+- The walk and halt experiment ran: 200 of 200 episodes valid, anchor passed, sustained walking demonstrated.
+- The registry, the risk register, the reproduction document and the release plan are in place, and the process records are rewritten in my own voice.
+- The Zenodo DOI is not yet created: it needs my own Zenodo account.
+
+---
+
+## 11. Limitations and Boundaries
 
 - **The claims are model-conditional.** They describe this simulated brain under the choices documented here and in the preregistrations, not the living animal.
+- **The release is pathway-only.** It makes no claim about what fraction of the fly's behaviour the wiring explains in total, and no claim against a hand-written rules baseline, because neither was built under registered scope.
+- **The headline is not Core-A-complete.** The encoder sensitivity grid, the RQ-P1 and RQ-P2 sensitivity checks, and the RQ-P6 animal-data comparison were never run, because I have no GPU and cannot afford the compute.
+- **No human expert reviewed this release.** The checks were my own, by research, and the human expert check remains unobtained.
+- **The MN9 finding is labelled RQ-C5 open.** Every public MN9 figure carries that label.
 - **The neuron model is deliberately simple.** Every neuron uses the same standard firing rule. Real neurons differ by type, and those differences are not in this model.
 - **Taste is constructed.** The body has no real taste organs. The taste signal is built from physical contact events, and it is labelled as constructed everywhere it is used.
 - **Feeding happens on a raised surface.** With its neck held at its resting pose, the registered body cannot quite reach food placed at ground level, so feeding is demonstrated on a low platform within its reach. This is stated wherever the feeding work is described.
@@ -193,16 +254,18 @@ Walk and halt behaviour comes after feeding: whether the model stops walking whe
 
 ---
 
-## 11. Future Work
+## 12. Future Work
 
-1. **Walk and halt.** The same wiring experiment applied to walking, and to whether the model halts in order to feed.
+Walk and halt is done, and the comparison against the first build is done. What remains:
+
+1. **Publication.** A preprint, whatever the outcome, then the paper.
 2. **A brain-and-cord circuit.** The BANC connectome maps the brain together with the nerve cord. A later stage takes one bounded circuit from it, for one behaviour's pathway, as a stretch goal behind the core work.
-3. **The comparison against the first build.** The first version of this project, preserved in this repository, gets a formal, like-for-like comparison once the core experiments are complete.
-4. **Publication.** A preprint as soon as the feeding experiment is complete, whatever its outcome, then the paper.
+3. **The Zenodo DOI.** It needs my own Zenodo account.
+4. **The remaining checks.** The encoder sensitivity grid, the RQ-P1 and RQ-P2 sensitivity checks, and an RQ-P6 animal-data case, if compute becomes available, so the headline can become Core-A-complete.
 
 ---
 
-## 12. Frequently Asked Questions
+## 13. Frequently Asked Questions
 
 **Q: Is this the real fly brain?** A: It is the real wiring map of the fly's central brain, run under simple, standard neuron rules. So it is a model of the brain built from the brain's actual connections, not a copy of the living organ.
 
@@ -214,7 +277,7 @@ Walk and halt behaviour comes after feeding: whether the model stops walking whe
 
 ---
 
-## 13. Why This Matters
+## 14. Why This Matters
 
 Fruit flies are the beginning, not the end. Connectomes are being built for larger and larger brains, and every new map will arrive with the same question attached: now that we have the wiring, what does it explain?
 
@@ -238,7 +301,6 @@ Answering that question badly is easy: switch the map on, watch it move, and cre
 
 ```
 ├── PLAN.md                 # The full project plan: the questions, the stages, and the rules
-├── track.md                # The full build log, in my own words
 ├── run_recording_demo.py   # The laptop recording run: one closed loop episode,
 │                           # live in the terminal, with pictures and video
 ├── docs/                   # Every project document, each named for what it is
@@ -262,13 +324,18 @@ Answering that question badly is easy: switch the map on, watch it move, and cre
 │                           # first loop, closed loop, and validation
 ├── v0-prototype/           # The first version of the project, preserved in full for the record
 │                           # (marked with the git tag v0-prototype-final)
-├── assets/                 # The picture at the top of this page
+├── registry/              # The provenance ledger: one record per stage, tying each
+│                           # preregistration to its manifests, results and conclusions
+├── assets/                 # The picture at the top of this page, and the closed-loop
+│                           # clips and stills in section 7
 ├── data/                   # The working data files (the datasets are public; their hashes
 │                           # are recorded in the project documents under docs/)
 │   └── neuron_sets/        # The neuron lists the experiments drive and read out
 ├── README.md               # This file
 └── LICENSE                 # MIT
 ```
+
+The full build log, track.md, is kept privately on my Google Drive, not in this repository.
 
 Note: the first build preserved in `v0-prototype/` is superseded. Its known issues are documented in the Part 6 comparison.
 
@@ -290,7 +357,7 @@ This project builds entirely on public data and open-source tools from the FlyWi
 
 ## How to Cite
 
-> Charles, A. (2026). *ConnectomeToBehaviour: a closed-loop simulation of the fruit fly's whole central brain, testing how much of its behaviour is written in the wiring itself* [Software/research project]. GitHub: https://github.com/visionbyangelic/ConnectomeToBehaviour. The first build is preserved under `v0-prototype/`, tag `v0-prototype-final`.
+> Charles, A. (2026). *ConnectomeToBehaviour: a closed-loop simulation of the fruit fly's whole central brain, testing how much of its behaviour is written in the wiring itself* [Software/research project]. GitHub: https://github.com/visionbyangelic/ConnectomeToBehaviour. Release v1.0: https://github.com/visionbyangelic/ConnectomeToBehaviour/releases/tag/v1.0. The first build is preserved under `v0-prototype/`, tag `v0-prototype-final`.
 
 ---
 
