@@ -1,7 +1,7 @@
 # Part 0, Preparation Pack (ConnectomeToBehaviour fresh rebuild)
 
-Prepared 23 Nov 2026 while the checks' final approval (the first check) is awaited.
-Status of the plan itself: FINAL-PLAN.md v2, the third check ✅ and the second check ✅ approved (23 Nov 2026, after amendments); the first check pending.
+Prepared 23 Nov 2026 while the reviewers' final approval (the first reviewer) is awaited.
+Status of the plan itself: FINAL-PLAN.md v2, the third reviewer ✅ and the second reviewer ✅ approved (23 Nov 2026, after amendments); the first reviewer pending.
 **Nothing here starts the build.** No data downloaded, no packages installed, no repo files created or changed, FINAL-PLAN.md untouched.
 Sources: FINAL-PLAN.md §4 (Part 0 row + gate mechanics), §5, §5.6, §7.4-7.6, §9.1-9.2; old `scripts/download_data.py` (audit clone).
 
@@ -74,7 +74,7 @@ v783 files exist in the same script but are **not** needed for the core (D1: v63
 
 Repo: `~/workspace/connectome-work/repo` (currently the old build, `main` @ `ab30ab4`). Per D7, fresh work stays local and replaces nothing until the Part 6 checkpoint; the old build is preserved on an immutable tag + archival branch at replacement time.
 
-**Proposed arrangement (for Angelic/the checks to confirm at Part 0):** a local-only branch `fresh-rebuild`, with all fresh code in a new top-level tree so fresh and old never mix:
+**Proposed arrangement (for Angelic and the reviewers to confirm at Part 0):** a local-only branch `fresh-rebuild`, with all fresh code in a new top-level tree so fresh and old never mix:
 
 ```
 repo/ (branch: fresh-rebuild, local only until Part 6)
@@ -116,11 +116,11 @@ Mapping rule: every directory names the part that creates it, and every part's d
 
 ## 4. Pre-registration skeleton, from FINAL-PLAN §5.6 (with §5.1-5.5, §7.4-7.6)
 
-*One copy of this template per confirmatory part (Parts 3, 5, 7 at minimum). Saved, dated and reviewed by the checks **before** any results exist. Exploratory work is labelled exploratory and does not use this form (§4 gate mechanics). Blanks are the Part 0/3/5 decisions.*
+*One copy of this template per confirmatory part (Parts 3, 5, 7 at minimum). Saved, dated and reviewed by the reviewers **before** any results exist. Exploratory work is labelled exploratory and does not use this form (§4 gate mechanics). Blanks are the Part 0/3/5 decisions.*
 
 ```
-PRE-REGISTRATION, [part / gate ID: ______] Date: ______ The checks gate: HARD / LIGHT
-the checks seen: ______ Human expert check sought: Y/N, who: ______
+PRE-REGISTRATION, [part / gate ID: ______] Date: ______ The review gate: HARD / LIGHT
+reviewers seen: ______ Human expert check sought: Y/N, who: ______
 
 1. QUESTION & HYPOTHESES
  Question (one sentence): ______
@@ -154,7 +154,7 @@ the checks seen: ______ Human expert check sought: Y/N, who: ______
  Alpha = ______ ; multiple-comparison correction across arms/metrics: ______
  Paired-seed design used where legitimate: Y/N, where: ______
 
-6. MATCHED CONTROL-LESION PROCEDURE (§5.3, the third check amendment, fixed BEFORE outcomes)
+6. MATCHED CONTROL-LESION PROCEDURE (§5.3, the third reviewer's amendment, fixed BEFORE outcomes)
  Matching variables: neuron/connection count; in- & out-degree distributions;
  baseline activity distribution; neuron class + neurotransmitter-sign composition;
  neuropil/location; downstream connectivity/influence; perturbation magnitude.
@@ -192,7 +192,7 @@ the checks seen: ______ Human expert check sought: Y/N, who: ______
  Part budget: ______ wall-clock weeks; ______ Angelic review hours.
 
 12. AMENDMENTS, none permitted silently. Any change after results are seen:
- formal amendment, logged here, reviewed by the checks, Angelic-approved.
+ formal amendment, logged here, reviewed by the reviewers, Angelic-approved.
 ```
 
 Kill criteria in brief (§9.1, for §11 of the template): **K1** Part 3 reproduction failure after logged diagnosis → pivot to a reproduction-failure report, no embodiment on an untrusted brain. **K2** Part 1b shows no honest feeding metric, not even a proxy → Core-A re-scopes to neural-level (E1), Angelic decides. **K3** demonstrated equivalence intact-vs-nulls at Part 7 → write it up; no adding behaviours hoping for a positive. **K4** confirmatory N unaffordable on CPU + GPU parity gate fails → N reduced only by formal amendment with power consequence stated. **K5** stretch never eats core; threatening items defer automatically. **K6** Part 2b loop unstable after bounded, logged adjustments → stop; revise architecture, re-run 2b once; still unstable → re-scope Core-A to open-loop/E1, Angelic decides.
@@ -208,7 +208,7 @@ manifest_version: 1
 run_id: ______ # unique, e.g. p3-sugar-seed0007-2026-__-__
 created_utc: ______
 part: ______ # plan part (0-8)
-panel_gate_id: ______ # gate this run belongs to
+review_gate_id: ______ # gate this run belongs to
 prereg_id: ______ # pre-registration it answers (confirmatory) or "exploratory"
 question: ______
 

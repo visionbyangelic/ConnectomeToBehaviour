@@ -71,7 +71,7 @@ was computed for this note.
  note and must not be opened until the fresh lock above is
  recorded at the gate, per the hash-and-lock rule).
 - The paper side: Shiu et al.'s released outputs, which the
- the checks' adopted caveat names as the meaningful external
+ the reviewers' adopted caveat names as the meaningful external
  reference. The old repo is a debugging aid and a provenance
  record, not a pass/fail target.
 - The per-item discrepancy log (PLAN.md section 4.1): every
@@ -92,7 +92,7 @@ was computed for this note.
 
 ## Standing items carried into Part 6 and Part 7
 
-- The human expert check remains owed at Part 8. The first check
+- The human expert check remains owed at Part 8. The first reviewer
  recommends seeking it before Part 7's first confirmatory
  evaluation episodes. That is its recommendation, not
  Angelic's decision; it is raised once, plainly, before those

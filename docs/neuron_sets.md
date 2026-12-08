@@ -1,6 +1,6 @@
 # Part 2, Neuron ID sets: extraction, cross-checks, and the annotation pin
 
-**The obligation (the third check, Part 1 gate):** extract and independently cross-check the GRN, MN9 and DN neuron ID sets using the v630 materialisation and the selection logic in `model.py`; record method, source references, counts and versioned artefacts; complete before any downstream use of these populations; any mismatch investigated and recorded, never silently resolved.
+**The obligation (the third reviewer, Part 1 gate):** extract and independently cross-check the GRN, MN9 and DN neuron ID sets using the v630 materialisation and the selection logic in `model.py`; record method, source references, counts and versioned artefacts; complete before any downstream use of these populations; any mismatch investigated and recorded, never silently resolved.
 
 **Headline result: the extraction is clean.** Every population the published experiments use was extracted, every extracted ID is present in the v630 materialisation, the connectivity file's index↔ID mapping, which `model.py` trusts silently, was verified over all 14,687,178 edges with **zero mismatches**, and the independently written old-build constants agree with the notebook lists on every set they share. The one thing that could not be extracted is recorded as a gap with its reason (§5), not worked around.
 
@@ -79,7 +79,7 @@ Part 1 deferred this here, to be fixed by reading what the model itself consumed
 
 ## 7. Correction, 24 Nov 2026 (Part 2b gate condition (d)): the aDN sets and bilaterality
 
-Added under the Part 2b LIGHT gate (the first check, condition (d)); the frozen `id_sets_v1` artefacts are **not** changed by this section, and nothing was re-run. Full record: `PART2B-BUILD.md` §10.3; register entry: `PART0-PACKAGE.md` G2.
+Added under the Part 2b LIGHT gate (the first reviewer, condition (d)); the frozen `id_sets_v1` artefacts are **not** changed by this section, and nothing was re-run. Full record: `PART2B-BUILD.md` §10.3; register entry: `PART0-PACKAGE.md` G2.
 
 **The check.** The v630 materialisation carries no annotation table (completeness = ID + Completed flag; connectivity = pre/post/count/sign, no cell-type or side columns), so the check ran against the annotation-bearing sources on disk: the upstream notebooks, the old build's independently transcribed constants, and the paper as read in the reading log.
 

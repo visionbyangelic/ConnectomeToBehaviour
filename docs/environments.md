@@ -4,7 +4,7 @@
 
 **Why two environments:** the inherited conflict from the old build — the brain stack pins numpy <2, the FlyGym stack requires numpy ≥2. The old build solved it with two conda environments; the fresh build does the same with two venvs, kept **outside the repo tree** at `~/workspace/connectome-work/envs/` so no environment ever gets committed.
 
-**Machine / date:** Buddy's Linux VM (4 shared CPU cores, 7.7 GiB RAM, no GPU), 23 Nov 2026, ~19:42–19:47 WAT. System Python is 3.12.3 — there is no Python 3.11 or conda on this machine, so both envs are Python 3.12.3 venvs (the old build used 3.11 conda envs; see deviation note 1).
+**Machine / date:** the Linux work VM (4 shared CPU cores, 7.7 GiB RAM, no GPU), 23 Nov 2026, ~19:42–19:47 WAT. System Python is 3.12.3 — there is no Python 3.11 or conda on this machine, so both envs are Python 3.12.3 venvs (the old build used 3.11 conda envs; see deviation note 1).
 
 ---
 

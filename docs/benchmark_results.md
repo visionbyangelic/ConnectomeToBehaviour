@@ -4,7 +4,7 @@
 
 ## Run manifest
 - **Date/time:** 23 Nov 2026, ~17:37–17:40 WAT (install 17:37, runs finished ~17:40).
-- **Machine:** Buddy's Linux VM — 4 shared CPU cores, 7.7 GiB RAM total, **no GPU**. Machine state during the run: `free -h` immediately before the runs showed only ~481 MiB available (shared VM under other load); MemAvailable readings during the runs fluctuated (see per-run values — other tenants' load changed mid-run). This is a second reason the numbers are indicative only.
+- **Machine:** the Linux work VM — 4 shared CPU cores, 7.7 GiB RAM total, **no GPU**. Machine state during the run: `free -h` immediately before the runs showed only ~481 MiB available (shared VM under other load); MemAvailable readings during the runs fluctuated (see per-run values — other tenants' load changed mid-run). This is a second reason the numbers are indicative only.
 - **Environment (throwaway, quarantined):** venv at `~/workspace/connectome-work/bench-venv` — outside the repo, never imported by project code, not the Part 1 env. Nothing was installed into the system Python.
   - Python 3.12.3 — **Brian2 installs and runs on Python 3.12**: the plan's UNVERIFIED 3.12 question is answered (install + run both succeed). Part 1 pin decisions take note.
   - Brian2 2.10.1; numpy 2.5.5 (whatever pip resolved, per Option A — the Part 1 brain env is expected to pin numpy <2 per the old build; another reason these numbers are indicative).

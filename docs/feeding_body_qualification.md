@@ -22,7 +22,7 @@ Q1, far inside the box; no rerun was needed or taken.
 | Band guard (§4.4: θ_off = 3 × ε_res < 0.10 rad) | not evaluated, ε_res comes from Q2/Q3, which did not run |
 
 Per §7.7 and the §7 no-quiet-fallback rule: **no body parameter was adjusted, no fallback was
-taken, and nothing is frozen.** Partial passes freeze nothing. This failure returns to the checks
+taken, and nothing is frozen.** Partial passes freeze nothing. This failure returns to the reviewers
 for an explicit rescope decision by formal amendment. What kind of failure it is matters, and
 the record below is precise about it: **the body did not fail. A premise of the protocol did.**
 Sub-item (a), the sub-item that actually exercises FlyBody through unmodified upstream
@@ -122,11 +122,11 @@ class of error this rebuild keeps catching.
 **Q1 verdict: FAIL.** §7.2's criterion is "both run without error"; one of the two did not
 run. I am not rewriting the criterion after the fact, §7.7 permits reruns only for
 gate-script defects, and this is not one: the script is fine, the sub-item is unexecutable as
-specified. The honest summary for the checks is narrow: **FlyBody itself passed every part of
+specified. The honest summary for the reviewers is narrow: **FlyBody itself passed every part of
 Q1 that touches FlyBody.** The failure is a protocol-premise failure, and the rescope it needs
 is small and obvious, strike or replace the `muscle_imitation` sub-item of §7.2 (it can never
 bear on FlyBody integrity, and in this env it can never run), but making that change is the
-the checks' decision, by formal amendment, not mine at the bench.
+the reviewers' decision, by formal amendment, not mine at the bench.
 
 ---
 
@@ -141,7 +141,7 @@ the checks' decision, by formal amendment, not mine at the bench.
  none was). The only commands ever sent to the body were the packaged step trajectories of
  Q1(a), inside the published actuator ranges, on the published gains.
 - **No fallback was taken**, not NeuroMechFly-and-proxy, not a persisted-with FlyBody. Per §7,
- the failure returns to the checks for an explicit rescope by formal amendment.
+ the failure returns to the reviewers for an explicit rescope by formal amendment.
 - **Nothing is frozen.** The Q0 hashes stand as verified facts about the installed artefact;
  they become Part 5 freeze inputs only when a gate passes in full.
 
@@ -249,9 +249,9 @@ the same family as the first execution's Q1(b) failure (a fact about the artefac
 the spec text, written from the package's files, got wrong), **not** a defect of the body,
 and not something this gate may repair: §7.7 allows reruns only for gate-script defects,
 and adjusting the map's premise mid-gate would be exactly the quiet change the gate
-exists to prevent. The failure returns to the checks by formal amendment.
+exists to prevent. The failure returns to the reviewers by formal amendment.
 
-Two record items from the diagnostic, for the checks' use (neither changes the verdict):
+Two record items from the diagnostic, for the reviewers' use (neither changes the verdict):
 
 - **Extension signs, measured with corrected sampling.** The gate script's first tip
  sampling was defective (a geom name lookup resolved to id −1 and read an unrelated leg
@@ -270,7 +270,7 @@ Two record items from the diagnostic, for the checks' use (neither changes the v
 The gate stopped at Q2 per §7.7. No Q3 cycles, no E_max, no Q4 repeats, no Q5 arena or
 offset, no Q6 calibration curve exist from this re-run. **No body parameter was adjusted
 at any point; no fallback was taken; nothing is frozen.** The Q0 hashes and premise
-checks stand as verified facts about the installed artefact. What the checks is asked to
+checks stand as verified facts about the installed artefact. What the reviewers are asked to
 decide, by formal amendment: the §4.3 map's spring reference, the compiled artefact
 implements springref = 0 (qpos0), whatever joints.yaml declares, and the consequential
 re-derivation of every map-dependent number in §§4.3-4.4 and §7 (rest equilibria,
@@ -441,7 +441,7 @@ The gate stopped at Q5 under §7.7, so Q6 did not run and the §4.4
 freeze arithmetic was not executed as a gate step. As arithmetic only:
 ε_res would be max(0.0035, 1.5 × 10⁻⁶) = 0.0035 rad and θ_off = 3 ×
 ε_res ≈ 0.0105 rad, inside the 0.10 rad band guard, recorded here so
-the checks can see the numbers, explicitly **not** a freeze output.
+the reviewers can see the numbers, explicitly **not** a freeze output.
 
 ### Verdict (§7.7)
 
@@ -452,10 +452,10 @@ not functionally reach the §4.6 food placement, and §7.4 as narrowed
 by Pass 3 states that the gate's acceptance of the body for the feeding
 experiment rests on Q5's contact demonstration. No body parameter was
 adjusted, no tolerance was loosened, and no fallback was taken. Under
-§7.7 the failure returns to the checks by formal amendment; the rescope
+§7.7 the failure returns to the reviewers by formal amendment; the rescope
 option named at the Part 1b decision (primary endpoint becomes MN9 plus
-a stated non-feeding measure) is among the checks' options, as is any
-amendment to §4.6's food placement that the checks chooses to register
+a stated non-feeding measure) is among the reviewers' options, as is any
+amendment to §4.6's food placement that the reviewers choose to register
 explicitly. Nothing from this run is frozen for Part 5.
 
 ### Deviations and implementation notes (third execution)
@@ -678,7 +678,7 @@ tarsi never contacted: 0.0 N throughout, the contact is the
 labrum's). (vi) Measured contact-onset fraction: **0.8371**, against
 the reach curve's predicted f_c = 0.884, deviation −0.0469. No
 numerical materiality bound is defined in the specification or was
-defined for this run; the number is reported here for the checks to
+defined for this run; the number is reported here for the reviewers to
 judge. (ii) With adhesion engaged (chunk 7), the contact persisted
 1.3985 s at e = 1 ≥ 1.0 s; the hold ran 13 chunks (persistence met,
 plus the 3 margin chunks). (iii) On retract the event turned OFF at
@@ -794,8 +794,8 @@ the raised substrate).
  live contacts; no materiality bound was pre-registered for this
  comparison, so the deviation is reported, not judged.
 5. Q4's zero ranges again reflect determinism of the pinned
- artefact, not robustness (standing caution from the checks).
+ artefact, not robustness (standing caution from the reviewers).
 
 ---
 
-**Classification note, 24 Nov 2026 (the checks' review of execution #5, the first and third checks).** Execution #5's first Q5 attempt is classified **INVALID (harness defect)**, not a valid Q5 failure: the arena's contact pairs omitted all six proboscis geoms, so §7.5(i)'s body-reported force was unmeasurable by construction while the labrum geometrically penetrated the food by the registered press. The corrected run used the complete, unchanged Q5 protocol; the correction altered no physical or scientific parameter outside contact-pair eligibility; the original (defective) and corrected arena configurations and their artefacts are both preserved (`q5_rerun5_defective_construction.json`; `q5_rerun5.json`). An invalid attempt does not engage the Pass 6 one-shot clause. **Disclosure for execution #3:** its arena carried the same contact-visibility defect, and its "arena is sound" diagnostic rested on pair count, which is not evidence of contact coverage; execution #3's Q5 verdict stands because its failure was geometric (a 0.246 mm geom-distance shortfall, contact was impossible regardless of pairs) and did not depend on that diagnostic. **Onset residual, kept visible:** predicted f_c = 0.884, measured 0.8371, signed residual −0.047. The first check's reconciliation: the sensitivity table gives ≈0.04 of f_c per 0.01 mm of surface height, so −0.047 corresponds to ≈0.012 mm, the recorded dynamic-vs-quasi-static protocol difference; a direct dynamic measurement check is being recorded as a calibration. Part 5 uses the measured onset (≈0.84) as the operative threshold.
+**Classification note, 24 Nov 2026 (the reviewers' review of execution #5, the first and third reviewers).** Execution #5's first Q5 attempt is classified **INVALID (harness defect)**, not a valid Q5 failure: the arena's contact pairs omitted all six proboscis geoms, so §7.5(i)'s body-reported force was unmeasurable by construction while the labrum geometrically penetrated the food by the registered press. The corrected run used the complete, unchanged Q5 protocol; the correction altered no physical or scientific parameter outside contact-pair eligibility; the original (defective) and corrected arena configurations and their artefacts are both preserved (`q5_rerun5_defective_construction.json`; `q5_rerun5.json`). An invalid attempt does not engage the Pass 6 one-shot clause. **Disclosure for execution #3:** its arena carried the same contact-visibility defect, and its "arena is sound" diagnostic rested on pair count, which is not evidence of contact coverage; execution #3's Q5 verdict stands because its failure was geometric (a 0.246 mm geom-distance shortfall, contact was impossible regardless of pairs) and did not depend on that diagnostic. **Onset residual, kept visible:** predicted f_c = 0.884, measured 0.8371, signed residual −0.047. The first reviewer's reconciliation: the sensitivity table gives ≈0.04 of f_c per 0.01 mm of surface height, so −0.047 corresponds to ≈0.012 mm, the recorded dynamic-vs-quasi-static protocol difference; a direct dynamic measurement check is being recorded as a calibration. Part 5 uses the measured onset (≈0.84) as the operative threshold.

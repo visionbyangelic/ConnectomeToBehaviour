@@ -55,7 +55,7 @@ sudo apt update
 sudo apt install -y python3.12 python3.12-venv
 ```
 
-If you took this deadsnakes route, then in section 3 create the two environments with `python3.12 -m venv` instead of `python3 -m venv`, so the environments are built on 3.12 even though the plain `python3` command still points at the other version. If neither route gives you Python 3.12, stop and tell Buddy before going on; do not build the environments on a different Python and hope.
+If you took this deadsnakes route, then in section 3 create the two environments with `python3.12 -m venv` instead of `python3 -m venv`, so the environments are built on 3.12 even though the plain `python3` command still points at the other version. If neither route gives you Python 3.12, stop and get help before going on; do not build the environments on a different Python and hope.
 
 ### Step W4. Install the extra Ubuntu packages the project needs
 

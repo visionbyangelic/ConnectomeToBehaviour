@@ -1,6 +1,6 @@
 # Reach-curve calibration, 24 Nov 2026
 
-Pre-gate calibration for the first check's Pass 6 condition 1. **Not a gate
+Pre-gate calibration for the first reviewer's Pass 6 condition 1. **Not a gate
 step**: kinematics only, no food geom, no verdicts. Script:
 `repo/fresh/qualgate/reach_curve.py`; machine-readable results:
 `repo/fresh/qualgate/results/reach_curve.json` (full 41-point curve) and
@@ -54,7 +54,7 @@ rostrum achieved angle stops changing from **e = 0.825**, haustellum
 pitch from **e = 0.800**. (Analytic clip onsets are e ≈ 0.801 / 0.794;
 the rostrum's grid point lands one step later because its pre-clip
 angle still sits 0.0011 rad from the final value.) This confirms
-The first check's dead zone: above e ≈ 0.80 the pitch joints are at their
+The first reviewer's dead zone: above e ≈ 0.80 the pitch joints are at their
 ctrl clip and E is flat (E/E_max = 0.9995 already at e = 0.8).
 
 Surface height at rest (e = 0): centre − rbound **0.5319 mm**; true
@@ -94,8 +94,8 @@ is a bounding-sphere artefact, not a surface measurement.
 
 Consequence for the Pass 6 numbers, recorded without deciding them:
 under the true-surface series the labrum never reaches a 0.296 or
-0.306 mm food top at any e; at the checks' T = 0.330 mm the onset
-fraction is f_c = 0.884 (inside the first check's 0.95 bound) and the press
+0.306 mm food top at any e; at the reviewers' T = 0.330 mm the onset
+fraction is f_c = 0.884 (inside the first reviewer's 0.95 bound) and the press
 at e = 1 is 0.330 − 0.3083 ≈ 0.022 mm, not the 0.034 mm computed from
 the 0.296 figure.
 
@@ -103,7 +103,7 @@ the 0.296 figure.
 
 ## Clearance check and E definitions, 24 Nov 2026
 
-Two further pre-gate calibrations, for the first check's Pass 6 confirmation
+Two further pre-gate calibrations, for the first reviewer's Pass 6 confirmation
 conditions 2 and 3. **Not gate steps.** Script:
 `repo/fresh/qualgate/clearance_check.py`; machine-readable results:
 `repo/fresh/qualgate/results/clearance_check.json`.
@@ -223,7 +223,7 @@ E_max as a fraction of the raw extremes is therefore 2.1745 / 2.8258 =
 
 ## Dynamic-onset quantification check, 24 Nov 2026
 
-The third check's condition on qualification execution #5. **Not a gate
+The third reviewer's condition on qualification execution #5. **Not a gate
 step.** Scripts: `repo/fresh/qualgate/onset_check.py` (Runs A-C) and
 `onset_diag.py` (the isolating diagnostic); results:
 `repo/fresh/qualgate/results/onset_check.json`.
@@ -280,7 +280,7 @@ intermediate extension lets the body re-settle into a higher posture
 than the one it keeps when extension is applied at once (whose
 thorax height, 1.2815 mm, is the ordinary resting settle of Q1(b)).
 The reach curve's f_c = 0.884 inherits that lift, and Q5's onset
-sits on the direct-protocol curve. The checks' analytic
+sits on the direct-protocol curve. The reviewers' analytic
 reconciliation had the sign and magnitude right; its "dynamic vs
 quasi-static" framing is now sharpened to "sweep trajectory vs
 direct application".

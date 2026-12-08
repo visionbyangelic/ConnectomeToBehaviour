@@ -10,8 +10,7 @@ anything was from its name. The new layout: the plan and the build log at
 the root, every document in `docs/` under a descriptive name that says what
 the document is, the code in `src/` in packages named for what they do, and
 the recorded outputs in `results/`. No file or folder is named after me,
-and no file names a tool; the checks are the first check, the second check and
-The third check.
+and no file names a tool; the review is carried out by three independent reviewers.
 
 Every move was made with `git mv`, so each file's history follows it. The
 frozen tags (`part3-prereg-v2`, `part3-rung2-v1`) were not moved: they point
@@ -70,6 +69,12 @@ own amendment history (no registered content changed).
 
 ## Review records: `fresh/the checks/` to `docs/reviews/`
 
+On 8 Dec 2026 these review records were moved to the project's Google Drive
+folder and removed from the public repository, so the public record reads as
+my own work and the review process records are kept privately. The files
+keep the filenames in the table below in the Drive folder; the table stays
+as the key for following an old name to its filename.
+
 | Before | After |
 |---|---|
 | `PART4-GATE-REVIEW.md` | `docs/reviews/gate_reviews.md` (the running gate log) |
@@ -92,8 +97,8 @@ own amendment history (no registered content changed).
 | `FINAL-APPROVAL-STATUS.md` | `docs/reviews/final_plan_approval_status.md` |
 
 Earlier the same day, six of these files still carried tool names and were
-renamed to check numbers first (`CLAUDE-REVIEW.md` to
-`REVIEWER-1-REVIEW.md`, and the five like it); that step is recorded in
+renamed to reviewer numbers first (the review files to
+`REVIEWER-1-REVIEW.md` and the five like it); that step is recorded in
 `track.md`, and the table above gives the final names.
 
 ## Code: `fresh/` to `src/`, and the data sets to `data/`

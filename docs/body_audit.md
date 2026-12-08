@@ -3,7 +3,7 @@
 **Date:** 23 November 2026. **Object audited:** the *installed* FlyGym 2.1.1 package in the
 body environment (`envs/body`, MuJoCo 3.16.0, numpy 2.5.5), its source, model files and
 demo package, read directly, plus headless runs. Not the web. **Why:** Part 1's smoke test
-proved only that the stack runs (the third check's boundary at the Part 1 gate); capability is
+proved only that the stack runs (the third reviewer's boundary at the Part 1 gate); capability is
 established here. Demonstration script + raw output: `fresh/part1b_demos/audit_demos.py`,
 `fresh/part1b_demos/audit_demos_output.txt`, `fresh/part1b_demos/halt_latency.py`.
 
@@ -156,7 +156,7 @@ and the old build's body). Core-A therefore has a body-model decision the plan d
 pre-make: **(i)** adopt FlyBody (at least for feeding) and take the real
 proboscis-extension metric; or **(ii)** stay on NeuroMechFly and take the §5.2 named
 proxy. That is a scope-relevant choice, so per §0.2(c) Part 1b escalates to a **HARD
-gate** on this point: full the checks + Angelic's decision. Facts that bear on it, recorded
+gate** on this point: full review + Angelic's decision. Facts that bear on it, recorded
 not argued: both models share the `BaseFly` API; FlyBody compiles and runs in this
 environment (Demo C); FlyBody locomotion has its own preprogrammed-steps class;
 upstream labels FlyBody support in FlyGym "experimental"; FlyBody's meshes are an S3

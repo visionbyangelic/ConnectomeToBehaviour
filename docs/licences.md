@@ -1,6 +1,6 @@
 # Licences and data-use terms, on record at Part 1
 
-**Why this file exists:** source register item 12 (added at Part 0 on the second check's verdict) requires the actual FlyWire data-use terms and the upstream repository's licence/attribution rules to be copied verbatim into the project record at download time, not paraphrased, not remembered. Both texts were fetched on **23 Nov 2026** from the sources named under each heading and are reproduced below exactly as published.
+**Why this file exists:** source register item 12 (added at Part 0 on the second reviewer's verdict) requires the actual FlyWire data-use terms and the upstream repository's licence/attribution rules to be copied verbatim into the project record at download time, not paraphrased, not remembered. Both texts were fetched on **23 Nov 2026** from the sources named under each heading and are reproduced below exactly as published.
 
 **What governs what, in one paragraph:** the *code and model files* in the upstream `philshiu/Drosophila_brain_model` repository are MIT-licensed (text 1). The *FlyWire data itself*, the published dataset from which the v630 completeness/connectivity files derive, is available under **CC BY-NC 4.0** per the FlyWire Principles (text 2): attribution required, non-commercial use. This project is non-commercial academic work, and every release artefact (Part 8) must carry the FlyWire attribution and cite Dorkenwald et al. 2024 and Shiu et al. 2024. The repo licence being MIT does **not** relicense the underlying FlyWire data.
 

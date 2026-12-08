@@ -1,6 +1,6 @@
 # Part 2 (second half), Build report: our own implementation of the brain model
 
-**Built:** 23 Nov 2026, after Angelic signed off Part 2's first half (the second check approved with three conditions, all three are discharged in this half, see §5). **Code:** `repo/fresh/ctb/` (package), `repo/fresh/tests/` (suite), `repo/fresh/part2/` (the `w` experiment + the smoke-run script), first run output in `repo/fresh/runs/part2-smoke-sugar-seed0/`. Nothing pushed to GitHub. Implemented from the reading log's specification (`PART2-READING-LOG.md`); upstream code was never copied, imported, or executed, and `sez_neurons.pickle` was never loaded.
+**Built:** 23 Nov 2026, after Angelic signed off Part 2's first half (the second reviewer approved with three conditions, all three are discharged in this half, see §5). **Code:** `repo/fresh/ctb/` (package), `repo/fresh/tests/` (suite), `repo/fresh/part2/` (the `w` experiment + the smoke-run script), first run output in `repo/fresh/runs/part2-smoke-sugar-seed0/`. Nothing pushed to GitHub. Implemented from the reading log's specification (`PART2-READING-LOG.md`); upstream code was never copied, imported, or executed, and `sez_neurons.pickle` was never loaded.
 
 ## 1. Module map
 
@@ -14,7 +14,7 @@
 | `part2/w_reset_test.py` + `w_test_result.txt` | The `w` experiment (§2). |
 | `part2/smoke_sugar.py` | The smoke run (§6). |
 
-## 2. The `w` verdict (the second check, condition 1, first half)
+## 2. The `w` verdict (the second reviewer, condition 1, first half)
 
 **The clause is a silent no-op in Brian2 2.9.0.** Three variants of a small network in upstream's exact shape (equations, namespace style, reset) were run at the pinned Brian2 2.9.0, seed fixed:
 
@@ -32,7 +32,7 @@ So Brian2 drops the assignment to the undefined variable without a word, and the
 | 2 | **Reset string omits `w = 0`.** | §2: the clause is undefined in the neuron equations and provably inert at Brian2 2.9.0. Keeping it would carry a silent no-op that a future Brian2 version might start erroring on, or worse, start honouring. |
 | 3 | **`block_output`, not "silence".** Zeroes outgoing weights only; the neuron still receives input and spikes (functionally tested: a blocked driven neuron fires exactly as before and drives nothing). | That is what upstream's `silence()` does; its README's "to and from" misstates the code. Intervention conclusions in Parts 5/7 will be worded for output-blocking. Input-blocking and full ablation are different operations and are not smuggled into this one. |
 | 4 | **Hash-verified loading.** The loader refuses data whose SHA-256 differs from the Part 1 record. | Upstream reads whatever it is pointed at. A silent upstream file change would otherwise change the connectome under every result. |
-| 5 | **No-skip runner.** Existing non-empty run directory ⇒ `FileExistsError`. A re-run is a new run_id, chosen on the record. | Upstream's `run_exp` silently returns when its output exists, letting a stale file stand in for a run (the second check, condition 1, second half). |
+| 5 | **No-skip runner.** Existing non-empty run directory ⇒ `FileExistsError`. A re-run is a new run_id, chosen on the record. | Upstream's `run_exp` silently returns when its output exists, letting a stale file stand in for a run (the second reviewer, condition 1, second half). |
 | 6 | **`on_pre='g_post += w'`** instead of upstream's bare `'g += w'`. | Same variable (Brian2 resolves the bare name to the postsynaptic side); the direction is written out so nobody has to know the resolution rule to read the model. |
 | 7 | **Weights computed from the count and sign columns**, not from the file's precomputed `Excitatory x Connectivity` column. | The precomputed column is kept as a cross-check (sampled audit, §4); building from components is what makes a disagreement between them visible instead of inherited. |
 
@@ -53,7 +53,7 @@ Suite: `repo/fresh/tests/`, run with the pinned brain env (`pytest tests/ -q` �
 
 One more construction lesson, from the smoke run's first attempt: `add_drive` initially targeted a whole population as one subgroup; Brian2 subgroups must be contiguous, so the drive is built per neuron, as upstream does it.
 
-## 5. The second check's three conditions, status
+## 5. The second reviewer's three conditions, status
 
 1. **`w` audit + no-skip runner:** done, §2 and deviation 5; both behaviours are pinned by tests.
 2. **RQ-C5 stays an open hypothesis until Part 3:** recorded in the assumption register addendum (below) and in track.md; the smoke run's MN9 numbers (§6) are labelled sanity-only and are not an asymmetry claim.
