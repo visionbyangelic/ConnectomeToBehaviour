@@ -1,6 +1,6 @@
 # ConnectomeToBehaviour: FINAL PLAN v2 (Fresh Rebuild)
 
-**For:** Angelic Charles, flagship project for applications to Eon Systems and Google DeepMind; publishing is a first-class goal.
+**For:** Angelic Charles; publishing is a first-class goal.
 **Date:** 23 November 2026. **Status:** Approval round complete, 23 Nov 2026, my own confirmation still required; see §0.3.
 **Governing decisions:** my decisions of 23 Nov 2026, recorded in `docs/project_foundations.md`. Where this plan and those decisions disagree, the decisions win.
 **Research check:** every load-bearing citation in this plan was checked against primary sources on 23 Nov 2026, see `docs/research_check.md` (32 claims: 24 verified, 5 corrected, 3 unverifiable). Corrections found there are already applied in this plan.
@@ -118,7 +118,7 @@ Each labelled Core or Stretch, with effort as estimated in review (low / moderat
 | RQ-P2 | **Sign-uncertainty Monte Carlo:** if a realistic fraction of excitatory/inhibitory signs (which are *predicted*, not measured [LIT]) are flipped at random, how much do results move? | Core | Low |
 | RQ-P3 | **Closed-loop vs open-loop replay:** does closing the loop change the outcome versus replaying the same sensory drive open-loop? **Required for feeding inside Core-A (§3.1 item 5) and repeated for Core-B behaviours (§3.2 item 9).** | Core (feeding instance in Core-A) | Low |
 | RQ-P4 | **Out-of-distribution / conflict / graded stimuli:** sugar-vs-bitter competition, graded intensities, conflicting cues: do intact and null/baseline separate *more* on hard cases than on easy ones? | Core-B | Moderate |
-| RQ-P5 | **Decoder capacity sweep:** linear vs MLP vs refit decoders: how much behaviour can a more powerful decoder extract from *any* wiring (including nulls)? This is also the project's ML-depth evidence for DeepMind (§11). | Core | Moderate |
+| RQ-P5 | **Decoder capacity sweep:** linear vs MLP vs refit decoders: how much behaviour can a more powerful decoder extract from *any* wiring (including nulls)? | Core | Moderate |
 | RQ-P6 | **Prospective prediction vs animal data:** at least one pre-registered prediction (e.g. a silencing outcome) compared against *published animal* data, held out from all tuning. Minimum one case. | Core | Moderate |
 | RQ-P7 | **Compute benchmark as a reported result:** wall-clock per biological second, memory, and full-run cost on stated hardware, published with the results. | Core | Low |
 | RQ-P8 | **Minimal-circuit sufficiency:** what is the smallest subcircuit that still produces the feeding separation? | Stretch | Moderate |
@@ -392,16 +392,16 @@ Reproduction fidelity with noise ceiling + rank correlation + thresholded Jaccar
 
 A video used as evidence; single-seed results; the loop never actually run closed; "how much" left undefined; biological claims drawn from model-vs-model data; straw-man baselines or a single weak null; Eon overlap unaddressed; code that nobody else can re-run. **Any one of these present at Part 8 stops the release until fixed.**
 
-### 11.4 Artefact order for Eon Systems / Google DeepMind applications
+### 11.4 Artefact order
 
 1. **Preprint / technical report with the main result** (whatever it is, honestly stated).
 2. **Repo quality:** one-command reproducibility, tests, manifests, the comparison/decision log.
 3. **Provenance-overlay demo video** (brain activity + body + on-screen provenance classes): supporting material, never the evidence.
 4. **Plain-language write-up** of what was tested and found.
 5. **Talk / poster.**
-One further hiring-lens requirement, adopted as a project rule: **I must be able to explain every equation, parameter and design choice myself, unaided**. The work is presented as mine, in my voice, per the repo-voice rule. A finished, honest Core-A is a stronger application than a larger unfinished project.
+One further project rule: **I must be able to explain every equation, parameter and design choice myself, unaided**. The work is presented as mine, in my voice, per the repo-voice rule. A finished, honest Core-A is a stronger piece of work than a larger unfinished project.
 
-> *In plain words:* We publish the small finished thing first (a preprint, then a workshop), and only aim at a big journal when the walking work is done too. The list of things that would get a paper rejected is written down now, while we can still avoid them. For job applications, the order matters: paper first, then a tidy re-runnable code repo, then the video. The video is the advert, never the proof. And I have to own every detail personally; that's what those teams actually test.
+> *In plain words:* We publish the small finished thing first (a preprint, then a workshop), and only aim at a big journal when the walking work is done too. The list of things that would get a paper rejected is written down now, while we can still avoid them. The order matters: paper first, then a tidy re-runnable code repo, then the video. The video is the advert, never the proof. And I have to own every detail personally; that's what those teams actually test.
 
 ---
 
