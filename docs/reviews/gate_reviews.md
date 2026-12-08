@@ -4498,3 +4498,6 @@ PART 8 GATE CLOSED, 8 Dec 2026. I closed Part 8, and the project is finished. Al
 
 
 TRACK MOVED TO GOOGLE DRIVE, 8 Dec 2026. I moved track.md off GitHub and onto my Google Drive, my own decision from 25 Nov. It is the process record I kept while the work was running, and I keep it privately now because of how it is written, with all the votes and the working notes about the checks. The record itself is unchanged. The git history still holds it if it is ever needed. Everything else stays on GitHub.
+
+
+RQ-C5 LABEL DECISION, 8 Dec 2026. I decided the label for public MN9 figures: keep "RQ-C5 open" and add the note underneath it, "L greater than R MN9 asymmetry persists at matched counts under one realised subset; cause undetermined". The note comes from the matched-count test, 10 left and 10 right GRNs, where the gap persisted, and the right subset carried 31.4 percent more outgoing synapses per neuron, which should have favoured the right. The question stays open, and the note says only what that one test showed. The frozen reports are untouched; this sets the label for public figures and the paper from now on.
