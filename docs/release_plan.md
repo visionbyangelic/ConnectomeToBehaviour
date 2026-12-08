@@ -48,4 +48,4 @@ Every release artefact must carry the FlyWire attribution and cite the two paper
 
 ## What the release claims
 
-Pathway-only, as prepared: the loop sustains contact; the taste suppression ratio is 0.126; the closed-loop peak E is 2.043; the L-MN9 separation is decoder-dependent and erased on refit; the fly does not halt at food in the readable episodes; the lesion slows the fly by about 13 percent against a 25 percent bar. The headline is not Core-A-complete. No total fraction of behaviour is claimed, and no biological claim is made.
+Pathway-only, as prepared: the loop sustains contact; the taste suppression ratio is 0.121; the closed-loop peak E is 2.043; the L-MN9 separation is decoder-dependent and erased on refit; the fly does not halt at food in the readable episodes; the lesion slows the fly by about 13 percent against a 25 percent bar. The headline is not Core-A-complete. No total fraction of behaviour is claimed, and no biological claim is made.

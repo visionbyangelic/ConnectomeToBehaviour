@@ -1,12 +1,12 @@
-# Licences and data-use terms — on record at Part 1
+# Licences and data-use terms, on record at Part 1
 
-**Why this file exists:** source register item 12 (added at Part 0 on Reviewer 2's verdict) requires the actual FlyWire data-use terms and the upstream repository's licence/attribution rules to be copied verbatim into the project record at download time — not paraphrased, not remembered. Both texts were fetched on **23 Nov 2026** from the sources named under each heading and are reproduced below exactly as published.
+**Why this file exists:** source register item 12 (added at Part 0 on the second check's verdict) requires the actual FlyWire data-use terms and the upstream repository's licence/attribution rules to be copied verbatim into the project record at download time, not paraphrased, not remembered. Both texts were fetched on **23 Nov 2026** from the sources named under each heading and are reproduced below exactly as published.
 
-**What governs what, in one paragraph:** the *code and model files* in the upstream `philshiu/Drosophila_brain_model` repository are MIT-licensed (text 1). The *FlyWire data itself* — the published dataset from which the v630 completeness/connectivity files derive — is available under **CC BY-NC 4.0** per the FlyWire Principles (text 2): attribution required, non-commercial use. This project is non-commercial academic work, and every release artefact (Part 8) must carry the FlyWire attribution and cite Dorkenwald et al. 2024 and Shiu et al. 2024. The repo licence being MIT does **not** relicense the underlying FlyWire data.
+**What governs what, in one paragraph:** the *code and model files* in the upstream `philshiu/Drosophila_brain_model` repository are MIT-licensed (text 1). The *FlyWire data itself*, the published dataset from which the v630 completeness/connectivity files derive, is available under **CC BY-NC 4.0** per the FlyWire Principles (text 2): attribution required, non-commercial use. This project is non-commercial academic work, and every release artefact (Part 8) must carry the FlyWire attribution and cite Dorkenwald et al. 2024 and Shiu et al. 2024. The repo licence being MIT does **not** relicense the underlying FlyWire data.
 
 ---
 
-## Text 1 — `philshiu/Drosophila_brain_model` repository LICENSE (MIT)
+## Text 1, `philshiu/Drosophila_brain_model` repository LICENSE (MIT)
 
 Source: https://raw.githubusercontent.com/philshiu/Drosophila_brain_model/main/LICENSE (fetched 23 Nov 2026; GitHub license API identifies it as MIT, blob SHA `deca2d0f1e82e910d8248b0d27398eb9450976ee`).
 
@@ -36,7 +36,7 @@ SOFTWARE.
 
 ---
 
-## Text 2 — FlyWire Principles (the FlyWire data-use terms)
+## Text 2, FlyWire Principles (the FlyWire data-use terms)
 
 Source: https://edit.flywire.ai/principles.html (fetched 23 Nov 2026; page text reproduced in full below; the document is "Version 1.3 June 30, 2023"). Corroboration of the headline term, from https://flywire.ai/guidelines (checked 23 Nov 2026): "FlyWire's public release data is made available under license CC BY-NC 4.0", and the FlyWire Terms of Service (https://edit.flywire.ai/tos.html) bind use of flywire.ai to these Principles.
 
@@ -72,6 +72,6 @@ Source: https://edit.flywire.ai/principles.html (fetched 23 Nov 2026; page text 
 
 ## Gaps and limits of this record (stated, not hidden)
 
-- The Principles text above was captured from the page's rendered text on 23 Nov 2026; if FlyWire republishes the Principles (the version on record is v1.3, 30 June 2023), this file should be refreshed and the change logged — the terms that matter at *release* time (Part 8) are the ones then in force.
+- The Principles text above was captured from the page's rendered text on 23 Nov 2026; if FlyWire republishes the Principles (the version on record is v1.3, 30 June 2023), this file should be refreshed and the change logged, the terms that matter at *release* time (Part 8) are the ones then in force.
 - The FlyWire Terms of Service proper (edit.flywire.ai/tos.html) govern use of the *website*; this project does not use the website interactively, so the Principles (which the ToS incorporate by reference) are the operative data terms and are what is copied here. The ToS page exists and was identified; its full text was not copied, because it binds site use rather than the published dataset this build consumes.
-- Nothing in either text licenses the *derived simulation outputs of this project* — those are the project's own, with the CC BY-NC 4.0 attribution duty for the FlyWire data they derive from carried into every release artefact.
+- Nothing in either text licenses the *derived simulation outputs of this project*, those are the project's own, with the CC BY-NC 4.0 attribution duty for the FlyWire data they derive from carried into every release artefact.

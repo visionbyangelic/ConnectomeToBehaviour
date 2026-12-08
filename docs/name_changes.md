@@ -10,8 +10,8 @@ anything was from its name. The new layout: the plan and the build log at
 the root, every document in `docs/` under a descriptive name that says what
 the document is, the code in `src/` in packages named for what they do, and
 the recorded outputs in `results/`. No file or folder is named after me,
-and no file names a tool; the reviewers are Reviewer 1, Reviewer 2 and
-Reviewer 3.
+and no file names a tool; the checks are the first check, the second check and
+The third check.
 
 Every move was made with `git mv`, so each file's history follows it. The
 frozen tags (`part3-prereg-v2`, `part3-rung2-v1`) were not moved: they point
@@ -68,7 +68,7 @@ own amendment history (no registered content changed).
 | `EXPERT-CHECK-MAIL.md` | `docs/expert_check_mail.md` |
 | `LICENCES.md` | `docs/licences.md` |
 
-## Review records: `fresh/panel/` to `docs/reviews/`
+## Review records: `fresh/the checks/` to `docs/reviews/`
 
 | Before | After |
 |---|---|
@@ -86,13 +86,13 @@ own amendment history (no registered content changed).
 | `REVIEWER-1-REVIEW.md` | `docs/reviews/final_plan_review_reviewer_1.md` |
 | `REVIEWER-2-REVIEW.md` | `docs/reviews/final_plan_review_reviewer_2.md` |
 | `REVIEWER-3-REVIEW.md` | `docs/reviews/final_plan_review_reviewer_3.md` |
-| `FINAL-APPROVAL-reviewer-1.md` | `docs/reviews/final_plan_approval_reviewer_1.md` |
-| `FINAL-APPROVAL-reviewer-2.md` | `docs/reviews/final_plan_approval_reviewer_2.md` |
-| `FINAL-APPROVAL-reviewer-3.md` | `docs/reviews/final_plan_approval_reviewer_3.md` |
+| `FINAL-APPROVAL-check-1.md` | `docs/reviews/final_plan_approval_reviewer_1.md` |
+| `FINAL-APPROVAL-check-2.md` | `docs/reviews/final_plan_approval_reviewer_2.md` |
+| `FINAL-APPROVAL-check-3.md` | `docs/reviews/final_plan_approval_reviewer_3.md` |
 | `FINAL-APPROVAL-STATUS.md` | `docs/reviews/final_plan_approval_status.md` |
 
 Earlier the same day, six of these files still carried tool names and were
-renamed to reviewer numbers first (`CLAUDE-REVIEW.md` to
+renamed to check numbers first (`CLAUDE-REVIEW.md` to
 `REVIEWER-1-REVIEW.md`, and the five like it); that step is recorded in
 `track.md`, and the table above gives the final names.
 
