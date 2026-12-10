@@ -17,6 +17,12 @@
 
 </div>
 
+## Watch: the 2-minute explainer on YouTube
+
+[![How Much of a Fly's Behaviour Comes From Wiring? | Fly Brain Simulation](assets/connectome-youtube-thumbnail.jpg)](https://youtu.be/EQUII5BMLlA)
+
+[Watch the 2-minute explainer on YouTube](https://youtu.be/EQUII5BMLlA): how much of a fly's behaviour comes from the wiring itself, in plain English. The video has no results in it, the results are in section 9.
+
 > ### 💡 The Project in Plain English
 >
 > Scientists have mapped a fruit fly's central brain, the main part of its brain: every neuron, and every connection between them. This project takes that map and switches it on inside a computer. The simulated brain is connected to a simulated fly body, so it can sense the world and move, and what it does changes what it senses next, in a loop. Then comes the real test. I change the wiring on purpose: I scramble it, cut out specific pathways, and replace it with simple hand-written rules, and I watch what happens to the behaviour each time. That is how I find out how much of what the fly does is really written in its wiring, and how much comes from the extra parts I had to build around it. Where it stands: the project is finished. The brain is rebuilt and checked against the published model it follows, the loop ran, and the behaviour tests are complete. The results are in section 9.
